@@ -274,7 +274,7 @@ select{cursor:pointer}
 .md pre{background:var(--hover);padding:12px 14px;overflow-x:auto}
 .md pre code{background:none;padding:0}
 .md table{border-collapse:collapse;display:block;overflow-x:auto;font-size:14px}
-.md th,.md td{border:1px solid var(--rule);padding:5px 10px;text-align:left}
+.md th,.md td{border:1px solid var(--rule);padding:5px 10px;text-align:left;overflow-wrap:normal}
 .md .math.block{overflow-x:auto;margin:12px 0}
 .none{color:var(--muted);padding:18px 0 0;margin:0}
 .add{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--muted)}
