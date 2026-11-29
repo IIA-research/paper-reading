@@ -1,0 +1,23 @@
+---
+name: "jhuang"
+---
+
+**The task.** An agent plans a trip using transportation, accommodation, and other travel tools, then outputs a daily itinerary. Requests may omit information, such as the departure city, or specify infeasible requirements, such as unavailable transport or an insufficient budget. Missing fields can often be identified immediately; infeasibility may emerge only after querying the environment.
+
+**The insight.** Clarification belongs inside planning. An initial interview cannot resolve every problem before tools reveal what is available. After checking transport and hotels, the agent may need to return to the user and negotiate a constraint. In the paper's travel example, a user who prefers not to drive may also need to reconsider a budget that cannot cover the requested itinerary.
+
+**Three roles form CEP.** A Clarification agent reads the conversation and latest tool history, predicts whether clarification is needed, and asks about a specific detail. An Execution agent retrieves environmental information. A Planning agent assembles clarified requirements and retrieved facts into a JSON itinerary. The intended loop is execution, clarification assessment, user response, renewed execution, and finally planning. [Sections 3–4](https://aclanthology.org/2024.findings-emnlp.636.pdf#page=5)
+
+**Data construction.** Complete TravelPlanner requests are modified by deleting fields or inserting requirements without matching options in the environment. Requests contain zero to three unresolved details: 10% have none, and 30% each have one, two, or three. Dependencies determine the order, since cities and dates may be needed before assessing transportation feasibility. GPT-3.5 generates questions and natural user responses from specified missing details and draft answers; humans check their coverage. Training and test sets each contain 1,000 conversations and 2,800 turns, with tool traces derived from known requirements. [Sections 3.1–3.2](https://aclanthology.org/2024.findings-emnlp.636.pdf#page=3)
+
+**Training.** The clarification agent and static execution agent undergo supervised trajectory tuning. The former learns the clarification decision and question from dialogue plus tool history. The latter learns to generate a complete interaction chain from the conversation. Training uses autoregressive token loss, without assigning question rewards from final itinerary outcomes. Configurations use 4-bit quantization, LoRA, five epochs, and context length 4,096, including Mistral-7B-Instruct and LLaMA-3-8B-Instruct.
+
+Static execution generates the whole interaction chain at once. Dynamic execution instead emits one tool action, receives actual feedback, and chooses the next action. Its Memory Recollection mechanism stores reflections after invalid tool calls and carries them across dialogue turns. A discovered parameter-format error can therefore inform later attempts. This operates through accumulated context, rather than a parameter update. [Sections 4.1–4.2 and Appendix B.3](https://aclanthology.org/2024.findings-emnlp.636.pdf#page=5)
+
+**Evaluation.** Clarification, tool execution, and planning are first evaluated separately, followed by the combined system. Dynamic execution allows 30 interaction steps and three action retries, with temperature zero. The combined evaluation uses predicted execution traces and clarification-need decisions, with directly prompted GPT-3.5 as the final planner. Appendix B.3 specifies that this planner also receives the ground-truth conversation. Its results therefore retain reference-dialogue support.
+
+**Comparisons and metrics.** Clarification baselines include direct, in-context, and proactive prompting. Tool baselines include ToolLLM, ReAct, and Reflexion. Planning also compares CoT and greedy search. Metrics distinguish whether to ask, question coverage, itinerary delivery, individual constraints, and whether the complete plan passes all constraints.
+
+**Results.** Combined CEP reaches 97.3% clarification-decision accuracy per instance and 92.9% at the conversation level. Clarification raises itinerary delivery from 93.3% to 98.8% and individual hard-constraint pass rate from 8.4% to 19.2%. Yet complete-plan Final Pass Rate remains only 0.1%, versus zero without clarification.
+
+The distinction matters: detecting missing information and producing a complete-looking itinerary do not ensure that all constraints are satisfied. The paper integrates environment feedback into clarification and connects retrieval, conversation, and planning, while showing that downstream planning remains a major bottleneck. [Table 5 and Appendix B.3](https://aclanthology.org/2024.findings-emnlp.636.pdf#page=8)
