@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.title }} · {{ site.title }}{% endblock %}
+{% macro plink(r) %}{% set q = topic.by_id[r.id] %}{% if q %}<a href="{{ q.href }}"{% if not q.in_list %} target="_blank" rel="noopener"{% endif %}>{{ r.label }}</a>{% else %}<a href="https://arxiv.org/abs/{{ r.id }}" target="_blank" rel="noopener">{{ r.label }}</a>{% endif %}{% endmacro %}
+{% block lang %}{{ topic.lang or "en" }}{% endblock %}
+{% block main %}
+<h1 class="ptitle-h">{{ topic.title }}</h1>
+<p class="intro">{{ topic.intro }}</p>
+<p class="intro tstat">共 <b>{{ topic.papers | length }}</b> 篇，其中 <b>{{ topic.n_in_list }}</b> 篇已在<a href="index.html">阅读列表</a>里，点进去是站内论文页；其余链接到 arXiv，不加入阅读列表。</p>
+
+<section class="tsec" aria-labelledby="t-find">
+  <h2 class="th2" id="t-find">文献里能看到什么</h2>
+  <ol class="tfind">
+  {% for f in topic.findings %}
+    <li><p><b>{{ f.title }}{{ "。" if (topic.lang or "").startswith("zh") else "." }}</b> {{ f.text }}</p>
+      {% if f.refs %}<ul class="trefs">{% for r in f.refs %}<li>{{ plink(r) }}{% if r.note %}<span>{{ r.note }}</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
+    </li>
+  {% endfor %}
+  </ol>
+</section>
+
+{% if topic.compare %}
+<section class="tsec" aria-labelledby="t-cmp">
+  <h2 class="th2" id="t-cmp">似然增益奖励逐篇对比</h2>
+  <div class="tcmp"><table>
+    <thead><tr><th>论文</th><th>场景</th><th>目标</th><th>打分模型</th><th>增益怎么算</th></tr></thead>
+    <tbody>{% for c in topic.compare %}<tr><td>{{ plink(c) }}</td><td>{{ c.setting }}</td><td>{{ c.target }}</td><td>{{ c.scorer }}</td><td>{{ c.gain }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endif %}
+
+<section class="tsec" aria-labelledby="t-papers">
+  <h2 class="th2" id="t-papers">论文</h2>
+  <nav class="tjump" aria-label="分组">{% for g in topic.groups %}<a href="#g-{{ g.key }}">{{ g.name }}<span>{{ g.papers | length }}</span></a>{% endfor %}</nav>
+  {% if topic.note %}<p class="tnote">{{ topic.note }}</p>{% endif %}
+  {% for g in topic.groups %}
+  <div class="tgroup" id="g-{{ g.key }}">
+    <h3 class="tg">{{ g.name }} <span>{{ g.papers | length }}</span></h3>
+    <p class="tgd">{{ g.desc }}</p>
+    <div class="list">
+    {% for p in g.papers %}
+      <a class="row" href="{{ p.href }}"{% if not p.in_list %} target="_blank" rel="noopener"{% endif %}>
+        <span class="mid">
+          <span class="t">{{ p.title }}</span>
+          <span class="meta">{% if p.status in ("published", "accepted") %}<span class="vb">{{ p.venue }}</span>{% elif p.status == "workshop" %}<span class="vb ws">{{ p.venue }}</span>{% else %}<span class="vb pp">{{ p.arxiv_label }}</span>{% endif %}<span>{{ p.domain }}</span><span>{{ p.training }}</span>{% if p.privileged %}<span class="tpriv">特权目标</span>{% endif %}{% if p.in_list %}<span class="tin">在阅读列表中</span>{% endif %}</span>
+          {% if p.summary %}<span class="s">{{ p.summary }}</span>{% endif %}
+        </span>
+      </a>
+    {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

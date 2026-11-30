@@ -231,11 +231,50 @@ def main():
     shift = {"attrs": shift_attrs, "early_label": f"up to {this_year - 2}", "recent_label": f"{this_year - 1}–{str(this_year)[2:]}",
              "n_early": len(early_ps), "n_recent": len(recent_ps)}
 
+    # Topic pages: topics/<slug>.yaml. Their papers are NOT part of the reading list (papers.yaml);
+    # papers that are already in it link to their paper page, the rest to arXiv.
+    by_id_all = {str(p["id"]): p for p in plist}
+    topics = []
+    for f in sorted((ROOT / "topics").glob("*.yaml")) if (ROOT / "topics").exists() else []:
+        if f.name.startswith(("_", ".")):
+            continue
+        t = yaml.load(f.read_text(encoding="utf8"), Loader=yaml.BaseLoader) or {}
+        t["slug"] = slugify(t.get("slug") or f.stem)
+        gkeys = [g["key"] for g in t.get("groups") or []]
+        seen = set()
+        for q in t.get("papers") or []:
+            q["id"] = str(q.get("id") or "").strip()
+            if not q["id"] or not q.get("title"):
+                errors.append(f"{f.name}: paper without id or title: {q}")
+                continue
+            if q["id"] in seen:
+                warnings.append(f"{f.name}: duplicate id {q['id']}")
+            seen.add(q["id"])
+            if q.get("group") not in gkeys:
+                errors.append(f"{f.name}: {q['id']} has unknown group '{q.get('group')}'")
+            q["privileged"] = str(q.get("privileged", "")).lower() == "true"
+            main = by_id_all.get(q["id"])
+            q["in_list"] = bool(main)
+            q["href"] = f"p/{main['slug']}/index.html" if main else f"https://arxiv.org/abs/{q['id']}"
+            m = re.search(r"(?<![\d.])(\d{2})(0[1-9]|1[0-2])\.\d{4,5}", q["id"])
+            q["arxiv_label"] = f"arXiv {MONTHS[int(m.group(2)) - 1]} 20{m.group(1)}" if m else f"arXiv {q.get('year') or ''}".strip()
+        t["papers"] = [q for q in t.get("papers") or [] if q.get("id") and q.get("title")]
+        t["by_id"] = {q["id"]: q for q in t["papers"]}
+        t["n_in_list"] = sum(q["in_list"] for q in t["papers"])
+        for g in t.get("groups") or []:
+            g["papers"] = sorted((q for q in t["papers"] if q.get("group") == g["key"]), key=lambda q: q["id"], reverse=True)
+        t["groups"] = [g for g in t.get("groups") or [] if g["papers"]]
+        topics.append(t)
+    if errors:
+        print("\n".join("Error: " + e for e in errors))
+        sys.exit(1)
+
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]))
     common = {"site": site, "repo": repo, "branch": branch, "sections": sections, "sec_by_key": sec_by_key,
               "n_featured": len(picks), "lang_names": {"en": "EN", "zh": "中文"},
               "dim_tips": {"When": "When to step in", "What": "Which part of the intent is missing", "How": "How the gap is resolved"},
               "giscus": giscus, "built": dt.date.today().isoformat(),
+              "topics": [{"slug": t["slug"], "nav": t.get("nav") or t.get("title")} for t in topics],
               "v": dt.datetime.now().strftime("%Y%m%d%H%M%S")}
 
     if OUT.exists():
@@ -267,6 +306,10 @@ def main():
     for name, page in (("recommended.html", "featured"),):   # overview.html is retired (kept in templates/)
         (OUT / name).write_text(env.get_template(name).render(root="", page=page, stats=stats, picks=picks, shift=shift, **common),
                                 encoding="utf8")
+
+    for t in topics:
+        (OUT / f"{t['slug']}.html").write_text(
+            env.get_template("topic.html").render(root="", page="topic-" + t["slug"], topic=t, **common), encoding="utf8")
 
     # the page was called featured.html before; keep old links working
     (OUT / "featured.html").write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=recommended.html"><link rel="canonical" href="recommended.html"><a href="recommended.html">Recommended papers</a>\n')

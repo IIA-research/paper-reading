@@ -1,0 +1,933 @@
+# 专题页：build.py 生成 ig-rewards.html。这里列的论文不会加进主阅读列表（papers.yaml）；
+# 已在阅读列表里的链接到站内论文页，其余链接到 arXiv。
+slug: ig-rewards
+lang: zh-Hans
+nav: 信息增益奖励
+title: 信息增益奖励与训练期特权信号
+intro: >-
+  这里收的是给多轮 agent 的每一轮单独打分的方法：看这一轮让模型离某个目标近了多少，这个目标常常是只有训练时才知道的标准答案或用户目标。
+  也收训练时借用特权信息的相关做法。只收带训练的方法，2025 年以后；只做推理任务的 RL 不收。
+  2026-11-29 通过关键词检索和追核心论文的引用整理，每篇的 arXiv 编号和标题都核对过。
+note: >-
+  不在阅读列表里的论文，一句话方法描述由 LLM 根据摘要或全文整理，还没有人工核对。
+groups:
+  - key: lik
+    name: 用特权目标的似然差做奖励
+    desc: 一轮的奖励 = 这一轮之后，模型对某个训练时才知道的目标的 teacher-forced 似然涨了多少。
+  - key: ig
+    name: 不用真值的信息增益
+    desc: 熵、期望信息增益或信念变化，不需要特权目标。
+  - key: priv
+    name: 特权信号：蒸馏与 critic
+    desc: 训练时的特权信息通过 teacher、critic 或反事实信用起作用。
+  - key: credit
+    name: 轮级信用分配
+    desc: 不依赖答案似然的多轮 agent 步级、轮级信用分配，常作为基线。
+  - key: voi
+    name: 按决策价值衡量提问
+    desc: 按一个问题对任务带来的改变来给它打分。
+  - key: hack
+    name: 模拟用户泄漏与奖励被钻空子
+    desc: 模拟用户说得比真实用户多的问题，以及训练设置怎么防。
+  - key: lossy
+    name: 有损或不配合的用户
+    desc: 用户输入有噪声、不完整或用户不配合时的训练方法。
+findings:
+  - title: 同一个公式已经很常见
+    text: >-
+      用“这一轮之后模型对目标的 teacher-forced 对数似然涨了多少”给每一轮打分。搜索 agent 方向用得最多，几乎每个月都有新变体；提问场景里也有好几篇。
+    refs:
+      - {id: "2510.14967", label: IGPO, note: "策略自己对答案的 log-prob 在这一轮前后之差，梯度截断"}
+      - {id: "2611.23824", label: ECA}
+      - {id: "2607.16244", label: CIGPO}
+      - {id: "2603.22293", label: TIPS, note: "写成 potential-based shaping"}
+      - {id: "2602.12342", label: ΔBelief-RL, note: "agent 对秘密目标的概率"}
+      - {id: "2504.03206", label: CURIO, note: "用户模型对用户真实类型的信念"}
+      - {id: "2609.24290", label: CIGAsk}
+      - {id: "2606.03135", label: IG-Clarifier}
+      - {id: "2609.32255", label: ProUR}
+  - title: 方法之间的差别主要在目标选什么
+    text: >-
+      目标可以是任务答案（IGPO、CIGAsk），用户的隐藏属性或目标（CURIO、ΔBelief-RL、IG-Clarifier），agent 自己的下一步动作、完全不用真值（InfoPO），
+      或者假设空间上的期望信息增益（Amortizing Sequential Experimental Design）。
+    refs:
+      - {id: "2603.00656", label: InfoPO, note: "把反馈换成占位符，看下一步动作的似然变了多少"}
+      - {id: "2610.20832", label: Amortizing Sequential Experimental Design}
+  - title: 有几种做法只把增益算给外部信息
+    text: >-
+      如果打分模型能看到 agent 自己写的话，一个猜测或一串候选就能抬高目标的似然，即使没有拿到任何新信息。有几篇只对外部观测打分。
+    refs:
+      - {id: "2611.23824", label: ECA, note: "打分时只给模型看问题和检索到的文档，不看 agent 的思考和查询"}
+      - {id: "2603.00656", label: InfoPO, note: "拿真实反馈和占位符比"}
+      - {id: "2609.24290", label: CIGAsk, note: "比较有、无用户回答时的似然"}
+  - title: 泛泛的提问和过于配合的模拟用户是主要漏洞
+    text: >-
+      配合型模拟器会把“还有什么要补充的吗”当成透露更多信息的信号，于是泛问能拿到和针对性提问一样多的奖励。
+    refs:
+      - {id: "2606.03135", label: IG-Clarifier, note: "用配合型模拟器训练时策略退化成反复泛问，于是改用只对具体问题透露信息的严格模拟器"}
+      - {id: "2603.00656", label: InfoPO, note: "奖励最高的前 10% 轮次里，针对性澄清占 58.8%、泛问占 12.4%；去掉方差门控后变成 32.3% 和 31.2%"}
+      - {id: "2610.10740", label: AmbiTab, note: "定义了 oracle leakage，并给出不靠 LLM 评委的诊断方法"}
+  - title: 对话里，用户的隐藏信息多数通过蒸馏来用
+    text: >-
+      训练时知道的用户信息，通常变成同一策略的一个“看得到”的 teacher 视角；按问题做反事实信用的是少数。
+    refs:
+      - {id: "2605.22240", label: Unlocking Proactivity in Task-Oriented Dialogue}
+      - {id: "2605.24432", label: Found in Conversation}
+      - {id: "2610.06496", label: Intent-OPSD}
+      - {id: "2609.27987", label: PCQC, note: "用特权病人事实回答没问过的问题，再用冻结的诊断模型打分"}
+  - title: 不用似然、按决策价值打分的做法
+    text: 有几篇按一个问题或一轮对任务的改变来打分，而不是按信息量。
+    refs:
+      - {id: "2511.08798", label: SAGE-Agent, note: "在工具参数上算完美信息的期望价值（EVPI）"}
+      - {id: "2609.27532", label: ProCredit, note: "每轮之后已验证任务进度的变化"}
+      - {id: "2610.12655", label: CLEAT, note: "用成对 rollout 估计提问相对直接继续的价值"}
+  - title: 先定位丢掉的片段、再只问那一段，目前主要在语音方向
+    text: >-
+      文本方向的做法是删掉或遮掉信息来构造训练任务，但把缺口当成“没说”，而不是“说了但在传递中丢了”。
+    refs:
+      - {id: "2610.24809", label: PARDON, note: "找出可能识别错的片段，只请说话人重说这一段"}
+      - {id: "2605.25404", label: Proactive for Uncertainty, note: "把删除型错误和感知、理解型错误分开诊断"}
+      - {id: "2503.01940", label: AskToAct}
+      - {id: "2507.21389", label: Teaching LMs to Gather Information Proactively}
+compare:
+  - {id: "2510.14967", label: IGPO, setting: 搜索, target: 正确答案, scorer: 当前策略，梯度截断, gain: 这一轮前后答案的 log-prob 之差}
+  - {id: "2611.23824", label: ECA, setting: 搜索, target: 参考答案, scorer: 冻结的策略快照，只看问题和文档, gain: 似然增量（势函数）}
+  - {id: "2607.16244", label: CIGPO, setting: 阅读证据, target: 正确答案, scorer: 冻结参考模型, gain: 边际似然增量}
+  - {id: "2603.22293", label: TIPS, setting: 搜索, target: 所有可接受的答案, scorer: teacher 模型, gain: 似然势函数之差}
+  - {id: "2602.12342", label: ΔBelief-RL, setting: 信息搜寻, target: 秘密目标, scorer: 策略自身, gain: 目标概率的变化}
+  - {id: "2504.03206", label: CURIO, setting: 个性化对话, target: 用户真实类型, scorer: prompt 出来的用户模型, gain: "γ·log b(t+1) − log b(t)"}
+  - {id: "2609.24290", label: CIGAsk, setting: 澄清, target: 金标答案, scorer: 冻结参考模型, gain: 有、无用户回答时的似然差}
+  - {id: "2606.03135", label: IG-Clarifier, setting: 澄清, target: 规范化的用户目标, scorer: 当前策略，梯度截断, gain: 问答前后的长度归一化似然差}
+  - {id: "2609.32255", label: ProUR, setting: 澄清或核验, target: 用户目标或参考的下一步工具调用, scorer: 生成器自身, gain: 同上，按模式分开算}
+  - {id: "2603.00656", label: InfoPO, setting: "澄清、代码、τ²", target: agent 的下一步动作（不用真值）, scorer: 当前策略, gain: 有、无反馈时的似然差}
+papers:
+- id: '2510.14967'
+  title: 'Information Gain-based Policy Optimization: A Simple and Effective Approach for Multi-Turn Search Agents'
+  year: 2025
+  venue: ICLR 2026
+  status: accepted
+  group: lik
+  domain: 搜索/问答
+  training: RL
+  privileged: true
+  summary: IGPO：第 t 轮后与第 t−1 轮后，策略对正确答案的 teacher-forced 平均 log-prob 之差作为轮级奖励；策略自己打分、梯度截断；与结果奖励分开组内标准化后相加。
+- id: '2607.16244'
+  title: 'CIGPO: Contextual Information-Gain Policy Optimization for Multi-Turn Evidence-Reading LLM Agents'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: lik
+  domain: 搜索/问答
+  training: RL
+  privileged: true
+  summary: CIGPO：冻结参考模型对正确答案 log-likelihood 的边际增量作为每轮信号，和 F1 分开归一化，IG 权重按课程调度。
+- id: '2603.22293'
+  title: 'TIPS: Turn-Level Information-Potential Reward Shaping for Search-Augmented LLMs'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: lik
+  domain: 搜索/问答
+  training: RL
+  privileged: true
+  summary: TIPS：teacher 模型下正确答案似然的增量作势函数，按 potential-based shaping 给每轮奖励，PPO 训练。
+- id: '2611.23824'
+  title: Evidence-Based Credit Assignment for Search-Augmented Language Models
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: lik
+  domain: 搜索/问答
+  training: RL
+  privileged: true
+  summary: ECA：冻结的策略快照只看“问题 + 已检索文档”，不看 agent 自己写的思考和查询，用参考答案似然的增量构造训练期辅助奖励。这等于只把增益算在外部观测上。
+- id: '2607.13501'
+  title: 'LOTAPO: Leave-One-Turn Attribution for Self-Generated Process Rewards in Multi-Turn Search Reasoning'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: lik
+  domain: 搜索/问答
+  training: RL
+  privileged: true
+  summary: LOTAPO：删掉一轮后看金标答案对数似然的变化（留一轮归因），加符号一致性门控。
+- id: '2607.13988'
+  title: 'TRACE: Turn-level Reward Assignment via Credit Estimation for Long-Horizon Agents'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: lik
+  domain: 搜索/问答
+  training: RL
+  privileged: true
+  summary: TRACE：冻结参考模型给金标答案的对数概率，转成对数比状态值，再用 TD 差分得到每个动作的奖励。
+- id: '2604.15148'
+  title: 'IG-Search: Step-Level Information Gain Rewards for Search-Augmented Reasoning'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: lik
+  domain: 搜索/问答
+  training: RL
+  privileged: true
+  summary: IG-Search：以随机文档为反事实基线，衡量检索结果对金标答案置信度的提升，作为步级 IG 调制 GRPO 的逐 token 优势。
+- id: '2505.15107'
+  title: 'StepSearch: Igniting LLMs Search Ability via Step-Wise Proximal Policy Optimization'
+  year: 2025
+  venue: arXiv
+  status: preprint
+  group: lik
+  domain: 搜索/问答
+  training: RL
+  privileged: true
+  summary: StepSearch：用与金标子问题文档的重合度构造步级 IG 奖励，较早的同类方法。
+- id: '2610.12828'
+  title: 'TreeHCA: Hindsight-Guided Exploration and Credit Assignment for Multi-Turn LLM Agents'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: lik
+  domain: 工具调用/agent
+  training: RL
+  privileged: true
+  summary: TreeHCA：hindsight 引导的探索与信用分配，信用依赖答案似然。
+- id: '2602.12342'
+  title: Intrinsic Credit Assignment for Long Horizon Interaction
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: lik
+  domain: 20问/游戏
+  training: RL
+  privileged: true
+  summary: ΔBelief-RL：奖励是 agent 自己给目标解的概率在这一轮的变化（log(b_t/b_{t−1})，负值截为 0）；在 20 问上训练，迁移到客服和个性化。
+- id: '2504.03206'
+  title: Enhancing Personalized Multi-Turn Dialogue with Curiosity Reward
+  year: 2025
+  venue: NeurIPS 2025
+  status: published
+  group: lik
+  domain: 个性化/推荐
+  training: RL
+  privileged: true
+  summary: CURIO：用户模型对真实用户类型 u* 的信念变化作内在奖励，最好的是 DiffLogAcc = γ·log b_{t+1}(u*) − log b_t(u*)；对比了 DiffAcc、DiffEnt、KL 等形式，用 potential-based shaping 论证最优策略不变。
+- id: '2609.24290'
+  title: 'When and How Should an Agent Clarify? CIGAsk: Teaching LLMs to Clarify via Counterfactual Information Gain'
+  year: 2026
+  venue: EMNLP 2026 Findings
+  status: published
+  group: lik
+  domain: 对话/澄清
+  training: RL
+  privileged: true
+  summary: CIGAsk：冻结参考模型下，有无用户回答时金标答案对数似然之差（截断后乘权重），放在 Clarify token 上。
+- id: '2606.03135'
+  title: Uncertainty-Aware Clarification in LLM Agents with Information Gain
+  year: 2026
+  venue: ICML 2026
+  status: accepted
+  group: lik
+  domain: 对话/澄清
+  training: RL
+  privileged: true
+  summary: IG-Clarifier：澄清问答前后，规范化真实目标 G* 的长度归一化 teacher-forced 对数似然之差；当前策略打分、梯度截断。用配合型模拟器训练会被泛问钻空子，改用严格模拟器。
+- id: '2609.32255'
+  title: Clarify the User or Verify the World? Uncertainty Routing for Proactive Agents
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: lik
+  domain: 对话/澄清
+  training: RL
+  privileged: true
+  summary: ProUR：先分解出 AU（问用户）和 EU（查环境）两类不确定性，按模式算 IG 奖励；澄清时目标是 G*，核验时是参考的下一步工具调用。
+- id: '2606.03329'
+  title: 'InfoMem: Training Long-Context Memory Agents with Answer-Conditioned Information Gain'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: lik
+  domain: 搜索/问答
+  training: RL
+  privileged: true
+  summary: InfoMem：最终 memory 让金标答案的逐 token 对数似然提升多少，只加在成功轨迹上并组内标准化。
+- id: '2610.22331'
+  title: 'KnowGPO: Knowledge-Grouped Policy Optimization for Search Agents'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: lik
+  domain: 搜索/问答
+  training: RL
+  privileged: true
+  summary: KnowGPO：把答案所需知识拆成原子条件，以步间知识增量作过程奖励，并按知识状态分组。
+- id: '2603.00656'
+  title: 'InfoPO: Information-Driven Policy Optimization for User-Centric Agents'
+  year: 2026
+  venue: ICML 2026
+  status: accepted
+  group: ig
+  domain: 对话/澄清
+  training: RL
+  privileged: false
+  summary: InfoPO：把这一轮的反馈换成占位符，看下一步动作的 teacher-forced 对数概率变了多少；组内标准化后按方差门控与结果优势合并。去掉门控后泛问和针对性问题拿到的奖励一样多。
+- id: '2608.15949'
+  title: 'Ask to Be Sure: Informative Interactions for Confident Multi-Turn LLM Recommendation'
+  year: 2026
+  venue: CIKM 2026
+  status: published
+  group: ig
+  domain: 个性化/推荐
+  training: 偏好优化
+  privileged: false
+  summary: Ask to Be Sure：推荐熵的下降作为每轮信息量，SFT + DPO。
+- id: '2606.29745'
+  title: 'ECHO: Learning Epistemically Adaptive Language Agents with Turn-Level Credit'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: ig
+  domain: 20问/游戏
+  training: RL
+  privileged: false
+  summary: ECHO：候选消除比例作为轮级奖励，按决策深度做组内归一化。
+- id: '2601.17828'
+  title: Aligning Medical Conversational AI through Online Reinforcement Learning with Information-Theoretic Rewards
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: ig
+  domain: 医疗
+  training: RL
+  privileged: true
+  summary: IGFT：未覆盖临床实体的二值熵下降作为奖励，概率用语义相似度等启发式估计，GRPO 在线训练。
+- id: '2605.04984'
+  title: 'Self-Induced Outcome Potential: Turn-Level Credit Assignment for Agents without Verifiers'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: ig
+  domain: 工具调用/agent
+  training: RL
+  privileged: false
+  summary: SIOP：把多条 rollout 的最终答案做语义聚类当潜在结果，奖励提高“可靠结果”后验支持的轮次，不要金标。
+- id: '2602.00845'
+  title: Optimizing Agentic Reasoning with Retrieval via Synthetic Semantic Information Gain Reward
+  year: 2026
+  venue: ICML 2026
+  status: accepted
+  group: ig
+  domain: 搜索/问答
+  training: RL
+  privileged: false
+  summary: InfoReasoner：IG 定义为信念不确定性的降低，用语义蕴含聚类的输出分布估计。
+- id: '2610.20832'
+  title: Amortizing Sequential Experimental Design in Reasoning LLMs
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: ig
+  domain: 20问/游戏
+  training: RL
+  privileged: false
+  summary: 在外部指定的生成模型下用 EIG 奖励训练提问推理，20 问训练，迁移到 Medi-Q。
+- id: '2607.03426'
+  title: Amortising Bayesian Experimental Design for Sequential Information Gathering in LLMs
+  year: 2026
+  venue: ICML 2026 Workshop (FoGen, non-archival)
+  status: workshop
+  group: ig
+  domain: 20问/游戏
+  training: RL
+  privileged: false
+  summary: 逐轮 EIG（归一化到 [0,1]）作问题奖励，另加结果奖励。
+- id: '2510.27410'
+  title: Closing the Expression Gap in LLM Instructions via Socratic Questioning
+  year: 2025
+  venue: ICML 2026
+  status: accepted
+  group: ig
+  domain: 对话/澄清
+  training: RL
+  privileged: false
+  summary: 每个问题的奖励 = 本轮回答确定的属性的先验熵之和（熵下降）。
+- id: '2611.12728'
+  title: 'Safe Reinforcement Learning for Multi-Turn Clinical Agents: When Dense Rewards Beat Outcome Rewards'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: ig
+  domain: 医疗
+  training: RL
+  privileged: false
+  summary: 训练时加 λ·Σ ΔH_t（隐藏病情后验熵下降）；稠密项系数的最佳值随任务变。
+- id: '2508.13514'
+  title: 'ProMed: Shapley Information Gain Guided Reinforcement Learning for Proactive Medical LLMs'
+  year: 2025
+  venue: ACL 2026
+  status: published
+  group: ig
+  domain: 医疗
+  training: RL
+  privileged: false
+  summary: ProMed：按 Shapley 值分配的信息增益（SIG）作问题奖励，正确性奖励按 SIG 占比分给各问题。
+- id: '2611.07683'
+  title: 'ReferClaw: Disambiguating User Intent for Egocentric Assistance'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: ig
+  domain: 对话/澄清
+  training: RL
+  privileged: false
+  summary: ReferClaw：对目标意图的对数信念提升，在固定候选集上算，防止靠删候选刷分。
+- id: '2611.01878'
+  title: 'Don''t Guess, Ask Wisely: Benchmarking and Training Proactive Elicitation in Open-Domain LLM Conversations'
+  year: 2026
+  venue: EMNLP 2026
+  status: published
+  group: ig
+  domain: 对话/澄清
+  training: RL
+  privileged: false
+  summary: DialogGRPO：每一问按马上问出几条缺失信息 + 往后随机走几步的平均最终得分打分。
+- id: '2611.01245'
+  title: 'Learning What to Ask and What to Believe: Distilling a Variational Bayesian Agent into Language Models'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: ig
+  domain: 对话/澄清
+  training: 蒸馏
+  privileged: false
+  summary: 把带变分信念和 EIG 选问的贝叶斯教师蒸馏进 8B 模型。
+- id: '2609.27987'
+  title: 'PCQC: Privileged Counterfactual Question Credit for Multi-Turn Medical Dialogue'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: priv
+  domain: 医疗
+  training: RL
+  privileged: true
+  summary: PCQC：训练时用特权病人事实给没问过的候选问题构造答案，冻结的诊断打分器评估每个问答对对正确诊断的支持度，转成问题级相对信用，和结果 RL 一起用。
+- id: '2605.22240'
+  title: Unlocking Proactivity in Task-Oriented Dialogue
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: priv
+  domain: 对话/澄清
+  training: 蒸馏
+  privileged: true
+  summary: 用户模拟器有隐藏的内在顾虑；非对称 on-policy 自蒸馏把“看得到顾虑”视角的行为迁到只看对话的视角。
+- id: '2605.24432'
+  title: 'Found in Conversation: LLMs Teach Themselves to Close the Multi-Turn Gap'
+  year: 2026
+  venue: NeurIPS 2026
+  status: accepted
+  group: priv
+  domain: 对话/澄清
+  training: 蒸馏
+  privileged: true
+  summary: FiC：teacher 看单轮的完整信息，student 看分散在多轮的信息，同一模型做视图不对称自蒸馏。
+- id: '2610.06496'
+  title: 'You Changed Your Mind, The Model Didn''t: Demystifying Intent in Multi-Turn Dialogue'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: priv
+  domain: 对话/澄清
+  training: 蒸馏
+  privileged: true
+  summary: Intent-OPSD：冻结 teacher 看与用户最终决定相符的完整任务，监督 student 跟随当前有效的意图。
+- id: '2603.12273'
+  title: Aligning Language Models from User Interactions
+  year: 2026
+  venue: COLM 2026
+  status: accepted
+  group: priv
+  domain: 对话/澄清
+  training: 蒸馏
+  privileged: false
+  summary: 以用户下一条回复为条件得到 hindsight 分布，自蒸馏回原策略；在 WildChat 真实对话上训练。
+- id: '2602.04942'
+  title: Privileged Information Distillation for Language Models
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: priv
+  domain: 工具调用/agent
+  training: 蒸馏
+  privileged: true
+  summary: π-Distill：特权 teacher 与普通 student 联合训练，在 TravelPlanner、τ-Bench 等 agent 场景做。
+- id: '2511.12159'
+  title: 'CriticSearch: Fine-Grained Credit Assignment for Search Agents via a Retrospective Critic'
+  year: 2025
+  venue: arXiv
+  status: preprint
+  group: priv
+  domain: 搜索/问答
+  training: RL
+  privileged: true
+  summary: CriticSearch：冻结 critic 看完整轨迹和 gold answer，回顾式给每轮打分（judge，不是似然）。
+- id: '2609.32081'
+  title: Toward Interactive Understanding of Code APIs
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: priv
+  domain: 工具调用/agent
+  training: RL
+  privileged: true
+  summary: critic 看真实 API 描述，给 agent 每一步打分作 GRPO 奖励；测试时不需要。
+- id: '2604.10674'
+  title: 'Skill-SD: Skill-Conditioned Self-Distillation for Multi-turn LLM Agents'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: priv
+  domain: 工具调用/agent
+  training: 蒸馏
+  privileged: true
+  summary: Skill-SD：把轨迹总结成技能作为只给 teacher 的特权信息，重要性加权反向 KL。
+- id: '2603.18683'
+  title: 'HISR: Hindsight Information Modulated Segmental Process Rewards For Multi-turn Agentic Reinforcement Learning'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: priv
+  domain: 工具调用/agent
+  training: RL
+  privileged: true
+  summary: HISR：hindsight 模型与策略的似然比作为片段重要性，调制过程奖励。
+- id: '2609.32694'
+  title: 'IGSD: Environment-Verified Hindsight Self-Distillation for Search Agents'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: priv
+  domain: 搜索/问答
+  training: 蒸馏
+  privileged: true
+  summary: IGSD：特权 hindsight 教师提出查询并实际执行，用答案似然的配对 IG 作蒸馏权重。
+- id: '2610.20664'
+  title: Information-Gain Calibrated On-Policy Distillation for Deep Search Agents
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: priv
+  domain: 搜索/问答
+  training: 蒸馏
+  privileged: true
+  summary: 用检索后的 IG 校准 on-policy 蒸馏的监督预算和方向。
+- id: '2608.01359'
+  title: 'EviSD: Evidence-Conditioned Self-Distillation for Search-Augmented Agents'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: priv
+  domain: 搜索/问答
+  training: 蒸馏
+  privileged: true
+  summary: EviSD：以证据或金标答案为特权上下文给动作重打分，师生差距作 GRPO 优势的有界修正。
+- id: '2611.01987'
+  title: 'Same Trajectory, Different Knowledge: Information-State-Aware On-Policy Distillation for Search Agents'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: priv
+  domain: 搜索/问答
+  training: 蒸馏
+  privileged: true
+  summary: 按学生对事实的可恢复性，在两种特权教师视角之间加权蒸馏。
+- id: '2606.01830'
+  title: 'CAPF: Guiding Search-Agent Rollouts with Credit-Attenuated Privileged Feedback'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: priv
+  domain: 搜索/问答
+  training: RL
+  privileged: true
+  summary: CAPF：训练期可调用验证器侧特权反馈修复 rollout，并衰减该调用的信用。
+- id: '2605.11853'
+  title: 'GEAR: Granularity-Adaptive Advantage Reweighting for LLM Agents via Self-Distillation'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: priv
+  domain: 工具调用/agent
+  training: 蒸馏
+  privileged: true
+  summary: GEAR：金标条件教师与学生的散度确定片段边界，据此重加权优势。
+- id: '2608.04007'
+  title: 'TurnSight: Turn-Level Hindsight Self-Distillation for Tool-Integrated Reasoning'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: priv
+  domain: 工具调用/agent
+  training: 蒸馏
+  privileged: true
+  summary: TurnSight：执行条件下的多视野 hindsight 教师，按方向一致性调制轮级优势。
+- id: '2605.27140'
+  title: 'StepOPSD: Step-Aware Online Preference Self-Distillation for Agent Reinforcement Learning'
+  year: 2026
+  venue: EMNLP 2026 Findings
+  status: accepted
+  group: priv
+  domain: 工具调用/agent
+  training: 蒸馏
+  privileged: true
+  summary: StepOPSD：在 hindsight 增强的 teacher 上下文下重打分，log-prob 差转成每步优势修正。
+- id: '2610.24294'
+  title: 'Not Every User Says It All: Training Tool-Using Agents Beyond Ideal Simulated Users'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: credit
+  domain: 工具调用/agent
+  training: RL
+  privileged: false
+  summary: StaGPO：弱用户设定（用户的部分句子在传给 agent 时被遮掉），按 anchor key 把不同 rollout 里同一情境的轮次分组，算步级优势加到 episode 优势上。
+- id: '2505.10978'
+  title: Group-in-Group Policy Optimization for LLM Agent Training
+  year: 2025
+  venue: NeurIPS 2025
+  status: accepted
+  group: credit
+  domain: 工具调用/agent
+  training: RL
+  privileged: false
+  summary: GiGPO：在跨轨迹重复出现的锚状态上分组算步级相对优势。
+- id: '2602.22817'
+  title: Hierarchy-of-Groups Policy Optimization for Long-Horizon Agentic Tasks
+  year: 2026
+  venue: ICLR 2026
+  status: accepted
+  group: credit
+  domain: 工具调用/agent
+  training: RL
+  privileged: false
+  summary: HGPO：按历史上下文建分层步级组，修正上下文不一致的优势偏差。
+- id: '2606.05885'
+  title: 'When Denser Credit Is Not Enough: Evidence-Calibrated Policy Optimization for Long-Horizon LLM Agent Training'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: credit
+  domain: 工具调用/agent
+  training: RL
+  privileged: false
+  summary: ECPO：锚点优势按样本量收缩并做方差门控；稠密信用不一定稳定。
+- id: '2505.20732'
+  title: 'SPA-RL: Reinforcing LLM Agents via Stepwise Progress Attribution'
+  year: 2025
+  venue: arXiv
+  status: preprint
+  group: credit
+  domain: 工具调用/agent
+  training: RL
+  privileged: false
+  summary: SPA-RL：训练进度估计器，把结果奖励分解到每一步。
+- id: '2509.19199'
+  title: Agentic Reinforcement Learning with Implicit Step Rewards
+  year: 2025
+  venue: arXiv
+  status: preprint
+  group: credit
+  domain: 工具调用/agent
+  training: RL
+  privileged: false
+  summary: iStar：用轨迹偏好训练隐式过程奖励，得到轮级奖励。
+- id: '2505.11821'
+  title: Reinforcing Multi-Turn Reasoning in LLM Agents via Fine-Grained Reward Structure and Credit Assignment
+  year: 2025
+  venue: arXiv
+  status: preprint
+  group: credit
+  domain: 工具调用/agent
+  training: RL
+  privileged: false
+  summary: MT-GRPO：针对终局、延迟、逐轮三种奖励结构分别推导 GRPO 和 PPO 变体，逐轮的稠密奖励在多轮搜索和游戏任务上更好。
+- id: '2604.02869'
+  title: Multi-Turn Reinforcement Learning for Tool-Calling Agents with Iterative Reward Calibration
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: credit
+  domain: 工具调用/agent
+  training: RL
+  privileged: false
+  summary: 在 τ-bench 上迭代校准稠密的每轮奖励，避免和最终目标错位。
+- id: '2512.17008'
+  title: 'Turn-PPO: Turn-Level Advantage Estimation with PPO for Improved Multi-Turn RL in Agentic LLMs'
+  year: 2025
+  venue: EACL 2026
+  status: published
+  group: credit
+  domain: 工具调用/agent
+  training: RL
+  privileged: false
+  summary: Turn-PPO：轮级 MDP 上用 critic 估计优势。
+- id: '2509.14480'
+  title: Process-Supervised Reinforcement Learning for Interactive Multimodal Tool-Use Agents
+  year: 2025
+  venue: arXiv
+  status: preprint
+  group: credit
+  domain: 工具调用/agent
+  training: RL
+  privileged: false
+  summary: TARL：LLM 评审给每一轮打分，配 GPT-4 用户模拟器在 τ-bench 上训练。
+- id: '2603.08754'
+  title: Hindsight Credit Assignment for Long-Horizon LLM Agents
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: credit
+  domain: 工具调用/agent
+  training: RL
+  privileged: false
+  summary: HCAPO：LLM 事后评审修正步级 Q 值。
+- id: '2609.27532'
+  title: 'ProCredit: From Outcome Rewards to Progress Credit in Agentic Reinforcement Learning'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: credit
+  domain: 工具调用/agent
+  training: RL
+  privileged: true
+  summary: ProCredit：每一轮之后重跑任务的验收检查，按已验证进度的变化给这一轮奖励。
+- id: '2603.01481'
+  title: 'Harmonizing Dense and Sparse Signals in Multi-turn RL: Dual-Horizon Credit Assignment for Industrial Sales Agents'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: credit
+  domain: 对话/澄清
+  training: RL
+  privileged: false
+  summary: DuCA：轮级和会话级奖励分开归一化再合并（销售对话、用户模拟器）。
+- id: '2608.17499'
+  title: 'Towards Better Agents for Multi-Turn User Interaction: The Next User Turn Is More Than Context'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: credit
+  domain: 对话/澄清
+  training: RL
+  privileged: false
+  summary: FACA：把下一轮用户反应对齐到前一段交互，得到局部反应优势，加到终局优势上；τ 系列 9 个域平均 +5.91（8B）。
+- id: '2606.15532'
+  title: 'EIBench: A Simulator-Based Benchmark and Turn-Credit RL for Emotion Management'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: credit
+  domain: 对话/澄清
+  training: RL
+  privileged: false
+  summary: EIBench：模拟器状态变化直接当轮级奖励（情绪管理）。
+- id: '2603.12109'
+  title: On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+  year: 2026
+  venue: ICML 2026
+  status: accepted
+  group: credit
+  domain: 对话/澄清
+  training: RL
+  privileged: false
+  summary: 指出结果 RL 会让 agent 不再提问（信息自锁），用方向性 critique 重加权优势。
+- id: '2511.08798'
+  title: Structured Uncertainty guided Clarification for LLM Agents
+  year: 2025
+  venue: ACL 2026 Findings
+  status: published
+  group: voi
+  domain: 工具调用/agent
+  training: RL
+  privileged: false
+  summary: SAGE-Agent：在工具参数及其取值域上定义结构化不确定性，用 EVPI 选问题，成本模型防重复提问；也用作训练信号。
+- id: '2610.12655'
+  title: 'CLEAT: Learning Value-Guided Clarification for Interactive Agents'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: voi
+  domain: 对话/澄清
+  training: RL
+  privileged: false
+  summary: CLEAT：用同一历史下的成对 rollout 估计“提问相对直接继续的残差价值”，联合训练提问控制器和任务策略。
+- id: '2604.14624'
+  title: 'Asking What Matters: Reward-Driven Clarification for Software Engineering Tasks'
+  year: 2026
+  venue: ICML 2026
+  status: accepted
+  group: voi
+  domain: 代码/SWE
+  training: RL
+  privileged: true
+  summary: CLARITI：四阶段奖励（去冗余、多样性与具体性、可回答性、Shapley 加权的任务相关性）；与其他 issue 的问题相似就扣分，压制模板化泛问。
+- id: '2602.11199'
+  title: 'When and What to Ask: AskBench and Rubric-Guided RLVR for LLM Clarification'
+  year: 2026
+  venue: ACL 2026 Findings
+  status: accepted
+  group: voi
+  domain: 对话/澄清
+  training: RL
+  privileged: true
+  summary: AskBench：rubric 列出缺失槽位，问中加分，没对准任何槽位扣分，过早作答重罚。
+- id: '2512.13159'
+  title: 'SpeakRL: Synergizing Reasoning, Speaking, and Acting in Language Models with Reinforcement Learning'
+  year: 2025
+  venue: IWSLT 2026
+  status: published
+  group: voi
+  domain: 工具调用/agent
+  training: RL
+  privileged: false
+  summary: SpeakRL：GRPO 用任务成功、对话长度和 LLM 评审的问题质量作奖励。
+- id: '2610.10740'
+  title: 'Conversational Task Disambiguation over Tabular Data: Leakage-Aware Formulation, Benchmark Suite, and Training'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: hack
+  domain: SQL/数据
+  training: RL
+  privileged: false
+  summary: AmbiTab：形式化 oracle leakage，给出不靠 LLM 评委的三类泄漏诊断（完美 responder 差值、随机化任务规格、对抗探针）。
+- id: '2611.15426'
+  title: 'SimRec: Learning to Search, Ask, and Recommend from Simulated Interaction'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: hack
+  domain: 个性化/推荐
+  training: RL
+  privileged: false
+  summary: SimRec：知道目标物品的模拟器会泄漏目标，于是模拟器只拿需求、不拿目标 ID。
+- id: '2603.00540'
+  title: 'LOGIGEN: Logic-Driven Generation of Verifiable Agentic Tasks'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: hack
+  domain: 工具调用/agent
+  training: 训练（方式未核实）
+  privileged: false
+  summary: LOGIGEN：低温模拟器训练奖励更高，但换到分布外模拟器性能先升后崩（过拟合模拟器）。
+- id: '2511.02208'
+  title: Training Proactive and Personalized LLM Agents
+  year: 2025
+  venue: COLM 2026
+  status: accepted
+  group: hack
+  domain: 工具调用/agent
+  training: RL
+  privileged: false
+  summary: PPP / UserVille：不惩罚就过度提问；按模拟器打的回答成本分级扣分。
+- id: '2610.24809'
+  title: 'Ask, Don''t Guess: Targeted Clarification for Speech Recognition Errors'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: lossy
+  domain: 语音
+  training: 只训练辅助模块
+  privileged: false
+  summary: PARDON：用干净音频监督训练反事实增益打分器，定位可疑片段，只请用户重说这一段。
+- id: '2605.25404'
+  title: 'Proactive for Uncertainty: Cause-Aware Error Diagnosis and Interactive Clarification for Spoken Dialogue Systems'
+  year: 2026
+  venue: EMNLP 2026 Findings
+  status: accepted
+  group: lossy
+  domain: 语音
+  training: 只训练辅助模块
+  privileged: false
+  summary: 把 ASR 错误分成感知、理解、删除三类并定位片段，再做针对性澄清。
+- id: '2609.30625'
+  title: Audio LLMs Know When They Can't Hear You
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: lossy
+  domain: 语音
+  training: 只训练辅助模块
+  privileged: false
+  summary: 在冻结音频编码器上训练可靠性预测器，不可靠时先澄清；只能判整句。
+- id: '2610.34653'
+  title: 'Heard Enough to Act: Early Tool Calling in Spoken Dialogue Systems'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: lossy
+  domain: 语音
+  training: SFT
+  privileged: false
+  summary: 判断已听到的片段够不够调用工具（τ² 音频版）。
+- id: '2503.01940'
+  title: 'AskToAct: Enhancing LLMs Tool Use via Self-Correcting Clarification'
+  year: 2025
+  venue: EMNLP 2025
+  status: accepted
+  group: lossy
+  domain: 工具调用/agent
+  training: SFT
+  privileged: false
+  summary: AskToAct：系统地删掉 query 里的关键参数、保留原值作答案，自动构造澄清训练数据，加纠错样本。
+- id: '2507.21389'
+  title: Teaching Language Models To Gather Information Proactively
+  year: 2025
+  venue: EMNLP 2025 Findings
+  status: published
+  group: lossy
+  domain: 对话/澄清
+  training: RL
+  privileged: false
+  summary: 遮掉任务关键信息构造部分给定的任务，强化微调奖励能问出新隐含信息的问题。
+- id: '2610.09484'
+  title: 'MIMESIS: Learning User Simulators as Training Environments for Interactive Agents'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: lossy
+  domain: 对话/澄清
+  training: RL
+  privileged: false
+  summary: MIMESIS：用真人对话训练 9B 用户模拟器（含不答、只答一部分、先漏信息等行为），冻结后作 RL 环境。
+- id: '2610.21156'
+  title: 'Stop Training Against Soft Users: Mentalized Adversarial Self-Play for Proactive Dialogue'
+  year: 2026
+  venue: EMNLP 2026
+  status: accepted
+  group: lossy
+  domain: 对话/澄清
+  training: RL
+  privileged: false
+  summary: MASP：对话建成部分可观测博弈，用户和系统交替自博弈，针对理性抵抗型用户。
+- id: '2605.12894'
+  title: 'Beyond Cooperative Simulators: Generating Realistic User Personas for Robust Evaluation of LLM Agents'
+  year: 2026
+  venue: COLM 2026 Workshop
+  status: workshop
+  group: lossy
+  domain: 工具调用/agent
+  training: 训练（方式未核实）
+  privileged: false
+  summary: PPol：搜索不愿透露信息的 persona 生成程序，用它训练 agent，真人研究成功率提升 23%。
+- id: '2605.27209'
+  title: 'Learning to Act under Noise: Enhancing Agent Robustness via Noisy Environments'
+  year: 2026
+  venue: arXiv
+  status: preprint
+  group: lossy
+  domain: 工具调用/agent
+  training: RL
+  privileged: false
+  summary: NoisyAgent：只在部分 rollout 里注入用户侧和工具侧噪声，难度逐步加大。

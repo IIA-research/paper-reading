@@ -320,3 +320,37 @@ select{cursor:pointer}
 .by .lang.only{padding:0 7px;color:var(--muted)}
 .md:lang(zh-Hans){line-height:1.8}
 .md:lang(zh-Hans) pre{line-height:1.6}
+
+/* topic pages (topics/<slug>.yaml): findings, a comparison table, grouped paper rows */
+.tstat{margin-top:-14px;font-size:14px;color:var(--muted)}
+.tsec{margin:34px 0 0}
+.th2{font-family:var(--sans);font-size:22px;font-weight:600;letter-spacing:-.01em;padding-bottom:10px;border-bottom:1px solid var(--rule-strong);margin-bottom:6px}
+.tfind{margin:0;padding:0 0 0 1.4em;display:flex;flex-direction:column;gap:2px}
+.tfind>li{padding:12px 0;border-bottom:1px solid var(--rule)}
+.tfind>li::marker{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.tfind p{margin:0;max-width:78ch;color:var(--fg-2)}
+.tfind p b{color:var(--fg);font-weight:600}
+.trefs{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:13.5px;max-width:78ch}
+.trefs a{font-family:var(--serif);font-size:15px;color:var(--fg);text-underline-offset:3px;text-decoration-color:var(--rule-strong)}
+.trefs a:hover{text-decoration-color:var(--fg)}
+.trefs span{color:var(--muted)}
+.trefs span::before{content:" — "}
+.tcmp{overflow-x:auto;margin-top:4px}
+.tcmp table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px}
+.tcmp th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--rule-strong)}
+.tcmp td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--fg-2)}
+.tcmp td:first-child a{font-family:var(--serif);font-size:15px;color:var(--fg);text-underline-offset:3px;text-decoration-color:var(--rule-strong)}
+.tjump{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 4px;font-size:14px}
+.tjump a{color:var(--fg-2);text-decoration:none;display:inline-flex;gap:6px;align-items:baseline}
+.tjump a:hover{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.tjump a span{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.tnote{font-size:13.5px;color:var(--muted);margin:6px 0 0;max-width:78ch}
+.tgroup{margin-top:26px;scroll-margin-top:12px}
+.tg{font-family:var(--sans);font-size:17px;font-weight:600;margin:0;display:flex;gap:8px;align-items:baseline}
+.tg span{font-family:var(--mono);font-size:12.5px;font-weight:400;color:var(--muted)}
+.tgd{margin:2px 0 4px;font-size:13.5px;color:var(--muted);max-width:78ch}
+.row .meta .tpriv,.row .meta .tin{font-size:12px;font-weight:600;color:var(--fg-2);background:var(--hover);border-radius:4px;padding:0 6px;line-height:20px}
+.row .meta .tin{background:transparent;border:1px solid var(--rule-strong)}
+
+.pnav{flex-wrap:wrap;row-gap:0}   /* a third tab (topic pages) must wrap on phones, not scroll the page */
+.tsec:lang(zh-Hans) .tfind p,.tsec:lang(zh-Hans) .trefs,.tgroup:lang(zh-Hans) .s{line-height:1.75}
