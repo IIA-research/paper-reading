@@ -54,7 +54,7 @@ The bottom of every paper page is a comment thread. Sign in with GitHub to comme
 
 ## Topic pages
 
-`topics/<slug>.yaml` becomes a page `<slug>.html` with its own tab (first one: `topics/ig-rewards.yaml`, on information-gain rewards and privileged training signals). Papers listed on a topic page are **not** added to the reading list: ones already in `papers.yaml` link to their paper page, the rest link to arXiv. A topic file has `title`, `nav`, `intro`, `groups`, optional `findings` and `compare`, and `papers` (each with `id`, `title`, `group`, `venue`, `status`, `domain`, `training`, `privileged`, `summary`).
+`topics/<slug>.yaml` becomes a page `<slug>.html` with its own tab. Papers listed on a topic page are **not** added to the reading list: ones already in `papers.yaml` link to their paper page, the rest link to arXiv. A topic file has `title`, `nav`, `intro`, `groups`, optional `findings` and `compare`, and `papers` (each with `id`, `title`, `group`, `venue`, `status`, `domain`, `training`, `privileged`, `summary`).
 
 ## Local preview
 
