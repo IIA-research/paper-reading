@@ -15176,3 +15176,995 @@
   model: LLM
   topic: Learned controller for when to ask, look up or act
   summary: 'SURE-Act trains a small controller (frozen Qwen3-1.7B with LoRA and a linear head) that, before each turn of an untrained tool-using agent in ToolSandbox, scores four action types (ask the user, read-only query, reversible or irreversible action); labels come from forcing each type once and running to the end (success − cost − critical error). It almost never picks asking (0.36%), and gains on unseen task families are small (+0.02 to +0.06).'
+- id: '2510.14967'
+  title: 'Information Gain-based Policy Optimization: A Simple and Effective Approach for Multi-Turn Search Agents'
+  url: https://arxiv.org/abs/2510.14967
+  year: 2025
+  venue: ICLR 2026
+  status: accepted
+  venue_source: 'arXiv comment: Accepted by ICLR 2026'
+  venue_iia: ICLR 2026
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Turn-level information-gain rewards for search agents'
+  summary: 'Rewards each turn by the increase in the policy''s teacher-forced log-probability of the ground-truth answer after that turn, combined with the outcome reward, so multi-turn search agents get dense credit even when no rollout in a group answers correctly.'
+- id: '2607.16244'
+  title: 'CIGPO: Contextual Information-Gain Policy Optimization for Multi-Turn Evidence-Reading LLM Agents'
+  url: https://arxiv.org/abs/2607.16244
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Answer-likelihood gain as a per-turn signal for evidence-reading agents'
+  summary: 'Uses the marginal gain in a frozen reference model''s log-likelihood of the ground-truth answer as a per-turn signal for multi-turn evidence-reading agents, normalized separately from the F1 reward and weighted with a curriculum.'
+- id: '2603.22293'
+  title: 'TIPS: Turn-Level Information-Potential Reward Shaping for Search-Augmented LLMs'
+  url: https://arxiv.org/abs/2603.22293
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Potential-based turn rewards from answer likelihood'
+  summary: 'Gives each reasoning and tool-call turn a reward equal to the increase in a teacher model''s likelihood of the correct answer, framed as potential-based reward shaping; improves over GRPO and PPO baselines on seven QA benchmarks.'
+- id: '2611.23824'
+  title: 'Evidence-Based Credit Assignment for Search-Augmented Language Models'
+  url: https://arxiv.org/abs/2611.23824
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Evidence-only answer-likelihood credit for search agents'
+  summary: 'Adds a training-only signal for how much retrieved documents raise the likelihood of a reference answer. A frozen policy snapshot scores it from the question and the retrieved documents only, so the agent''s own thoughts and queries do not earn credit.'
+- id: '2607.13501'
+  title: 'LOTAPO: Leave-One-Turn Attribution for Self-Generated Process Rewards in Multi-Turn Search Reasoning'
+  url: https://arxiv.org/abs/2607.13501
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Leave-one-turn answer-likelihood attribution'
+  summary: 'Replaces each search turn and its retrieval result with a placeholder and measures the change in the policy''s log-likelihood of the gold answer, then keeps only process advantages whose sign agrees with this attribution.'
+- id: '2607.13988'
+  title: 'TRACE: Turn-level Reward Assignment via Credit Estimation for Long-Horizon Agents'
+  url: https://arxiv.org/abs/2607.13988
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'TD credit from a frozen model''s answer log-probabilities'
+  summary: 'Turns a frozen reference model''s gold-answer log-probabilities at tool-call boundaries into log-ratio state values and rewards each action by their temporal-difference change, with no extra critic or process labels.'
+- id: '2604.15148'
+  title: 'IG-Search: Step-Level Information Gain Rewards for Search-Augmented Reasoning'
+  url: https://arxiv.org/abs/2604.15148
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Step-level information gain against random documents'
+  summary: 'Rewards each search step by how much the retrieved documents raise confidence in the gold answer compared with random documents, and feeds this back to the query tokens through per-token advantage modulation in GRPO.'
+- id: '2505.15107'
+  title: 'StepSearch: Igniting LLMs Search Ability via Step-Wise Proximal Policy Optimization'
+  url: https://arxiv.org/abs/2505.15107
+  year: 2025
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Step-wise PPO with information-gain search rewards'
+  summary: 'Trains search agents with step-wise PPO using intermediate rewards based on information gain and redundancy penalties, built on a dataset of sub-question-level search trajectories.'
+- id: '2610.12828'
+  title: 'TreeHCA: Hindsight-Guided Exploration and Credit Assignment for Multi-Turn LLM Agents'
+  url: https://arxiv.org/abs/2610.12828
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Hindsight-guided tree exploration and credit assignment'
+  summary: 'Uses changes in reference-answer likelihood to revisit intermediate histories and branch alternative continuations, then propagates outcomes through the resulting tree into turn-level advantages with an importance correction.'
+- id: '2610.22331'
+  title: 'KnowGPO: Knowledge-Grouped Policy Optimization for Search Agents'
+  url: https://arxiv.org/abs/2610.22331
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Grouping steps by acquired knowledge'
+  summary: 'Splits the knowledge needed for an answer into atomic conditions, groups trajectory steps that have satisfied the same conditions, and rewards the knowledge gained between consecutive steps.'
+- id: '2606.03329'
+  title: 'InfoMem: Training Long-Context Memory Agents with Answer-Conditioned Information Gain'
+  url: https://arxiv.org/abs/2606.03329
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Answer-conditioned information gain for memory agents'
+  summary: 'Rewards a chunk-wise memory agent by how much its final memory raises the per-token log-likelihood of the ground-truth answer, applied only to successful trajectories and normalized before combining with other rewards.'
+- id: '2602.12342'
+  title: 'Intrinsic Credit Assignment for Long Horizon Interaction'
+  url: https://arxiv.org/abs/2602.12342
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Elicitation
+  also: []
+  type: Method
+  dims: [What]
+  user: User simulator
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Rewarding belief change toward the target in information seeking'
+  summary: 'Rewards intermediate turns by the change in the probability the agent itself assigns to the target solution. Trained on synthetic interaction data, it beats outcome-only RL and transfers to customer-service and personalization tasks.'
+- id: '2606.29745'
+  title: 'ECHO: Learning Epistemically Adaptive Language Agents with Turn-Level Credit'
+  url: https://arxiv.org/abs/2606.29745
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Elicitation
+  also: []
+  type: Method
+  dims: [What]
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Posterior-sensitive turn credit for information seeking'
+  summary: 'Formulates multi-turn information seeking as a belief-state decision process and trains agents with a clipped policy-gradient objective whose turn-level rewards depend on the posterior over the hidden task variable; tested on a new clue-selection game and a multi-agent coordination game.'
+- id: '2601.17828'
+  title: 'Aligning Medical Conversational AI through Online Reinforcement Learning with Information-Theoretic Rewards'
+  url: https://arxiv.org/abs/2601.17828
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Elicitation
+  also: []
+  type: Method
+  dims: [What]
+  user: User simulator
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Information-gain rewards for medical history taking'
+  summary: 'Trains a model to interview simulated patients and write the history of present illness with online GRPO and information-theoretic rewards, learning questioning strategies without collected human conversations.'
+- id: '2605.04984'
+  title: 'Self-Induced Outcome Potential: Turn-Level Credit Assignment for Agents without Verifiers'
+  url: https://arxiv.org/abs/2605.04984
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Turn credit without gold verifiers via outcome clusters'
+  summary: 'Clusters final answers from multiple rollouts into outcome modes and rewards turns that raise posterior support for reliable modes, extending information-potential shaping to tasks without gold verifiers.'
+- id: '2602.00845'
+  title: 'Optimizing Agentic Reasoning with Retrieval via Synthetic Semantic Information Gain Reward'
+  url: https://arxiv.org/abs/2602.00845
+  year: 2026
+  venue: ICML 2026
+  status: accepted
+  venue_source: 'arXiv comment: Accepted by ICML''26'
+  venue_iia: ICML 2026
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Semantic information gain as an intrinsic retrieval reward'
+  summary: 'Defines information gain as uncertainty reduction over the model''s belief and estimates it from output distributions with semantic clustering by bidirectional entailment, used as an intrinsic reward for retrieval-augmented reasoning.'
+- id: '2610.20832'
+  title: 'Amortizing Sequential Experimental Design in Reasoning LLMs'
+  url: https://arxiv.org/abs/2610.20832
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Elicitation
+  also: []
+  type: Method
+  dims: [What]
+  user: User simulator
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Training question selection with expected information gain'
+  summary: 'Trains the reasoning that guides question selection with expected-information-gain rewards computed under an externally specified generative model. Policies trained on Twenty Questions gather information better and transfer to the clinical dialogue benchmark Medi-Q.'
+- id: '2609.27987'
+  title: 'PCQC: Privileged Counterfactual Question Credit for Multi-Turn Medical Dialogue'
+  url: https://arxiv.org/abs/2609.27987
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Elicitation
+  also: []
+  type: Method
+  dims: [What]
+  user: User simulator
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Privileged counterfactual credit for unasked questions'
+  summary: 'During training, uses privileged patient facts to answer questions the policy did not ask, scores each question-answer pair with a frozen diagnostic model by how strongly it supports the correct diagnosis, and turns the comparisons into question-level credit alongside outcome RL.'
+- id: '2605.22240'
+  title: 'Unlocking Proactivity in Task-Oriented Dialogue'
+  url: https://arxiv.org/abs/2605.22240
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Elicitation
+  also: []
+  type: Method
+  dims: [What]
+  user: User simulator
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Hidden user concerns as a training-time privileged view'
+  summary: 'Builds a user simulator whose personas carry hidden concerns and per-turn persuasion states, then trains the agent with on-policy self-distillation from a concern-aware view of the same policy into its conversation-only view, plus refinement from simulated state transitions.'
+- id: '2602.04942'
+  title: 'Privileged Information Distillation for Language Models'
+  url: https://arxiv.org/abs/2602.04942
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: Unspecified
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Distilling agents from privileged, action-only information'
+  summary: 'Distills frontier agents whose reasoning is hidden: a teacher conditioned on privileged information and an unconditioned student are trained jointly in one model (π-Distill), with an alternative that uses RL plus a reverse-KL penalty to the privileged teacher (OPSD).'
+- id: '2511.12159'
+  title: 'CriticSearch: Fine-Grained Credit Assignment for Search Agents via a Retrospective Critic'
+  url: https://arxiv.org/abs/2511.12159
+  year: 2025
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Retrospective privileged critic for turn rewards'
+  summary: 'A frozen critic LLM that sees the full trajectory and the gold answer retrospectively scores each turn, giving dense turn-level rewards for training search agents.'
+- id: '2609.32081'
+  title: 'Toward Interactive Understanding of Code APIs'
+  url: https://arxiv.org/abs/2609.32081
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Evaluation
+  also: []
+  type: Benchmark
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Understanding black-box code APIs through interaction'
+  summary: 'PAU asks agents to query black-box Python APIs with exploratory inputs and describe what they do; the best model still fails on over 45% of cases, mostly from overconfident, premature stopping. Post-training with an asymmetric actor-critic makes models explore more.'
+- id: '2604.10674'
+  title: 'Skill-SD: Skill-Conditioned Self-Distillation for Multi-turn LLM Agents'
+  url: https://arxiv.org/abs/2604.10674
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Self-summarized skills as privileged teacher context'
+  summary: 'Summarizes the agent''s own completed trajectories into natural-language skills given only to the teacher, and distills them into the plain-prompt student with an importance-weighted reverse-KL loss.'
+- id: '2603.18683'
+  title: 'HISR: Hindsight Information Modulated Segmental Process Rewards For Multi-turn Agentic Reinforcement Learning'
+  url: https://arxiv.org/abs/2603.18683
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Hindsight-weighted segment process rewards'
+  summary: 'Assigns process rewards per sub-goal segment and weights segments by the likelihood ratio between a hindsight model that knows the outcome and the policy.'
+- id: '2609.32694'
+  title: 'IGSD: Environment-Verified Hindsight Self-Distillation for Search Agents'
+  url: https://arxiv.org/abs/2609.32694
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Environment-verified hindsight self-distillation for search'
+  summary: 'Executes the teacher''s and the student''s proposed queries from the same failed state and uses their paired information gain on the answer as a soft weight for self-distillation.'
+- id: '2610.20664'
+  title: 'Information-Gain Calibrated On-Policy Distillation for Deep Search Agents'
+  url: https://arxiv.org/abs/2610.20664
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Calibrating on-policy distillation with information gain'
+  summary: 'Shows that on-policy distillation for search agents ignores the evidence each query returns (the first search turn carries 51.1% of the information gain but gets 18.0% of the supervision budget) and calibrates the supervision budget and direction with information gain.'
+- id: '2608.01359'
+  title: 'EviSD: Evidence-Conditioned Self-Distillation for Search-Augmented Agents'
+  url: https://arxiv.org/abs/2608.01359
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Evidence-conditioned self-distillation for search agents'
+  summary: 'Re-scores sampled actions with the same model given supporting evidence (for search actions) or the gold answer (for answer actions) as privileged context, and uses the bounded teacher-student gap to adjust the GRPO advantage.'
+- id: '2611.01987'
+  title: 'Same Trajectory, Different Knowledge: Information-State-Aware On-Policy Distillation for Search Agents'
+  url: https://arxiv.org/abs/2611.01987
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Choosing the privileged view by fact recoverability'
+  summary: 'Weights teacher feedback between a fact-use view, where the teacher sees the relevant fact, and an evidence-seeking view, where it sees the information need, according to how reliably the student can recover the fact.'
+- id: '2606.01830'
+  title: 'CAPF: Guiding Search-Agent Rollouts with Credit-Attenuated Privileged Feedback'
+  url: https://arxiv.org/abs/2606.01830
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Training-time privileged feedback with attenuated credit'
+  summary: 'During training, lets the search agent call verifier-side privileged feedback to repair zero-reward attempts, and attenuates credit for that call so the policy still works without it at deployment.'
+- id: '2605.11853'
+  title: 'GEAR: Granularity-Adaptive Advantage Reweighting for LLM Agents via Self-Distillation'
+  url: https://arxiv.org/abs/2605.11853
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Divergence from a ground-truth teacher to reweight advantages'
+  summary: 'Compares the student with a ground-truth-conditioned teacher; spikes in their divergence mark segment boundaries and reweight the trajectory-level GRPO advantage.'
+- id: '2608.04007'
+  title: 'TurnSight: Turn-Level Hindsight Self-Distillation for Tool-Integrated Reasoning'
+  url: https://arxiv.org/abs/2608.04007
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Turn-level hindsight self-distillation for tool use'
+  summary: 'Builds execution-conditioned hindsight views with different lookahead horizons, keeps signals whose direction agrees across horizons, and uses them to modulate turn-level RL advantages.'
+- id: '2605.27140'
+  title: 'StepOPSD: Step-Aware Online Preference Self-Distillation for Agent Reinforcement Learning'
+  url: https://arxiv.org/abs/2605.27140
+  year: 2026
+  venue: EMNLP 2026 Findings
+  status: accepted
+  venue_source: 'arXiv comment: Already been accepted as an EMNLP2026 Findings paper'
+  venue_iia: EMNLP 2026 Findings
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Step-level hindsight rescoring as advantage shaping'
+  summary: 'Re-scores action-centered step segments under hindsight-enriched teacher contexts and turns token log-probability gaps into sign-preserving advantage shaping before the GRPO update; evaluated on ALFWorld and Search-QA.'
+- id: '2505.10978'
+  title: 'Group-in-Group Policy Optimization for LLM Agent Training'
+  url: https://arxiv.org/abs/2505.10978
+  year: 2025
+  venue: NeurIPS 2025
+  status: accepted
+  venue_source: 'arXiv comment: NeurIPS 2025'
+  venue_iia: NeurIPS 2025
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Anchor-state step groups for agent RL'
+  summary: 'Adds step-level relative advantages computed over anchor states that recur across trajectories, on top of episode-level group advantages, keeping group-based RL critic-free.'
+- id: '2602.22817'
+  title: 'Hierarchy-of-Groups Policy Optimization for Long-Horizon Agentic Tasks'
+  url: https://arxiv.org/abs/2602.22817
+  year: 2026
+  venue: ICLR 2026
+  status: accepted
+  venue_source: 'arXiv comment: Accepted at ICLR 2026'
+  venue_iia: ICLR 2026
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Hierarchical step groups by context consistency'
+  summary: 'Assigns each step to hierarchical groups by how consistent their histories are, fixing the biased step-level advantages that arise when grouped steps have different contexts.'
+- id: '2606.05885'
+  title: 'When Denser Credit Is Not Enough: Evidence-Calibrated Policy Optimization for Long-Horizon LLM Agent Training'
+  url: https://arxiv.org/abs/2606.05885
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Calibrating dense step credit under few rollouts'
+  summary: 'Shows that rare but lucky actions get oversized step-level advantages under limited rollouts, and calibrates credit by shrinking low-count action advantages and down-weighting noisy anchor states; evaluated on ALFWorld and WebShop.'
+- id: '2505.20732'
+  title: 'SPA-RL: Reinforcing LLM Agents via Stepwise Progress Attribution'
+  url: https://arxiv.org/abs/2505.20732
+  year: 2025
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Learned stepwise progress attribution'
+  summary: 'Trains a progress estimator that decomposes the final reward into per-step contributions and combines them with an action-grounding signal during policy optimization.'
+- id: '2509.19199'
+  title: 'Agentic Reinforcement Learning with Implicit Step Rewards'
+  url: https://arxiv.org/abs/2509.19199
+  year: 2025
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Implicit step rewards from a trajectory-level DPO objective'
+  summary: 'Alternately trains an implicit process reward model with a trajectory-level DPO objective and uses its implicit step rewards for step-level advantages combined with episode-level ones.'
+- id: '2505.11821'
+  title: 'Reinforcing Multi-Turn Reasoning in LLM Agents via Fine-Grained Reward Structure and Credit Assignment'
+  url: https://arxiv.org/abs/2505.11821
+  year: 2025
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'GRPO and PPO with turn-level reward structures'
+  summary: 'Derives GRPO and PPO variants for terminal, delayed and per-turn reward structures; dense per-turn rewards help on multi-turn search and game agent tasks.'
+- id: '2512.17008'
+  title: 'Turn-PPO: Turn-Level Advantage Estimation with PPO for Improved Multi-Turn RL in Agentic LLMs'
+  url: https://arxiv.org/abs/2512.17008
+  year: 2025
+  venue: EACL 2026
+  status: published
+  venue_source: 'arXiv journal_ref: EACL 2026'
+  venue_iia: EACL 2026
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Turn-level PPO for multi-turn agents'
+  summary: 'Finds PPO more robust than GRPO for multi-turn agents and proposes a PPO variant on a turn-level MDP, evaluated on WebShop and Sokoban.'
+- id: '2509.14480'
+  title: 'Process-Supervised Reinforcement Learning for Interactive Multimodal Tool-Use Agents'
+  url: https://arxiv.org/abs/2509.14480
+  year: 2025
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: User simulator
+  training: RL
+  modality:
+  - Text
+  - Audio
+  model: LLM
+  topic: 'LLM-judged turn rewards for tool-use agents'
+  summary: 'Uses an LLM judge to give turn-level rewards in a sandbox that supports interleaved speech-text rollouts, plus a curriculum that mixes in math problems; improves the pass rate on text-based τ-bench by over 6% compared with strong RL baselines.'
+- id: '2603.08754'
+  title: 'Hindsight Credit Assignment for Long-Horizon LLM Agents'
+  url: https://arxiv.org/abs/2603.08754
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Hindsight credit assignment with the LLM as critic'
+  summary: 'Uses the LLM itself as a post-hoc critic to refine step-level Q-values through hindsight reasoning, with multi-scale advantages; with Qwen2.5-7B-Instruct it beats GRPO by 7.7% on WebShop and 13.8% on ALFWorld.'
+- id: '2609.27532'
+  title: 'ProCredit: From Outcome Rewards to Progress Credit in Agentic Reinforcement Learning'
+  url: https://arxiv.org/abs/2609.27532
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: None
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Verified progress as turn-level credit'
+  summary: 'Reruns the task''s acceptance checks after each turn and rewards the turn by its change in verified progress, assigning credit both across attempts and across turns; evaluated on AppWorld.'
+- id: '2603.01481'
+  title: 'Harmonizing Dense and Sparse Signals in Multi-turn RL: Dual-Horizon Credit Assignment for Industrial Sales Agents'
+  url: https://arxiv.org/abs/2603.01481
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: User simulator
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Separately normalized turn and session rewards for sales agents'
+  summary: 'Normalizes advantages from turn-level and session-level rewards separately before fusing them; with a user simulator for sales conversations, conversion rate rises 6.82% relative to GRPO and sentence repetition falls 82.28%.'
+- id: '2606.15532'
+  title: 'EIBench: A Simulator-Based Benchmark and Turn-Credit RL for Emotion Management'
+  url: https://arxiv.org/abs/2606.15532
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Evaluation
+  also: []
+  type: Benchmark
+  dims: []
+  user: User simulator
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Simulator-tracked user states for evaluating and training emotion management'
+  summary: 'EIBench has 2,222 emotion-management scenarios in which an LLM user updates an emotion-relation state each turn. CTC-GRPO reuses these per-turn state updates as dense turn-level feedback with the final outcome reward, raising Qwen3-8B from -22.4 to +22.4.'
+- id: '2603.12109'
+  title: 'On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents'
+  url: https://arxiv.org/abs/2603.12109
+  year: 2026
+  venue: ICML 2026
+  status: accepted
+  venue_source: 'arXiv comment: Accepted by ICML 2026'
+  venue_iia: ICML 2026
+  section: Elicitation
+  also: []
+  type: Method
+  dims: [What]
+  user: Unspecified
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Information self-locking under outcome-based RL'
+  summary: 'Finds that outcome-based RL can make agents stop eliciting informative feedback and stop using the evidence they get, because weak belief tracking hides the credit of informative actions; reweighting advantages with directional critiques (AREW) mitigates this across 9 agentic tasks.'
+- id: '2603.00540'
+  title: 'LOGIGEN: Logic-Driven Generation of Verifiable Agentic Tasks'
+  url: https://arxiv.org/abs/2603.00540
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: User simulator
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Logic-driven synthesis of verifiable agentic tasks'
+  summary: 'Synthesizes 20,000 tasks across 8 domains whose validity is checked by exact state equivalence, then trains with SFT on verified trajectories and RL with dense state rewards; LOGIGEN-32B reaches 79.5% success on τ²-Bench.'
+- id: '2605.25404'
+  title: 'Proactive for Uncertainty: Cause-Aware Error Diagnosis and Interactive Clarification for Spoken Dialogue Systems'
+  url: https://arxiv.org/abs/2605.25404
+  year: 2026
+  venue: EMNLP 2026 Findings
+  status: accepted
+  venue_source: 'arXiv comment: Accepted to EMNLP 2026 (findings)'
+  venue_iia: EMNLP 2026 Findings
+  section: Elicitation
+  also: []
+  type: Method
+  dims: [What]
+  user: Static dataset
+  training: SFT
+  modality:
+  - Text
+  - Audio
+  model: Speech
+  topic: 'Cause-aware ASR error diagnosis for targeted clarification'
+  summary: 'Small detectors on ASR latent representations split token-level errors into perception, comprehension and deletion failures, and the LLM uses this diagnosis to run targeted multi-turn clarification.'
+- id: '2609.30625'
+  title: 'Audio LLMs Know When They Can''t Hear You'
+  url: https://arxiv.org/abs/2609.30625
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Understanding
+  also: []
+  type: Method
+  dims: [When]
+  user: Static dataset
+  training: SFT
+  modality:
+  - Text
+  - Audio
+  model: Speech
+  topic: 'Detecting unreliable transcription before answering'
+  summary: 'Audio LLMs judge their own transcription reliability poorly when prompted, but a light predictor on the frozen audio encoder''s representations detects unreliable queries (81.10% in-domain macro-F1) and can trigger a clarification request first.'
+- id: '2610.34653'
+  title: 'Heard Enough to Act: Early Tool Calling in Spoken Dialogue Systems'
+  url: https://arxiv.org/abs/2610.34653
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Execution
+  also: []
+  type: Method
+  dims: [When]
+  user: Static dataset
+  training: SFT
+  modality:
+  - Text
+  - Audio
+  model: Speech
+  topic: 'Calling tools as soon as speech is sufficient'
+  summary: 'Builds 26,694 synthetic spoken dialogues (786 hours, 48 domains) labeled with the earliest point at which the speech grounds a tool call and its arguments, and trains an omni-modal model to make this decision chunk by chunk; also releases an audio rendering of τ²-bench.'
+- id: '2610.21156'
+  title: 'Stop Training Against Soft Users: Mentalized Adversarial Self-Play for Proactive Dialogue'
+  url: https://arxiv.org/abs/2610.21156
+  year: 2026
+  venue: EMNLP 2026
+  status: accepted
+  venue_source: 'arXiv comment: Accepted to EMNLP 2026 (Main Conference)'
+  venue_iia: EMNLP 2026
+  section: Elicitation
+  also: []
+  type: Method
+  dims: []
+  user: User simulator
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Adversarial self-play against rationally resisting users'
+  summary: 'Treats proactive dialogue as a partially observable game against a rationally resisting user whose mental state is a BDI latent state, and alternates self-play updates of the system and user policies.'
+- id: '2605.27209'
+  title: 'Learning to Act under Noise: Enhancing Agent Robustness via Noisy Environments'
+  url: https://arxiv.org/abs/2605.27209
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: User simulator
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Training agents with injected user and tool noise'
+  summary: 'Injects user noise (ambiguity and variability) and tool noise (failures and anomalies) into agent RL to close the gap between curated training settings and real interaction.'
+- id: '2608.17499'
+  title: 'Towards Better Agents for Multi-Turn User Interaction: The Next User Turn Is More Than Context'
+  url: https://arxiv.org/abs/2608.17499
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-11-29)
+  venue_iia: arXiv
+  section: Training
+  also: []
+  type: Method
+  dims: []
+  user: User simulator
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: 'Next user turn as local credit'
+  summary: 'Aligns each next user reaction with the preceding stretch of interaction and adds the resulting locally normalized reaction advantage to the verified outcome advantage; improves the nine-domain τ-family average by 5.91 and 10.22 points at 8B and 14B.'
