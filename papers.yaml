@@ -481,6 +481,25 @@
   model: VLM
   topic: Fidelity of persona conditioning to behavior
   summary: AgentPersonaBench has 2,460 tasks and 867 traits across four interfaces (questionnaire, chat, web, desktop app) and tests from observable behavior whether persona conditioning actually drives simulated-user behavior.
+- id: '2612.06724'
+  title: 'AIX: Accessibility Tree-Based User Intent Extraction from Mobile UI Trajectories'
+  url: https://arxiv.org/abs/2612.06724
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-12-08)
+  venue_iia: arXiv
+  section: Understanding
+  also: []
+  type: Method
+  dims: [What, How]
+  user: Static dataset
+  training: SFT
+  modality:
+  - Text
+  model: LLM
+  topic: Extracting user intent from mobile UI trajectories via accessibility trees
+  summary: Turns low-level phone operations into semantic action sequences using accessibility-tree regions and trains a small model to abstract them into intents; releases MobileIntent-16K (16,388 trajectories, 205 apps). With a 3B model it reaches 99% of screenshot-based GPT-5 on Bi-Fact F1 using 2.7% of the input tokens.
 - id: '2603.12273'
   title: Aligning Language Models from User Interactions
   url: https://arxiv.org/abs/2603.12273
@@ -647,6 +666,25 @@
   model: LLM
   topic: Mid-task intent shift and intervenability in long-horizon tasks
   summary: Proposes SteER, an interruptible deep-research framework that decides by cost-benefit whether to pause and ask the user or continue, and maintains a dynamic user profile; alignment improves by up to 22.8%.
+- id: '2612.02053'
+  title: Analyzing and Clarifying Software Change Intentions via Project Asset Dependency Mining
+  url: https://arxiv.org/abs/2612.02053
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-12-08)
+  venue_iia: arXiv
+  section: Understanding
+  also: []
+  type: Method
+  dims: [What, How]
+  user: Static dataset
+  training: Training-free
+  modality:
+  - Text
+  model: LLM
+  topic: Grounding brief change requests in project knowledge
+  summary: Builds a project-specific knowledge graph from heterogeneous documents and iteratively retrieves from it to turn brief software change intentions into concrete requirements. On 267 annotated instances from eight projects, it improves correctness, completeness and faithfulness by 110%, 120% and 206% over direct LLM clarification.
 - id: '2601.04886'
   title: Analyzing Message-Code Inconsistency in AI Coding Agent-Authored Pull Requests
   url: https://arxiv.org/abs/2601.04886
@@ -1187,6 +1225,25 @@
   model: LLM
   topic: Proactively discovering and completing user to-dos from the workspace
   summary: A simulated organization generates 120 to-dos and 17 models score 0.23-0.70 end to end; weak models fail at discovery, mid-tier models discover tasks but often stop to ask, strong models fail at execution, and 41-55% of executions by the gpt-6 series end in a question.
+- id: '2611.36908'
+  title: 'AutoPersona: Continuous Personalization Injection for Long-Horizon Tasks'
+  url: https://arxiv.org/abs/2611.36908
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-12-08)
+  venue_iia: arXiv
+  section: Tracking
+  also: []
+  type: Method
+  dims: [What, How]
+  user: Static dataset
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: Keeping user preferences active across a long task chain
+  summary: A dedicated PersonaAgent, trained with SFT and RL, retrieves relevant memories and injects personalized conditions before each subtask while the main agent executes, preparing guidance asynchronously. It improves personalized task accuracy and speed on VitaBench 2.0, Pi-Bench and Persona2Web.
 - id: '2610.10988'
   title: 'Back in Style: A Sociolinguistic Approach to Authoring and Measuring Persona Fidelity in User Simulation'
   url: https://arxiv.org/abs/2610.10988
@@ -1729,6 +1786,26 @@
   model: LLM
   topic: Evaluating clarification ability of code agents
   summary: ClarEval injects missing goals, missing premises and terminology ambiguity into programming tasks, and measures collaboration efficiency with average turns to clarify (ATC) and key-question coverage (KQC); 11 SOTA agents code well but have weak communication strategies.
+- id: '2612.10251'
+  title: Clarification instructions and route-dependent access in simulated household manipulation
+  url: https://arxiv.org/abs/2612.10251
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-12-08)
+  venue_iia: arXiv
+  section: Elicitation
+  also: []
+  type: Analysis
+  dims: [When]
+  user: 'None'
+  training: Training-free
+  modality:
+  - Text
+  - Embodied
+  model: LLM
+  topic: Whether a household robot asks about preferences before choosing a route
+  summary: In BEHAVIOR-1K simulation, a language model chooses a route with the same evidence and cost objective under three instruction conditions. With a clarification-oriented instruction it asked in 31 of 32 presentations, under ordinary and self-directed instructions in none, and a minimum-expected-loss rule asked in 12.
 - id: '2601.16400'
   title: 'Clarify or Answer: Reinforcement Learning for Agentic VQA with Context Under-specification'
   url: https://arxiv.org/abs/2601.16400
@@ -1830,6 +1907,26 @@
   model: LLM
   topic: Code requirement clarification
   summary: ClarifyCodeBench evaluates LLMs' ability to proactively clarify ambiguous requirements before code generation.
+- id: '2612.04314'
+  title: 'ClarifySDK: A Benchmark and Development Kit for Coding Assistants that Ask Questions'
+  url: https://arxiv.org/abs/2612.04314
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-12-08)
+  venue_iia: arXiv
+  section: Elicitation
+  also:
+  - Evaluation
+  type: Benchmark
+  dims: [When, What]
+  user: User simulator
+  training: Not applicable
+  modality:
+  - Text
+  model: LLM
+  topic: Coding tasks with incomplete, ambiguous or contradictory descriptions
+  summary: Extends HumanEval and MBPP with task descriptions that omit requirements, add ambiguity or contradict themselves, plus a private set of 206 tasks and 1,414 variants. Assistants may ask a simulated user before coding and are scored on functional correctness and the efficiency of their clarification.
 - id: 10.1145/3842391
   title: 'ClarifySTL: An Interactive LLM Agent Framework for STL Transformation through Requirements Clarification'
   url: https://doi.org/10.1145/3842391
@@ -2544,6 +2641,25 @@
   model: LLM
   topic: Asking about objectives to uncover misspecified goals
   summary: Adapts an objective-misspecification formulation, where users with skewed beliefs about the system give misleading information, to LLMs, and tests whether prompting models to ask about the user's underlying objective helps identify it. On five IPC planning domains with four LLMs, asking greatly improves performance in some domains.
+- id: '2612.01609'
+  title: Does Eliciting Preferences Personalize? Stated vs Revealed LLM Attribute Priorities in Human-LLM Interaction
+  url: https://arxiv.org/abs/2612.01609
+  year: 2026
+  venue: IUI 2027
+  status: accepted
+  venue_source: 'arXiv comment: Accepted at 32nd International Conference on Intelligent User Interfaces (IUI ''27)'
+  venue_iia: IUI 2027
+  section: Understanding
+  also: []
+  type: Analysis
+  dims: [What, How]
+  user: Static dataset
+  training: Not applicable
+  modality:
+  - Text
+  model: LLM
+  topic: Stated versus revealed priorities for LLM qualities
+  summary: On PRISM, 1,330 participants' stated priorities for qualities such as factuality, safety and helpfulness agree only weakly with those implied by their ratings (rank correlation 0.22). Knowing stated priorities does not improve prediction of new ratings over a single ordering learned from other users.
 - id: '2611.01878'
   title: 'Don''t Guess, Ask Wisely: Benchmarking and Training Proactive Elicitation in Open-Domain LLM Conversations'
   url: https://arxiv.org/abs/2611.01878
@@ -3168,6 +3284,25 @@
   model: LLM
   topic: Game-theoretic worst-case question selection
   summary: Models 20 Questions as a zero-sum game and uses subgame search and CFR to randomize question selection among LLM-proposed candidates; worst-case turn count beats UoT, and the weighted setting improves by 15-40%.
+- id: '2612.05422'
+  title: 'GAPMem: Boundary-First Graph-Constrained Preference Memory Formation for Personalized LLM Agents'
+  url: https://arxiv.org/abs/2612.05422
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-12-08)
+  venue_iia: arXiv
+  section: Tracking
+  also: []
+  type: Method
+  dims: [What, How]
+  user: Static dataset
+  training: Training-free
+  modality:
+  - Text
+  model: LLM
+  topic: Recording when stored preferences apply
+  summary: Links explicit and implicit preferences to evidence and context in a graph that encodes applicability, exclusions, conflicts and updates, and filters preferences by these boundaries before retrieval. An exploratory study on three CUPID cases reports scenario-aware retrieval F1 of 0.82; the authors note the small case set.
 - id: '2610.36561'
   title: 'Governed Sovereign RAG for Public Administration: Tripartite Epistemic Routing, Facet-Guided Clarification, and Deterministic Numeric Verification in Citizen Services'
   url: https://arxiv.org/abs/2610.36561
@@ -3207,6 +3342,25 @@
   model: LLM
   topic: Multi-question-type EIG preference elicitation
   summary: Question types compete by EIG over a particle posterior; in investment recommendation, first-round regret is 0.278 (OPEN 0.678), but multi-type competition rebounds in later rounds.
+- id: '2611.39597'
+  title: 'GUIDER 2.0: Switch-Aware Human Intent Inference for Mobile Manipulation'
+  url: https://arxiv.org/abs/2611.39597
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-12-08)
+  venue_iia: arXiv
+  section: Tracking
+  also: []
+  type: Method
+  dims: [What]
+  user: Human
+  training: SFT
+  modality:
+  - Embodied
+  model: 'None'
+  topic: Detecting mid-trajectory changes of operator intent in shared autonomy
+  summary: Adds a neural detector of intent switches to a probabilistic belief over navigation and manipulation goals in shared autonomy. It detects 96.9% of navigation and 99.11% of manipulation switches within 0.5 s, and on 20 real-robot episodes reaches a sustained correct grasp prediction 1.73 s earlier on average.
 - id: '2611.25855'
   title: 'HabitusMem: Belief Memory over Evolving User Preferences for LLM Agents'
   url: https://arxiv.org/abs/2611.25855
@@ -3629,6 +3783,25 @@
   model: LLM
   topic: Evolving from implicit feedback
   summary: Annotates 12 types of response errors and 8 types of feedback (including unclear-intent types) on LMSYS/WildChat, and improves the agent with KTO and prompt evolution.
+- id: '2612.02814'
+  title: 'Imagine Before You Answer: Inference-Time Planning for Multi-Turn Dialogue'
+  url: https://arxiv.org/abs/2612.02814
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-12-08)
+  venue_iia: arXiv
+  section: Elicitation
+  also: []
+  type: Method
+  dims: [When]
+  user: User simulator
+  training: Training-free
+  modality:
+  - Text
+  model: LLM
+  topic: Choosing replies by simulating how the conversation unfolds
+  summary: For each candidate reply, the model imagines several assistant-user exchanges with an LLM user simulator and scores them with turn-level preference rewards and a conversation-level value, so a clarifying question can beat a confident answer to an ambiguous request. Preliminary results on PRISM and ColBench depend on the planning objective.
 - id: '2602.20424'
   title: Implicit Intelligence - Evaluating Agents on What Users Don't Say
   url: https://arxiv.org/abs/2602.20424
@@ -3904,6 +4077,25 @@
   model: LLM
   topic: Informative input queries for program induction with an LM prior
   summary: 'Frames program induction from examples as Bayesian inference with a language-model prior: the learner picks maximally informative inputs and asks the user for their outputs. The greedy query-selection algorithm has a termination bound, and on CodeARC improves accuracy over an LM-only agent by up to 22 points with up to 10.5 fewer examples.'
+- id: '2611.35585'
+  title: 'Interactive Prompting Assistant: Just-in-Time Requirement Clarification for Agentic Software Development'
+  url: https://arxiv.org/abs/2611.35585
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-12-08)
+  venue_iia: arXiv
+  section: Elicitation
+  also: []
+  type: Method
+  dims: [When, What]
+  user: User simulator
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: Clarifying requirements while the developer is still writing the prompt
+  summary: A lightweight controller reads the evolving prompt token by token and decides to wait, track or verify a concern; a larger model is called only to confirm an issue and write a question. On 100 HiL-Bench tasks with 353 requirement blockers, adding this within-turn clarification before post-hoc clarification raises blocker resolution by 4.5-13.0 points.
 - id: '2611.08286'
   title: 'Interactive Visual Gym: Evaluating Visual Interaction Models with Simulated Users in Interactive Worlds'
   url: https://arxiv.org/abs/2611.08286
@@ -4047,6 +4239,26 @@
   model: LLM
   topic: Effect of clarifying questions on user review and reliance
   summary: In a 180-person controlled experiment, clarifying questions raise satisfaction and the feeling of being understood, but users spend less time checking answers and accept erroneous answers as-is more often, especially for sub-decisions that were clarified.
+- id: '2611.40844'
+  title: 'JARVIS-Bench: Benchmarking Personal Intelligence Agents on Long-Horizon Real-User Daily Traces'
+  url: https://arxiv.org/abs/2611.40844
+  year: 2026
+  venue: NeurIPS 2026
+  status: accepted
+  venue_source: 'arXiv comment: Published in NeurIPS 2026'
+  venue_iia: NeurIPS 2026
+  section: Understanding
+  also:
+  - Tracking
+  type: Benchmark
+  dims: [What]
+  user: Static dataset
+  training: Not applicable
+  modality:
+  - Text
+  model: LLM
+  topic: Implicit preferences and proactive help from real users' daily traces
+  summary: Built from 28-44 days of real users' multimodal self-tracking logs, personas and a 100-question implicit-preference survey, with tasks on implicit preference reasoning, proactive help prediction, emotion modeling and cross-domain transfer. Across 54 LLMs, memory and scale help, but models remain far from robust personal intelligence.
 - id: '2611.12118'
   title: 'Joi-Bench-Task: Benchmarking Task Coordination in Full-duplex Voice Agents through Interactive Simulation'
   url: https://arxiv.org/abs/2611.12118
@@ -4551,6 +4763,26 @@
   model: LLM
   topic: Authorization loss in multi-agent delegation
   summary: MasDrift compares single, centralized and decentralized multi-agent architectures; deeper hierarchies yield more overreach, and re-anchoring every call to the original user request reduces it.
+- id: '2612.10588'
+  title: 'MathClarify: Proactive Clarification for Real-World Multimodal Mathematical Reasoning'
+  url: https://arxiv.org/abs/2612.10588
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-12-08)
+  venue_iia: arXiv
+  section: Elicitation
+  also: []
+  type: Benchmark
+  dims: [When, What]
+  user: User simulator
+  training: Not applicable
+  modality:
+  - Text
+  - Image
+  model: VLM
+  topic: Asking about missing critical information in real math photos
+  summary: 2,421 real high-school math problems whose images often miss critical information, with an interactive protocol that scores detecting the gap, asking a targeted question and solving after confirmation. Across 31 MLLMs, accuracy recovers when clarifications are given, but models rarely ask unprompted.
 - id: '2605.07847'
   title: Measuring and Mitigating the Distributional Gap Between Real and Simulated User Behaviors
   url: https://arxiv.org/abs/2605.07847
@@ -4769,6 +5001,26 @@
   model: LLM
   topic: Constraint adherence in multi-turn agentic coding
   summary: MTAC-IFBench has progressive development tasks averaging 7 turns and 91 constraints; coding agents' instruction following degrades quickly as sessions grow longer.
+- id: '2612.05041'
+  title: 'MuddleBench: Benchmarking LLM Agents Across Surface Ambiguity and Information Completeness'
+  url: https://arxiv.org/abs/2612.05041
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-12-08)
+  venue_iia: arXiv
+  section: Elicitation
+  also:
+  - Understanding
+  type: Benchmark
+  dims: [When]
+  user: Static dataset
+  training: SFT
+  modality:
+  - Text
+  model: LLM
+  topic: Separating surface ambiguity from missing information in ask decisions
+  summary: 5,383 items, each in four matched versions that cross surface ambiguity with information completeness. Across 14 open models, decisions to ask barely respond to surface ambiguity, but agents often act without asking when information is missing; fine-tuning on all four versions fixes this, while clear-only training teaches over-asking.
 - id: '2610.19177'
   title: Multi-System Cognitive Steering for Generative Communication
   url: https://arxiv.org/abs/2610.19177
@@ -5354,6 +5606,45 @@
   model: LLM
   topic: Dependency-graph-guided choice of factors to ask
   summary: Learns which personalization factor to ask about, and whether to retrieve or ask, from an intent dependency graph; achieves the highest necessary-factor coverage and report personalization with about one third as many questions.
+- id: '2612.01475'
+  title: 'PersonaRobotBench: A Benchmark for User-Preference Inference and Personalized Robot Execution'
+  url: https://arxiv.org/abs/2612.01475
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-12-08)
+  venue_iia: arXiv
+  section: Understanding
+  also: []
+  type: Benchmark
+  dims: [What, How]
+  user: Static dataset
+  training: Not applicable
+  modality:
+  - Text
+  - Embodied
+  model: Embodied / VLA
+  topic: Inferring user preferences for personalized robot execution
+  summary: Pairs 1,000 user profiles and HRI histories with 100 daily tasks on a simulated humanoid, separating preference inference from executing a known preference. Inference is reliable when evidence is identifiable (98.3-100%) but collapses to habit defaults under missing or conflicting cues, and even with the true preference strict success is only 14.9-32.9%.
+- id: '2612.08826'
+  title: 'PIPA: Profile-Inferred Personalization Adaptation for Proactive Agent'
+  url: https://arxiv.org/abs/2612.08826
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-12-08)
+  venue_iia: arXiv
+  section: Elicitation
+  also: []
+  type: Method
+  dims: [When, How]
+  user: User simulator
+  training: Training-free
+  modality:
+  - Text
+  model: LLM
+  topic: User-specific choice among staying silent, asking, suggesting or acting
+  summary: Represents each user by interaction skills that pair contexts and intervention patterns with evidence of receptivity, keeps a belief over them, and simulates the user to choose between silence, asking, suggesting or acting. Swapping in another user's profile drops proactive-timing AUROC from 0.891 to 0.492; on pi-Bench it improves all 30 harness-backbone-metric comparisons.
 - id: '2609.12205'
   title: 'Plans They Abandon, Reports They Author: The Narrative Layer of Autonomous Agents'
   url: https://arxiv.org/abs/2609.12205
@@ -5992,6 +6283,25 @@
   model: LLM
   topic: Frame collapse on underspecified financial queries
   summary: 'Proposes frame collapse in mutual-fund scenarios: models give true but off-target numbers to underspecified questions without establishing or stating an interpretation; three small studies show its causes and controls.'
+- id: '2612.05236'
+  title: 'Risk-Aware Decision-Making in LLM Agents: Evaluating Abstention, Verification, and Evidence Freshness'
+  url: https://arxiv.org/abs/2612.05236
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-12-08)
+  venue_iia: arXiv
+  section: Elicitation
+  also: []
+  type: Analysis
+  dims: [When, How]
+  user: Static dataset
+  training: Training-free
+  modality:
+  - Text
+  model: LLM
+  topic: Act, verify, ask or abstain when earlier evidence may be stale
+  summary: Tool agents must choose to act, verify, ask the user or abstain, and judge whether earlier evidence is still valid from timestamps or logs. Across five simulated tool domains and five open models, a checklist method helps 14B-32B models but raises unsafe actions for 3B and 7B; dropping the freshness check costs the 32B model 18.1 points.
 - id: '2610.35316'
   title: 'RSIV-Harness: A Recursive Self-Improvement Harness Framework for Open-Domain Conversational Text-to-Visualization'
   url: https://arxiv.org/abs/2610.35316
@@ -6033,6 +6343,26 @@
   model: LLM
   topic: Reward design and question count in clinical-interview RL
   summary: 'Trains MedGemma-4B in a synthetic clinical-interview environment: outcome-reward GRPO cuts questions from 2.5 to 1.82 (oracle 3.9) and worsens high-risk cases, while adding an entropy-reduction dense reward raises it to 2.08 questions.'
+- id: '2612.06620'
+  title: Safe Tool Calls under Hidden Facts and Uncertain Intent
+  url: https://arxiv.org/abs/2612.06620
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-12-08)
+  venue_iia: arXiv
+  section: Execution
+  also:
+  - Elicitation
+  type: Method
+  dims: [When]
+  user: Static dataset
+  training: Training-free
+  modality:
+  - Text
+  model: LLM
+  topic: Finishing a tool call safely before facts and intent are known
+  summary: A partly written call is safe only if one ending is valid whatever the missing facts are; a decoder enforcing this never starts a call it cannot finish, and the assistant asks only when plausible readings need different next steps. With LLaDA-8B on 588 tasks, asking only on disagreement solves as many ambiguous requests as always asking, with 81 questions instead of 174.
 - id: '2610.20457'
   title: 'Same Claim, Different Interpretations: How LLM Agents Resolve Ambiguity in Scientific Claims'
   url: https://arxiv.org/abs/2610.20457
@@ -6172,6 +6502,25 @@
   model: LLM
   topic: Constraint retention in long conversations
   summary: 'SEQUOR measures constraint following with 50-turn persona-simulated dialogues: a single constraint drops by more than 11% over turns, multiple constraints by more than 40%, and mid-conversation constraint replacement by more than 9%.'
+- id: '2612.10557'
+  title: 'Setting, Topic, Target, and Goal: Modeling Contextual Applicability for Preference Memory Retrieval in LLM Agents'
+  url: https://arxiv.org/abs/2612.10557
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-12-08)
+  venue_iia: arXiv
+  section: Tracking
+  also: []
+  type: Method
+  dims: [What, How]
+  user: Static dataset
+  training: Training-free
+  modality:
+  - Text
+  model: LLM
+  topic: Whether a remembered preference applies in the current context
+  summary: Represents when a preference applies along setting, topic, target and goal, and plans whether to apply, restrict, omit or clarify it. On 756 CUPID instances, scene-guided retrieval reaches the best precision (60.24%) and F1 (56.78%) and the lowest cross-context mismatch (3.97%).
 - id: '2611.19643'
   title: 'SG-LegalClarify: A Large-Scale Benchmark for Legal Reasoning and Ambiguity Recognition in Singapore Law'
   url: https://arxiv.org/abs/2611.19643
@@ -6192,6 +6541,25 @@
   model: LLM
   topic: Underspecified lay legal questions in Singapore law
   summary: 1,100 lawyer-written questions over 10 legal domains (760 underspecified, each with hidden facts and a fully specified twin), graded with IRAC rubrics; models choose to answer or clarify and a simulator reveals facts only when asked. Across 19 LLMs the best satisfies 69.8% of mandatory rubric items closed-book and 77.8% with search, and models struggle to tell when clarification is needed.
+- id: '2612.04217'
+  title: Shell or Screen? Benchmarking Personal Assistant Agents on a Computer in Use
+  url: https://arxiv.org/abs/2612.04217
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-12-08)
+  venue_iia: arXiv
+  section: Understanding
+  also: []
+  type: Benchmark
+  dims: [What, How]
+  user: 'None'
+  training: Not applicable
+  modality:
+  - Text
+  model: LLM
+  topic: Inferring unstated intent from the state of the computer
+  summary: 207 tasks where the request leaves part of the user's meaning to common ground held in the computer's state. The best of 15 models succeeds on 59.9%; giving a reminder and the situation's facts raises the average from 37.5% to 67.9%, and also stating the intent raises it to 82.2%.
 - id: '2608.08884'
   title: 'SHRIMP: Iterative Refinement of Robot Task Plans'
   url: https://arxiv.org/abs/2608.08884
@@ -6512,6 +6880,25 @@
   model: LLM
   topic: Constraint persistence and recurrence after revocation
   summary: StateWise has models maintain a constraint state with revocation markers and suppresses recurrence via preference training; finds that tracking state does not imply obeying it, and recurrence drops by 8-22 points.
+- id: '2612.10285'
+  title: 'Strategy of Inquiry: Operationalizing Discourse Theory for Learning to Ask'
+  url: https://arxiv.org/abs/2612.10285
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-12-08)
+  venue_iia: arXiv
+  section: Elicitation
+  also: []
+  type: Method
+  dims: [What]
+  user: User simulator
+  training: SFT
+  modality:
+  - Text
+  model: LLM
+  topic: Question trees from discourse theory for gathering missing information
+  summary: Teaches agents to build a tree of potential questions in which each answer settles open questions and licenses new ones. Trained on tax-filing conversations, Qwen3-8B triples how often it gathers all needed information (11.2% to 33.0%), matches GPT-5.6 with 38% fewer actions, and transfers to other domains.
 - id: '2610.34662'
   title: 'StreamVibe: Proactive Video Agents for Evolving User Intent'
   url: https://arxiv.org/abs/2610.34662
@@ -7414,6 +7801,46 @@
   model: LLM
   topic: 'Ask-vs-act: value of information (VoI)'
   summary: 'Proposes an inference-time VoI framework that weighs the expected utility gain from asking against the user''s cognitive cost, with no threshold tuning; matches or exceeds the best hand-tuned baselines in four domains: 20 questions, medical diagnosis, ticket booking and e-commerce.'
+- id: '2611.38660'
+  title: 'VEDIT-Bench: A Unified Benchmark for Evaluating Coding Agents on Programmatic Video Editing from Undescribed Instructions'
+  url: https://arxiv.org/abs/2611.38660
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-12-08)
+  venue_iia: arXiv
+  section: Understanding
+  also: []
+  type: Benchmark
+  dims: [What]
+  user: Static dataset
+  training: Not applicable
+  modality:
+  - Text
+  - Video
+  model: LLM
+  topic: Inferring the implicit consequences of underspecified edit instructions
+  summary: 678 programmatic video-editing tasks where the instruction states only the main change and leaves its structural, quantitative and temporal consequences implicit. Eight frontier coding agents handle local edits but drop sharply on rule or structural changes, struggling to infer the latent intent.
+- id: '2612.03215'
+  title: Visa Agentic Commerce Benchmark
+  url: https://arxiv.org/abs/2612.03215
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-12-08)
+  venue_iia: arXiv
+  section: Elicitation
+  also:
+  - Evaluation
+  type: Benchmark
+  dims: [When, What]
+  user: User simulator
+  training: Not applicable
+  modality:
+  - Text
+  model: LLM
+  topic: Working out a shopper's needs before choosing a product
+  summary: Episodes start from an incomplete request by a simulated customer whose decisive circumstances surface only through the right questions, in a controlled market built from real products. A decision counts only if supported by what the model established in the conversation, and declining is correct when nothing fits.
 - id: '2610.15948'
   title: 'Vision: "What Don''t I Know About User''s Preferences?" How Uncertainty Estimation Improves Proactive Assistant Alignment'
   url: https://arxiv.org/abs/2610.15948
@@ -7514,6 +7941,25 @@
   model: LLM
   topic: Model-dependent input ambiguity estimation
   summary: Distinguishes world ambiguity from model ambiguity and derives from three clarification axioms a one-to-one correspondence between answers and clarification equivalence classes. Proposes CircleClar, a black-box method that estimates the realizable answer set via cycle consistency.
+- id: '2612.11568'
+  title: What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction
+  url: https://arxiv.org/abs/2612.11568
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-12-08)
+  venue_iia: arXiv
+  section: Understanding
+  also: []
+  type: Benchmark
+  dims: [What]
+  user: Static dataset
+  training: SFT
+  modality:
+  - Text
+  model: LLM
+  topic: Predicting the user's current focus in multi-turn dialogue
+  summary: A 40,375-turn real-world benchmark for predicting what the user will focus on next; the focus falls before the end of the reply in nearly half of turns. All evaluated LLMs score below 46% top-1 on such turns, while front-loading accurately predicted focus cuts turns and restores task completion.
 - id: '2606.02668'
   title: 'What You Approve Is What Executes: Consent Integrity for Black-Box LLM Agents'
   url: https://arxiv.org/abs/2606.02668
@@ -7633,6 +8079,26 @@
   model: LLM
   topic: Judgment-action gap between contextual inference and clarification
   summary: 'BWIM adapts a psycholinguistic two-speaker paradigm: models can recognize in their confidence that a speaker is unreliable but do not act on it, either over-clarifying or guessing without asking.'
+- id: '2611.40691'
+  title: 'When Instructions Change: Lifecycle-Aware State Tracking for Multi-turn Instruction Following'
+  url: https://arxiv.org/abs/2611.40691
+  year: 2026
+  venue: arXiv
+  status: preprint
+  venue_source: no acceptance found (arXiv comment, checked 2026-12-08)
+  venue_iia: arXiv
+  section: Tracking
+  also:
+  - Execution
+  type: Method
+  dims: [What]
+  user: Static dataset
+  training: RL
+  modality:
+  - Text
+  model: LLM
+  topic: Tracking which instructions are still in force
+  summary: Treats each instruction as an object with a lifecycle (active, superseded, revoked and so on) moved by discourse actions, synthesizes dialogues with changing instructions, and trains the model to write the current state and be rewarded against it. Across Qwen3 4B/8B/32B it gains 6.4, 10.3 and 12.7 points on average over five benchmarks, more on multi-turn ones.
 - id: '2608.13921'
   title: 'When Personal Memory Has No Single Answer: Evaluating LLM Agents under Irreducible Conflict'
   url: https://arxiv.org/abs/2608.13921
