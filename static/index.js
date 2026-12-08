@@ -18,7 +18,7 @@ const FACETS = [
   {k: "va", name: "Venue",     get: d => STATUS[d.st] === "Accepted" ? [d.va] : []},
   {k: "y",  name: "Year",      get: d => [yearBin(d)], sortBy: "value"},
   {k: "dm", name: "When / What / How", get: d => d.dm.length ? d.dm : ["Untagged"], order: ["When", "What", "How", "Untagged"]},
-  {k: "kd", name: "Type",      get: d => [d.k], order: ["Paper", "Benchmark"]},
+  {k: "kd", name: "Type",      get: d => [d.k], order: ["Paper", "Benchmark", "Survey"]},
   {k: "ft", name: "Recommended", get: d => [d.f ? "Recommended" : "Not recommended"], order: ["Recommended", "Not recommended"]},
   {k: "nt", name: "Notes",     get: d => [d.a.length ? "Has notes" : "No notes yet"]},
 ];
@@ -138,7 +138,7 @@ function render(){
     if (byYear && d.y !== lastY) { lastY = d.y; head = `<div class="yh"><span>${esc(d.y)}</span><span class="mono">${ycount[d.y]} paper${ycount[d.y] === 1 ? "" : "s"}</span></div>`; }
     return head + `<a class="row" href="p/${encodeURIComponent(d.slug)}/index.html">
       <span class="mid"><span class="t">${esc(d.t)}</span>
-        <span class="meta">${venueBadge(d)}${d.k === "Benchmark" ? `<span class="bm">Benchmark</span>` : ""}${dimTags(d)}${d.f ? `<span class="fe">★ Recommended</span>` : ""}${d.a.length ? `<span class="nn">${d.a.length} note${d.a.length === 1 ? "" : "s"}</span>` : ""}</span>
+        <span class="meta">${venueBadge(d)}${d.k !== "Paper" ? `<span class="bm">${d.k}</span>` : ""}${dimTags(d)}${d.f ? `<span class="fe">★ Recommended</span>` : ""}${d.a.length ? `<span class="nn">${d.a.length} note${d.a.length === 1 ? "" : "s"}</span>` : ""}</span>
         ${d.m ? `<span class="s">${esc(d.m)}</span>` : ""}</span>
       ${d.th ? `<img class="th" src="thumbs/${encodeURIComponent(d.slug)}.webp" alt="" loading="lazy" width="84" height="109">` : ""}
     </a>`;

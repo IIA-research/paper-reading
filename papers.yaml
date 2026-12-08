@@ -212,7 +212,7 @@
   section: Evaluation
   also:
   - Training
-  type: Survey / position
+  type: Survey
   dims: []
   user: None
   training: Not applicable
@@ -1376,7 +1376,7 @@
   also:
   - Elicitation
   - Evaluation
-  type: Survey / position
+  type: Theory / position
   dims: [What]
   user: User simulator
   training: Not applicable
@@ -2196,7 +2196,7 @@
   section: Elicitation
   also:
   - Understanding
-  type: Survey / position
+  type: Theory / position
   dims: [How]
   user: None
   training: Not applicable
@@ -2315,7 +2315,7 @@
   venue_iia: arXiv
   section: Understanding
   also: []
-  type: Survey / position
+  type: Survey
   dims: [What]
   user: None
   training: Not applicable
@@ -4695,7 +4695,7 @@
   section: Tracking
   also:
   - Evaluation
-  type: Survey / position
+  type: Theory / position
   dims: []
   user: None
   training: Not applicable
@@ -4914,7 +4914,7 @@
   section: Elicitation
   also:
   - Reporting
-  type: Survey / position
+  type: Theory / position
   dims: []
   user: None
   training: Not applicable
@@ -5470,7 +5470,7 @@
   venue_iia: NeurIPS 2026 Workshop
   section: Tracking
   also: []
-  type: Survey / position
+  type: Theory / position
   dims: []
   user: None
   training: Not applicable
@@ -6153,7 +6153,7 @@
   venue_iia: arXiv
   section: Reporting
   also: []
-  type: Survey / position
+  type: Theory / position
   dims: [When]
   user: None
   training: Not applicable
@@ -7155,7 +7155,7 @@
   also:
   - Training
   - Reporting
-  type: Survey / position
+  type: Theory / position
   dims: []
   user: None
   training: RL
@@ -7852,7 +7852,7 @@
   section: Understanding
   also:
   - Elicitation
-  type: Survey / position
+  type: Theory / position
   dims: [When, What]
   user: None
   training: Not applicable
@@ -8409,7 +8409,7 @@
   venue_iia: arXiv
   section: Understanding
   also: []
-  type: Survey / position
+  type: Survey
   dims: []
   user: None
   training: Not applicable
@@ -8428,7 +8428,7 @@
   venue_iia: AAAI 2025 Workshop
   section: Understanding
   also: []
-  type: Survey / position
+  type: Survey
   dims: []
   user: None
   training: Not applicable
@@ -8747,7 +8747,7 @@
   venue_iia: AI Magazine
   section: Execution
   also: []
-  type: Survey / position
+  type: Theory / position
   dims: []
   user: None
   training: Not applicable
@@ -8910,7 +8910,7 @@
   also:
   - Evaluation
   - Training
-  type: Survey / position
+  type: Survey
   dims: []
   user: None
   training: Not applicable
@@ -9212,7 +9212,7 @@
   venue_iia: arXiv
   section: Evaluation
   also: []
-  type: Survey / position
+  type: Theory / position
   dims: []
   user: User simulator
   training: Not applicable
@@ -10487,7 +10487,7 @@
   venue_iia: ACL 2025
   section: Understanding
   also: []
-  type: Survey / position
+  type: Survey
   dims: [What]
   user: None
   training: Not applicable
@@ -11107,7 +11107,7 @@
   section: Evaluation
   also:
   - Training
-  type: Survey / position
+  type: Survey
   dims: []
   user: None
   training: Not applicable
@@ -11325,7 +11325,7 @@
   venue_iia: arXiv
   section: Tracking
   also: []
-  type: Survey / position
+  type: Theory / position
   dims: []
   user: None
   training: Not applicable
@@ -11405,7 +11405,7 @@
   section: Tracking
   also:
   - Training
-  type: Survey / position
+  type: Theory / position
   dims: []
   user: None
   training: Not applicable
@@ -11424,7 +11424,7 @@
   venue_iia: arXiv
   section: Reporting
   also: []
-  type: Survey / position
+  type: Theory / position
   dims: []
   user: None
   training: Not applicable
@@ -12361,7 +12361,7 @@
   venue_iia: FAccT 2024
   section: Reporting
   also: []
-  type: Survey / position
+  type: Theory / position
   dims: []
   user: None
   training: Not applicable
@@ -12819,7 +12819,7 @@
   section: Elicitation
   also:
   - Evaluation
-  type: Survey / position
+  type: Survey
   dims: [When, What]
   user: None
   training: Not applicable
@@ -12921,7 +12921,7 @@
   section: Tracking
   also:
   - Understanding
-  type: Survey / position
+  type: Theory / position
   dims: [What]
   user: None
   training: Not applicable
@@ -12940,7 +12940,7 @@
   venue_iia: EAAMO 2023
   section: Tracking
   also: []
-  type: Survey / position
+  type: Theory / position
   dims: []
   user: None
   training: Not applicable
@@ -13887,7 +13887,7 @@
   venue_iia: ECIR 2022
   section: Elicitation
   also: []
-  type: Survey / position
+  type: Theory / position
   dims: [When]
   user: None
   training: Not applicable
@@ -14124,7 +14124,7 @@
   venue_iia: Cognition
   section: Understanding
   also: []
-  type: Survey / position
+  type: Theory / position
   dims: [How]
   user: Human
   training: Not applicable
@@ -14144,7 +14144,7 @@
   section: Elicitation
   also:
   - Reporting
-  type: Survey / position
+  type: Theory / position
   dims: [When]
   user: None
   training: Not applicable
@@ -14182,7 +14182,7 @@
   venue_iia: American Psychologist 1995
   section: Tracking
   also: []
-  type: Survey / position
+  type: Theory / position
   dims: [What]
   user: None
   training: Not applicable
@@ -14201,7 +14201,7 @@
   venue_iia: Annual Review of Psychology 1992
   section: Tracking
   also: []
-  type: Survey / position
+  type: Survey
   dims: [What]
   user: None
   training: Not applicable
@@ -14220,7 +14220,7 @@
   venue_iia: Perspectives on Socially Shared Cognition (APA book chapter)
   section: Understanding
   also: []
-  type: Survey / position
+  type: Theory / position
   dims: [What]
   user: None
   training: Not applicable
@@ -14239,7 +14239,7 @@
   venue_iia: Online Review 1989
   section: Tracking
   also: []
-  type: Survey / position
+  type: Theory / position
   dims: [What]
   user: None
   training: Not applicable
@@ -14259,7 +14259,7 @@
   section: Understanding
   also:
   - Elicitation
-  type: Survey / position
+  type: Theory / position
   dims: [What]
   user: Human
   training: Not applicable

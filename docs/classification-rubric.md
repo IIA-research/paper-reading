@@ -4,7 +4,7 @@ Papers are tagged with the three core questions of the IIA survey (chapters 4–
 
 - A paper can have **one or two** tags when each is a main part of its contribution. Tag what the paper is *about*, not every topic it mentions.
 - A paper can have **no tag** (`dims: []`) when none of the three is central: general user simulators, agent benchmarks that are not about intent gaps, broad theory or position papers, domain systems where intent is not the point.
-- Benchmarks, analyses and user studies are tagged by what they study. Whether a paper is a benchmark is shown separately by the Benchmark tag.
+- Benchmarks, analyses and user studies are tagged by what they study. Whether a paper is a benchmark or a survey is shown separately by the Benchmark and Survey tags.
 
 ## The three tags
 

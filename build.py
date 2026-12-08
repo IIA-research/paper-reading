@@ -93,8 +93,8 @@ def main():
         p["notes"] = []
         p["thumb"] = (ROOT / "thumbs" / f"{p['slug']}.webp").exists()
         p["featured"] = None
-        # option one: papers are told apart by venue, year and kind (Benchmark vs Paper)
-        p["kind"] = "Benchmark" if p.get("type") == "Benchmark" else "Paper"
+        # option one: papers are told apart by venue, year and kind (Benchmark / Survey / Paper)
+        p["kind"] = p.get("type") if p.get("type") in ("Benchmark", "Survey") else "Paper"
         # survey dimensions (docs/classification-rubric.md): zero to two of When / What / How
         bad = [d for d in (p.get("dims") or []) if d not in DIMS]
         if bad:
@@ -212,7 +212,7 @@ def main():
     attr_defs = [
         ("u", "Who plays the user", lambda p: "None" if p.get("user") == "Unspecified" else p.get("user"), ["Human", "User simulator", "Static dataset", "None"]),
         ("tr", "Training", lambda p: p.get("training"), ["RL", "SFT", "Preference optimization", "Training-free", "Not applicable"]),
-        ("ty", "Paper type", lambda p: p.get("type"), ["Method", "Benchmark", "Analysis", "User study", "Survey / position"]),
+        ("ty", "Paper type", lambda p: p.get("type"), ["Method", "Benchmark", "Analysis", "User study", "Survey", "Theory / position"]),
         ("ml", "Model", lambda p: p.get("model"), ["LLM", "VLM", "Embodied / VLA", "Speech", "None"]),
     ]
     shift_attrs = []
