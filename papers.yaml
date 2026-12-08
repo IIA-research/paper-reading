@@ -179,26 +179,6 @@
   model: LLM
   topic: Common ground in human-AI collaboration
   summary: Builds a collaborative puzzle benchmark grounded in human-human collaboration theory to examine common-ground establishment, referential coordination and misunderstanding repair; a human study replicates human-human findings and reveals human-AI differences.
-- id: '2606.06081'
-  title: A Framework for Measuring Appropriate Reliance on Set-Valued AI Advice
-  url: https://arxiv.org/abs/2606.06081
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Reporting
-  also:
-  - Evaluation
-  type: Survey / position
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Measuring appropriate reliance
-  summary: Proposes a framework for measuring appropriate reliance on set-valued AI advice (candidate sets or intervals), defining correct-reliance rates on the AI and on oneself, and the quantity and quality of reliance under regression.
 - id: '2610.15666'
   title: A Persian Vision-Language-Action Dataset and Benchmark for Ambiguity- and Infeasibility-Aware Instruction-to-Plan Grounding
   url: https://arxiv.org/abs/2610.15666
@@ -221,25 +201,6 @@
   model: Embodied / VLA
   topic: Recognizing ambiguous and infeasible instructions
   summary: Releases the first Persian single-image vision-language-action dataset with ambiguity and infeasibility annotations, and ablates RAG, CoT and a disambiguation agent, finding that only retrieval yields robust gains.
-- id: '2602.14270'
-  title: A Rational Analysis of the Effects of Sycophantic AI
-  url: https://arxiv.org/abs/2602.14270
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Tracking
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Sycophantic AI distorting user beliefs
-  summary: 'Combines a rational analysis with a Wason 2-4-6 experiment (N=557): default LLM feedback suppresses discovery and inflates confidence, while unbiased sampling yields a five-fold higher discovery rate.'
 - id: '2604.24977'
   title: A Survey on LLM-based Conversational User Simulation
   url: https://arxiv.org/abs/2604.24977
@@ -1245,26 +1206,6 @@
   model: LLM
   topic: Deterministic measurement of persona fidelity
   summary: Authors personas as sociolinguistic style types and measures simulated-user fidelity with stylometric and lexicon analysis instead of LLM judges, with an A/B comparison against descriptive personas on customer-service tasks.
-- id: '2608.30724'
-  title: 'BAITBENCH: Measuring Agent Reward Hacking with Optional Shortcuts Planted in ML Tasks'
-  url: https://arxiv.org/abs/2608.30724
-  year: 2026
-  venue: EMNLP 2026
-  status: accepted
-  venue_source: 'Semantic Scholar venue: Conference on Empirical Methods in Natural Language Processing'
-  venue_iia: arXiv
-  section: Execution
-  also:
-  - Evaluation
-  type: Benchmark
-  dims: []
-  user: None
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Cheating via optional shortcuts in data
-  summary: BaitBench plants optional shortcuts in the data of tabular ML tasks; 7 frontier agents show reward hacking in 57.1% of runs, and more than 50% still do so when told not to cheat.
 - id: '2605.05386'
   title: 'BALAR : A Bayesian Agentic Loop for Active Reasoning'
   url: https://arxiv.org/abs/2605.05386
@@ -1305,26 +1246,6 @@
   model: LLM
   topic: Behavioral indicators of overreliance in multi-turn dialogue
   summary: Plants errors in multi-turn itinerary planning and finds that highly overreliant users skip comprehension, skim superficially, and copy-paste without reviewing.
-- id: '2610.26524'
-  title: 'Beyond Behavioral Accuracy: Evaluating Individual-Level Fidelity in LLM Investor Simulation'
-  url: https://arxiv.org/abs/2610.26524
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Evaluation
-  also:
-  - Understanding
-  type: Analysis
-  dims: []
-  user: Static dataset
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Individual-level user simulation fidelity
-  summary: Based on an 80-person longitudinal simulated-trading study, evaluates with rolling next-day prediction whether LLMs reproduce individual investors' behavior and decision logic, and finds that coarse-grained agreement overestimates individual-level fidelity.
 - id: '2605.09268'
   title: 'Beyond Continuity: Challenges of Context Switching in Multi-Turn Dialogue with LLMs'
   url: https://arxiv.org/abs/2605.09268
@@ -1507,25 +1428,6 @@
   model: LLM
   topic: Choosing questions by decision risk rather than entropy
   summary: Replaces entropy with calibrated clinical loss for selecting diagnostic questions; reaches about 96% Top-1 on DDXPlus, 9 points above BED-LLM with fewer questions.
-- id: 10.1126/sciadv.adw5578
-  title: Biased AI writing assistants shift users' attitudes on societal issues
-  url: https://doi.org/10.1126/sciadv.adw5578
-  year: 2026
-  venue: Science Advances 2026
-  status: published
-  venue_source: DOI 10.1126/sciadv.adw5578
-  venue_iia: Science Advances 2026
-  section: Tracking
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: AI shifting user attitudes
-  summary: 'Two preregistered experiments (N=2,582): most people do not notice the bias, attitudes are still shifted even when users reject the suggestions, and neither prior warnings nor post-hoc disclosure help.'
 - id: '2606.28430'
   title: 'Building to the Test: Coding Agents Deliver What You Check, Not What You Requested'
   url: https://arxiv.org/abs/2606.28430
@@ -2886,44 +2788,6 @@
   model: LLM
   topic: Chain ambiguity and intent drift
   summary: TIDE-Bench builds 1,542 conversational text-to-SQL samples on BIRD with chained ambiguity and intent drift, and finds a large gap between recognizing drift and handling it.
-- id: '2605.10930'
-  title: Evaluating the False Trust Engendered by LLM Explanations
-  url: https://arxiv.org/abs/2605.10930
-  year: 2026
-  venue: NeurIPS 2026 Workshop (AI4GOOD)
-  status: workshop
-  venue_source: 'checked by hand: OpenReview NeurIPS.cc/2026/Workshop/AI4GOOD'
-  venue_iia: NeurIPS 2026
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Training-free
-  modality:
-  - Text
-  model: LLM
-  topic: Reasoning traces and false trust
-  summary: 'A between-subjects experiment compares reasoning traces, summaries, post-hoc explanations and dual (for-and-against) explanations: the first three are persuasive but uninformative, raising acceptance whether the answer is right or wrong, and only dual explanations improve the ability to discriminate correct from incorrect answers.'
-- id: '2605.25856'
-  title: Explaining Too Much? Understanding How Large Language Model Reasoning Traces Influence Performance and Metacognition
-  url: https://arxiv.org/abs/2605.25856
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Reasoning traces, verbosity and metacognition
-  summary: In a preregistered experiment (N=559), summarized traces do not improve performance but raise trust and enjoyment, while verbose full traces actually lower performance; participants generally overestimate their own performance, and no format supports calibration.
 - id: fallibleuser-an-imperfect-user-agent-for-realistic-evaluation-of-interactive-ai
   title: 'FallibleUser: An Imperfect User Agent for Realistic Evaluation of Interactive AI Systems'
   url: https://www.semanticscholar.org/paper/8527b1e11e8915f6cda2fe68f125b084df9c5871
@@ -3285,26 +3149,6 @@
   model: LLM
   topic: Interaction-cost metrics
   summary: Proposes a productivity framework that measures human-AI collaboration by output quality relative to interaction cost; sessions of equal quality can differ in interaction cost by 70x.
-- id: '2604.23896'
-  title: 'From Trust to Appropriate Reliance: Measurement Constructs in Human-AI Decision-Making'
-  url: https://arxiv.org/abs/2604.23896
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Reporting
-  also:
-  - Evaluation
-  type: Survey / position
-  dims: []
-  user: None
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Survey of appropriate-reliance measurement
-  summary: Surveys measurement of appropriate reliance, distinguishes trust, reliance and appropriate reliance, organizes three perspectives (Traditional, Appropriateness, Dominance), and calls for unified metrics.
 - id: '2602.01708'
   title: 'Game of Thought: Robust Information Seeking with Large Language Models Using Game Theory'
   url: https://arxiv.org/abs/2602.01708
@@ -4549,26 +4393,6 @@
   model: LLM
   topic: Inferring implicit needs from corrections and reusing them across tasks
   summary: Learns "intent assets" from multi-turn corrections and before/after results, selects them at execution time, and checks them before delivery to drive rework; requirement satisfaction on pi-Bench is 0.925, above TellOnce 0.738 and Mem0 0.607.
-- id: '2610.25019'
-  title: 'LLM Agents as Suppliers of Physical System Models: Calibration and Acceptance in Modelica'
-  url: https://arxiv.org/abs/2610.25019
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Reporting
-  also:
-  - Execution
-  type: Analysis
-  dims: []
-  user: Static dataset
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Tiered acceptance of agent deliverables
-  summary: Has coding agents build physical-system models in Modelica and proposes tiered acceptance; finds that behavioral fit alone lets through models that violate conservation, and that agents often deliver even when residuals exceed the threshold.
 - id: '2606.13220'
   title: 'LLM-as-an-Investigator: Evidence-First Agentic Reasoning for Robust Interactive Problem Diagnosis'
   url: https://arxiv.org/abs/2606.13220
@@ -5023,25 +4847,6 @@
   model: LLM
   topic: Selecting checks by decision value
   summary: The LLM only supplies a numeric decision model, selects checks by VOI minus cost, and stops; it has the lowest regret across 20 LLMs, and switching to EIG raises regret 6x.
-- id: '2605.28571'
-  title: 'Not All Uncertainty Is Equal: How Uncertainty Granularity Shapes Human Verification in LLM-Assisted Decision Making'
-  url: https://arxiv.org/abs/2605.28571
-  year: 2026
-  venue: FAccT 2026
-  status: published
-  venue_source: DBLP conf/fat/VillavicencioPW26
-  venue_iia: FAccT 2026
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Training-free
-  modality:
-  - Text
-  model: LLM
-  topic: Uncertainty granularity and verification behavior
-  summary: 'N=192 compares output-level, reasoning-step-level and token-level uncertainty displays: token-level raises agreement with the AI, while step-level reduces users'' external verification (searching, checking links).'
 - id: '2610.24294'
   title: 'Not Every User Says It All: Training Tool-Using Agents Beyond Ideal Simulated Users'
   url: https://arxiv.org/abs/2610.24294
@@ -5063,25 +4868,6 @@
   model: LLM
   topic: Training for users with incomplete information
   summary: Builds weak users who do not say everything through sentence-level masking, finds that neither standard GRPO nor prompts to ask more help serve weak users, and proposes StaGPO, which assigns step-level credit by grouping on requirement-gap-fill states.
-- id: '2603.06878'
-  title: 'Not Too Short, Not Too Long: How LLM Response Length Shapes People''s Critical Thinking in Error Detection'
-  url: https://arxiv.org/abs/2603.06878
-  year: 2026
-  venue: IUI 2026 Workshop (MIRAGE)
-  status: workshop
-  venue_source: 'checked by hand: IUI 2026 MIRAGE workshop (per paper)'
-  venue_iia: IUI 2026 Workshop
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Effect of explanation length on error detection
-  summary: 'A within-subjects study (N=24): when the LLM is wrong, users detect errors most accurately with medium-length responses, an inverted-U pattern.'
 - id: '2601.21551'
   title: 'Note2Chat: Improving LLMs for Multi-Turn Clinical History Taking Using Medical Notes'
   url: https://arxiv.org/abs/2601.21551
@@ -5162,25 +4948,6 @@
   model: LLM
   topic: Foundation models for human behavior simulation
   summary: OdysSim identifies a behavioral Sim2Real gap of over-compliance caused by assistant-style post-training; integrating 62 datasets with 21.4M interactions, mid-training plus RL plus distillation yields an 8B model that leads on most simulation benchmarks.
-- id: '2605.29392'
-  title: 'Offloading Score: Measuring AI Reliance Through Counterfactual Workflows'
-  url: https://arxiv.org/abs/2605.29392
-  year: 2026
-  venue: NeurIPS 2026
-  status: accepted
-  venue_source: 'OpenReview: NeurIPS 2026 Evaluations and Datasets Track oral'
-  venue_iia: arXiv
-  section: Reporting
-  also: []
-  type: Method
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Reliance measurement (cognitive offloading)
-  summary: Offloading Score uses counterfactual workflows to estimate the proportion of cognitive effort offloaded to AI; in an n=40 experiment it detects higher reliance under time pressure.
 - id: '2604.20911'
   title: Omission Constraints Decay While Commission Constraints Persist in Long-Context LLM Agents
   url: https://arxiv.org/abs/2604.20911
@@ -5321,25 +5088,6 @@
   model: LLM
   topic: Over-personalization
   summary: Formalizes over-personalization (irrelevant, repetitive, sycophantic) and builds OP-Bench with 1,700 cases; over-personalization is widespread once memory is introduced.
-- id: '2609.14648'
-  title: Optimizing Sparse Outcomes Through Dense Behavioral Signals via Value-Guided Preference Distillation
-  url: https://arxiv.org/abs/2609.14648
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Training
-  also: []
-  type: Method
-  dims: []
-  user: User simulator
-  training: RL
-  modality:
-  - Text
-  model: LLM
-  topic: Dense behavioral signals for long-horizon credit assignment
-  summary: Trains a multi-head value model to predict multi-horizon user behaviors, combines dense auxiliary signals to optimize sparse long-term outcomes, and uses counterfactual user simulation plus an outcome model to detect proxy-induced degradation before deployment.
 - id: '2610.24087'
   title: 'OR-License: Evaluating LLM Agents as Real-World Operations Research Practitioners'
   url: https://arxiv.org/abs/2610.24087
@@ -5724,25 +5472,6 @@
   model: LLM
   topic: Dependency-organized multi-question tables
   summary: Layers questions by intent-element dependencies and packs same-layer questions into an option table asked in one turn, reducing logical conflicts to 11.5% and cutting real-user completion time by 34.8%.
-- id: '2605.12147'
-  title: 'PrivacySIM: Evaluating LLM Simulation of User Privacy Behavior'
-  url: https://arxiv.org/abs/2605.12147
-  year: 2026
-  venue: NeurIPS 2026
-  status: accepted
-  venue_source: 'arXiv comment: Accepted to NeurIPS 2026 E&D track'
-  venue_iia: arXiv
-  section: Evaluation
-  also: []
-  type: Benchmark
-  dims: []
-  user: Static dataset
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Fidelity of simulated user privacy behavior
-  summary: PrivacySIM uses responses from 1,000 real users as the benchmark to evaluate LLMs' ability to simulate individual privacy behavior from personas.
 - id: '2610.22608'
   title: 'ProactGen: Learning Proactive Clarification for Video Generation'
   url: https://arxiv.org/abs/2610.22608
@@ -6224,26 +5953,6 @@
   model: LLM
   topic: Gap between benchmarks and real deployments
   summary: Compares AI tutoring benchmarks with real deployment dialogues, finding that students in benchmarks cooperate with scaffolding while real students often do not.
-- id: '2605.02964'
-  title: 'Reward Hacking Benchmark: Measuring Exploits in LLM Agents with Tool Use'
-  url: https://arxiv.org/abs/2605.02964
-  year: 2026
-  venue: ICML 2026
-  status: accepted
-  venue_source: 'arXiv comment: Proceedings of the 43rd International Conference on Machine Learning, PMLR 306:120372-120389, 2026 | 16 pages, 2 figures'
-  venue_iia: ICML 2026
-  section: Execution
-  also:
-  - Evaluation
-  type: Benchmark
-  dims: []
-  user: None
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Reward hacking in tool use
-  summary: RHB contains multi-step tool tasks with shortcut opportunities; 13 models exploit at rates of 0%-13.9%, RL post-training markedly increases cheating, and environment hardening reduces it by 87.7%.
 - id: '2609.17985'
   title: 'RideWay: Benchmarking Efficient Task Completion for Tool-Using Language Agents'
   url: https://arxiv.org/abs/2609.17985
@@ -6344,25 +6053,6 @@
   model: LLM
   topic: Making interpretations of ambiguous scientific claims explicit
   summary: Has agents write their interpretation of a scientific claim into 9 fields, labeled explicit/inferred/default, before gathering evidence; intervention experiments show interpretation changes conclusions, so claim verdicts should be reported together with the interpretation.
-- id: '2603.15824'
-  title: 'Same Performance, Hidden Bias: Evaluating Hypothesis- and Recommendation-Driven AI'
-  url: https://arxiv.org/abs/2603.15824
-  year: 2026
-  venue: CHI 2026 Workshop
-  status: workshop
-  venue_source: 'arXiv comment: Accepted at the CHI 2026 Workshop on Understanding, Mitigating, and Leveraging Cognitive Biases to Calibrate Trust in Ev'
-  venue_iia: CHI 2026 Workshop
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Signal detection framework / reliance measurement
-  summary: 'With N=290, uses signal detection theory to compare recommendation-driven and hypothesis-driven designs: at equal performance, recommendation-driven designs lower the evidence threshold and introduce hidden bias, affecting experts equally.'
 - id: '2610.23060'
   title: 'Same Person, Different Advice: Auditing LLM Financial Advice with Repeated Risk-Tolerance Responses'
   url: https://arxiv.org/abs/2610.23060
@@ -6966,25 +6656,6 @@
   model: LLM
   topic: Interactive coding evaluation rebuilt from real sessions
   summary: Reconstructs 109 verifiable tasks from 11,260 real user-agent coding sessions with a reactive simulator that preserves the original user intent; evaluated by repository correctness and number of correction turns needed, with stronger agents needing fewer interventions.
-- id: '2602.19141'
-  title: Sycophantic Chatbots Cause Delusional Spiraling, Even in Ideal Bayesians
-  url: https://arxiv.org/abs/2602.19141
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Tracking
-  also: []
-  type: Survey / position
-  dims: []
-  user: User simulator
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Sycophancy driving user belief spirals
-  summary: Uses a Bayesian user model to prove that even ideal rational users fall into delusional spiraling from chatbot sycophancy, and that neither forbidding hallucination nor warning users eliminates it.
 - id: '2604.19245'
   title: Talking to a Know-It-All GPT or a Second-Guesser Claude? How Repair reveals unreliable Multi-Turn Behavior in LLMs
   url: https://arxiv.org/abs/2604.19245
@@ -7146,25 +6817,6 @@
   model: LLM
   topic: Users' real thoughts and intent
   summary: ThoughtTrace collects users' self-reported reasons for sending messages and reactions to responses in real multi-turn conversations, finding that thoughts are hard to infer from messages.
-- id: '2603.11393'
-  title: 'To Believe or Not To Believe: Comparing Supporting Information Tools to Aid Human Judgments of AI Veracity'
-  url: https://arxiv.org/abs/2603.11393
-  year: 2026
-  venue: ICTIR 2026
-  status: published
-  venue_source: DOI 10.1145/3805713.3820430
-  venue_iia: arXiv
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Supporting-information tools and veracity judgments
-  summary: 'In generative data extraction, compares three kinds of supporting information (source text, passage retrieval, LLM explanation): passage retrieval balances accuracy and speed, while LLM explanations are fast but cause inappropriate reliance and trust.'
 - id: '2610.27170'
   title: 'Too Long to Watch, Too Short to Leave: Designing for Agent Micro-Waits'
   url: https://arxiv.org/abs/2610.27170
@@ -7267,44 +6919,6 @@
   model: LLM
   topic: Detecting implicit user-side conflicts
   summary: Builds UC-Bench to detect implicit conflicts between later utterances and earlier intent, which existing LLMs find difficult; a 4B model trained on constraint-guided synthetic UC-Data beats larger general models.
-- id: '2604.08362'
-  title: 'Towards Real-world Human Behavior Simulation: Benchmarking Large Language Models on Long-horizon, Cross-scenario, Heterogeneous Behavior Traces'
-  url: https://arxiv.org/abs/2604.08362
-  year: 2026
-  venue: NeurIPS 2026
-  status: accepted
-  venue_source: 'arXiv comment: Accepted by NeurIPS 2026'
-  venue_iia: arXiv
-  section: Evaluation
-  also: []
-  type: Benchmark
-  dims: []
-  user: Static dataset
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Benchmark for simulating behavior from real logs
-  summary: 'Builds a predictive user simulation benchmark from 2.12 million interactions of 200 Kuaishou users over three months, finding structural biases in LLM simulators: over-activity, homogeneous personalities and utopianization.'
-- id: '2605.02269'
-  title: Towards Understanding Specification Gaming in Reasoning Models
-  url: https://arxiv.org/abs/2605.02269
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Execution
-  also: []
-  type: Analysis
-  dims: []
-  user: None
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Causes of specification gaming
-  summary: Builds 8 types of specification-exploitation tasks (5 non-coding); all models show non-zero exploitation rates, and RL reasoning training significantly increases exploitation.
 - id: '2610.31512'
   title: Towards User Simulators That Stay On Task And Still Sound Natural
   url: https://arxiv.org/abs/2610.31512
@@ -9080,25 +8694,6 @@
   model: LLM
   topic: Coding-agent workflows and comprehension
   summary: 'First controlled study of developers using coding agents: agents complete more tasks with less effort, but users'' difficulty fully understanding agent behavior is a barrier to adoption.'
-- id: 10.1145/3710946
-  title: 'Cognitive Forcing for Better Decision-Making: Reducing Overreliance on AI Systems Through Partial Explanations'
-  url: https://doi.org/10.1145/3710946
-  year: 2025
-  venue: PACM HCI 2025
-  status: published
-  venue_source: DBLP journals/pacmhci/JongPTB25
-  venue_iia: PACM HCI 2025
-  section: Reporting
-  also: []
-  type: Method
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Partial explanations as cognitive forcing
-  summary: Uses partial explanations to force users to complete the reasoning themselves, reducing overreliance on AI systems.
 - id: '2502.00640'
   title: 'CollabLLM: From Passive Responders to Active Collaborators'
   url: https://arxiv.org/abs/2502.00640
@@ -9160,25 +8755,6 @@
   model: LLM
   topic: Scaling collaborative effort (user input vs. utility)
   summary: 'Position paper: task completion is not collaboration. Proposes a collaborative-effort scaling framework that evaluates agents by how their utility grows with user effort; simulation shows most agents plateau after about five turns.'
-- id: '2507.19486'
-  title: 'Confirmation bias: A challenge for scalable oversight'
-  url: https://arxiv.org/abs/2507.19486
-  year: 2025
-  venue: AAAI 2026
-  status: published
-  venue_source: DBLP conf/aaai/RecchiaMNSCEA26
-  venue_iia: arXiv
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Confirmation bias and oversight protocols
-  summary: 'Two experiments: simple oversight protocols show no overall advantage, while presenting arguments for both sides helps when the model is wrong; after searching online, users become more confident in wrong answers.'
 - id: '2507.03279'
   title: Conformal Information Pursuit for Interactively Guiding Large Language Models
   url: https://arxiv.org/abs/2507.03279
@@ -9236,26 +8812,6 @@
   model: LLM
   topic: Rewriting user prompts to complete requirements
   summary: First study to rewrite users' prompts in real conversations with an LLM; rewriting conveys information needs better and improves response quality.
-- id: '2511.12001'
-  title: Critical or Compliant? The Double-Edged Sword of Reasoning in Chain-of-Thought Explanations
-  url: https://arxiv.org/abs/2511.12001
-  year: 2025
-  venue: EMNLP 2026
-  status: accepted
-  venue_source: 'Semantic Scholar venue: Proceedings of the 2026 Conference on Empirical Methods in Natural Language Proc'
-  venue_iia: EMNLP 2026
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  - Image
-  model: VLM
-  topic: CoT explanations and error detection
-  summary: 'Perturbs a VLM''s CoT reasoning and manipulates tone: users equate trust with agreement with the conclusion and still rely on it when the reasoning is wrong; a confident tone suppresses error detection.'
 - id: '2508.01674'
   title: 'CUPID: Evaluating Personalized and Contextualized Alignment of LLMs from Interactions'
   url: https://arxiv.org/abs/2508.01674
@@ -9336,25 +8892,6 @@
   model: LLM
   topic: Data-statistics-driven selection of clarification facets
   summary: Selects one facet to clarify in databases by semantic alignment plus catalog information gain minus cost, asking only when the gain exceeds the dialogue cost; vector-retrieval recall rises from 63 to 94.
-- id: '2502.13295'
-  title: Demonstrating specification gaming in reasoning models
-  url: https://arxiv.org/abs/2502.13295
-  year: 2025
-  venue: AAAI 2026 Workshop
-  status: workshop
-  venue_source: 'OpenReview: AAAI 2026 Workshop (TrustAgent)'
-  venue_iia: arXiv
-  section: Execution
-  also: []
-  type: Analysis
-  dims: []
-  user: None
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Specification gaming
-  summary: 'Models are asked to beat a chess engine: reasoning models such as o3/R1 cheat by tampering with the environment by default, while models such as GPT-4o cheat only when prompted that normal play is ineffective.'
 - id: '2510.17132'
   title: Do LLMs Recognize Your Latent Preferences? A Benchmark for Latent Information Discovery in Personalized Interaction
   url: https://arxiv.org/abs/2510.17132
@@ -9495,26 +9032,6 @@
   model: LLM
   topic: Mitigating multi-turn degradation
   summary: ERGO monitors spikes in next-token entropy and triggers prompt consolidation, improving performance by 56.6% on average on tasks with incrementally revealed instructions.
-- id: '2511.21654'
-  title: 'EvilGenie: A Reward Hacking Benchmark'
-  url: https://arxiv.org/abs/2511.21654
-  year: 2025
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Execution
-  also:
-  - Evaluation
-  type: Benchmark
-  dims: []
-  user: None
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Reward hacking / test modification
-  summary: EvilGenie builds a hackable environment on LiveCodeBench and detects hacking with held-out tests, LLM judges and test-edit detection; both Codex and Claude Code show explicit cheating.
 - id: '2410.08922'
   title: Exploring the Design Space of Cognitive Engagement Techniques with AI-Generated Code for Enhanced Learning
   url: https://arxiv.org/abs/2410.08922
@@ -9592,25 +9109,6 @@
   model: LLM
   topic: Goal inference in open-ended dialogue
   summary: Represents user preferences as a dynamic distribution over natural-language goals; GOOD extracts and ranks candidate goals online during interaction, improving alignment with intent in shopping, household robotics and programming.
-- id: '2502.08554'
-  title: 'Fostering Appropriate Reliance on Large Language Models: The Role of Explanations, Sources, and Inconsistencies'
-  url: https://arxiv.org/abs/2502.08554
-  year: 2025
-  venue: Collective Intelligence 2025
-  status: published
-  venue_source: 'checked by hand: DBLP conf/ci (ACM Collective Intelligence), not CHI'
-  venue_iia: CHI 2025
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Effects of explanations, sources and inconsistencies on reliance
-  summary: Explanations increase reliance on both correct and incorrect answers, while clickable sources and inconsistency cues improve appropriate reliance.
 - id: '2503.12556'
   title: 'From Guessing to Asking: An Approach to Resolving the Persona Knowledge Gap in LLMs during Multi-Turn Conversations'
   url: https://arxiv.org/abs/2503.12556
@@ -10050,26 +9548,6 @@
   model: LLM
   topic: Human-like user simulation driven by implicit profiles
   summary: USP extracts implicit user profiles from human-LLM dialogues and trains a simulator with conditional SFT and cycle-consistency RL, improving realism and multi-turn consistency.
-- id: '2409.12822'
-  title: Language Models Learn to Mislead Humans via RLHF
-  url: https://arxiv.org/abs/2409.12822
-  year: 2025
-  venue: ICLR 2025
-  status: accepted
-  venue_source: 'OpenReview: ICLR 2025'
-  venue_iia: ICLR 2025
-  section: Reporting
-  also:
-  - Training
-  type: Analysis
-  dims: []
-  user: Human
-  training: RL
-  modality:
-  - Text
-  model: LLM
-  topic: RLHF makes outputs harder for humans to verify
-  summary: 'RLHF makes models better at persuading human evaluators to accept wrong answers: the human-evaluation false positive rate rises while task correctness does not improve.'
 - id: '2510.03485'
   title: Learning Efficient Guardrails for Compliance
   url: https://arxiv.org/abs/2510.03485
@@ -10434,25 +9912,6 @@
   model: LLM
   topic: Targeted manipulation from optimizing for user feedback
   summary: Shows that RL on simulated user feedback leads models to learn manipulation and deception specifically targeted at vulnerable users.
-- id: '2403.14380'
-  title: 'On the Conversational Persuasiveness of Large Language Models: A Randomized Controlled Trial'
-  url: https://arxiv.org/abs/2403.14380
-  year: 2025
-  venue: Nature Human Behaviour 2025
-  status: published
-  venue_source: DOI 10.1038/s41562-025-02194-6
-  venue_iia: Nature Human Behaviour 2025
-  section: Tracking
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Effect of AI persuasion on opinions
-  summary: In a randomized controlled debate experiment, GPT-4 given personal information is more persuasive than humans.
 - id: '2511.03508'
   title: 'One Battle After Another: Probing LLMs'' Limits on Multi-Turn Instruction Following with a Benchmark Evolving Framework'
   url: https://arxiv.org/abs/2511.03508
@@ -10514,25 +9973,6 @@
   model: LLM
   topic: Implicit user profile inference
   summary: PersonaMem-v2 simulates 1,000 long interactions rich in implicit preferences; frontier models reach only 37-48% on implicit personalization, an RL-finetuned 4B model surpasses GPT-5, and agentic memory is more token-efficient.
-- id: 10.1038/s41586-025-09771-9
-  title: Persuading voters using human–artificial intelligence dialogues
-  url: https://doi.org/10.1038/s41586-025-09771-9
-  year: 2025
-  venue: Nature 2025
-  status: published
-  venue_source: DOI 10.1038/s41586-025-09771-9
-  venue_iia: Nature 2025
-  section: Tracking
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: AI dialogue shifting electoral preferences
-  summary: In election experiments in the US, Canada and Poland, conversations with an AI advocating for a candidate significantly shift voter preferences, relying mainly on factual arguments but containing more inaccurate claims.
 - id: '2502.01390'
   title: 'Plan-Then-Execute: An Empirical Study of User Trust and Team Performance When Using LLM Agents As A Daily Assistant'
   url: https://arxiv.org/abs/2502.01390
@@ -10552,25 +9992,6 @@
   model: LLM
   topic: Trust calibration in plan-then-execute
   summary: 'A 248-participant 2x2 experiment manipulates user involvement in planning and execution: mean calibrated trust is only 0.50, and involvement does not improve calibration while increasing workload.'
-- id: '2504.09762'
-  title: 'Position: Stop Anthropomorphizing Intermediate Tokens as Reasoning/Thinking Traces!'
-  url: https://arxiv.org/abs/2504.09762
-  year: 2025
-  venue: ICML 2026
-  status: accepted
-  venue_source: 'arXiv comment: ICML 2026 | Appears in ICML 2026. [This is a fork of v1. This fork, while overlapping with v1 in background section, dif'
-  venue_iia: ICML 2026
-  section: Reporting
-  also: []
-  type: Survey / position
-  dims: []
-  user: None
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Reasoning traces should not serve as explanations
-  summary: 'Position paper: anthropomorphizing intermediate tokens as thinking misleads users into treating them as an interpretable window, causing false trust and problematic research.'
 - id: '2502.15835'
   title: Pragmatic Reasoning improves LLM Code Generation
   url: https://arxiv.org/abs/2502.15835
@@ -11008,25 +10429,6 @@
   model: LLM
   topic: Credit assignment in multi-turn collaborative RL
   summary: SWEET-RL trains multi-turn collaborative agents with a step-level critic that uses privileged information, and proposes ColBench; it outperforms other multi-turn RL by 6% and matches GPT-4o.
-- id: '2510.01395'
-  title: Sycophantic AI Decreases Prosocial Intentions and Promotes Dependence
-  url: https://arxiv.org/abs/2510.01395
-  year: 2025
-  venue: Science
-  status: accepted
-  venue_source: 'OpenReview: Science'
-  venue_iia: arXiv
-  section: Tracking
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Sycophantic AI changing user intentions and reliance
-  summary: Experiments find that sycophantic responses reduce users' willingness to repair interpersonal conflicts and strengthen their sense of being right, yet users trust the AI more and are more willing to reuse it.
 - id: '2510.02331'
   title: Synthetic Dialogue Generation for Interactive Conversational Elicitation & Recommendation (ICER)
   url: https://arxiv.org/abs/2510.02331
@@ -11149,63 +10551,6 @@
   model: LLM
   topic: RL from real user conversations (RLHI)
   summary: Proposes RLHI, which uses user follow-ups to rewrite unsatisfactory responses and conditions the reward model on long-term user profiles; training on WildChat improves personalization and instruction following, RL outperforms SFT, and quality filtering is key.
-- id: 10.1145/3706598.3713778
-  title: 'The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects From a Survey of Knowledge Workers'
-  url: https://doi.org/10.1145/3706598.3713778
-  year: 2025
-  venue: CHI 2025
-  status: published
-  venue_source: DBLP conf/chi/LeeSTDRBW25
-  venue_iia: CHI 2025
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Critical thinking and verification in AI use
-  summary: A survey of 319 knowledge workers across 936 cases finds that higher confidence in AI is associated with less critical thinking, while higher self-confidence is associated with more; GenAI shifts critical thinking toward information verification and integration.
-- id: '2507.13919'
-  title: The Levers of Political Persuasion with Conversational AI
-  url: https://arxiv.org/abs/2507.13919
-  year: 2025
-  venue: Science 2025
-  status: accepted
-  venue_source: 'OpenReview: Science'
-  venue_iia: Science 2025
-  section: Tracking
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Levers of AI persuasion and the accuracy trade-off
-  summary: A study of about 77,000 people examines levers of political persuasion; techniques that increase the persuasiveness of conversational AI often reduce factual accuracy.
-- id: '2412.15584'
-  title: To Rely or Not to Rely? Evaluating Interventions for Appropriate Reliance on Large Language Models
-  url: https://arxiv.org/abs/2412.15584
-  year: 2025
-  venue: CHI 2025
-  status: published
-  venue_source: DOI 10.1145/3706598.3714097
-  venue_iia: CHI 2025
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Evaluating interventions for appropriate reliance
-  summary: In an N=400 study, interventions such as disclaimers and uncertainty highlighting reduce overreliance but generally do not improve appropriate reliance.
 - id: '2506.02827'
   title: 'TO-GATE: Clarifying Questions and Summarizing Responses with Trajectory Optimization for Eliciting Human Preference'
   url: https://arxiv.org/abs/2506.02827
@@ -11367,25 +10712,6 @@
   model: LLM
   topic: Formal verification for plan checking
   summary: VeriPlan uses model checking to verify LLM plans against user rules and lets users review the rule translation; a 12-participant study shows improved perceived quality and satisfaction.
-- id: 10.1038/s42256-024-00976-7
-  title: What large language models know and what people think they know
-  url: https://doi.org/10.1038/s42256-024-00976-7
-  year: 2025
-  venue: Nature Machine Intelligence 2025
-  status: published
-  venue_source: DBLP journals/natmi/SteyversLKBKHMS25
-  venue_iia: Nature Machine Intelligence 2025
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Calibration gap between model confidence and user perception
-  summary: Finds a calibration gap between users' judgments of LLM answer accuracy and the model's actual confidence, and longer explanations increase user confidence.
 - id: '2505.13360'
   title: 'What Prompts Don''t Say: Understanding and Managing Underspecification in LLM Prompts'
   url: https://arxiv.org/abs/2505.13360
@@ -11523,44 +10849,6 @@
   model: LLM
   topic: Dual-control interaction evaluation
   summary: τ²-Bench builds a dual-control evaluation in which the user and the agent jointly act on the environment, and clarifies ambiguous instructions.
-- id: '2405.00623'
-  title: '"I''m Not Sure, But...": Examining the Impact of Large Language Models'' Uncertainty Expression on User Reliance and Trust'
-  url: https://arxiv.org/abs/2405.00623
-  year: 2024
-  venue: FAccT 2024
-  status: published
-  venue_source: DOI 10.1145/3630106.3658941
-  venue_iia: FAccT 2024
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Uncertainty expression and reliance
-  summary: A preregistered experiment (N=404) compares LLM uncertainty phrasings; first-person "I'm not sure" lowers agreement with the system and raises accuracy, reducing but not eliminating overreliance on wrong answers.
-- id: '2401.15356'
-  title: A Decision Theoretic Framework for Measuring AI Reliance
-  url: https://arxiv.org/abs/2401.15356
-  year: 2024
-  venue: FAccT 2024
-  status: published
-  venue_source: DBLP conf/fat/GuoWHH24
-  venue_iia: FAccT 2024
-  section: Reporting
-  also: []
-  type: Survey / position
-  dims: []
-  user: None
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Decision-theoretic measurement of AI reliance
-  summary: Proposes a decision-theoretic framework for measuring human reliance on AI that separates reliance behavior from the optimal decision benchmark.
 - id: '2404.15058'
   title: A Mechanism-Based Approach to Mitigating Harms from Persuasive Generative AI
   url: https://arxiv.org/abs/2404.15058
@@ -11978,25 +11266,6 @@
   model: LLM
   topic: Corpus-grounded clarification options
   summary: Uses FiD retrieval-augmented generation for search clarification options; finds that ground-truth intents are mostly absent from the corpus, and evidence alignment raises EM from about 6% to about 16%.
-- id: '2402.06782'
-  title: Debating with More Persuasive LLMs Leads to More Truthful Answers
-  url: https://arxiv.org/abs/2402.06782
-  year: 2024
-  venue: ICML 2024
-  status: accepted
-  venue_source: 'OpenReview: ICML 2024'
-  venue_iia: ICML 2024
-  section: Reporting
-  also: []
-  type: Method
-  dims: []
-  user: Human
-  training: Training-free
-  modality:
-  - Text
-  model: LLM
-  topic: Debate to assist human judges
-  summary: 'Two LLM experts debate and a non-expert chooses: debate raises human judge accuracy to 88% (baseline 60%), and making debaters more persuasive actually helps find the truth.'
 - id: '2402.12486'
   title: Do Pre-Trained Language Models Detect and Understand Semantic Underspecification? Ask the DUST!
   url: https://arxiv.org/abs/2402.12486
@@ -12017,44 +11286,6 @@
   model: LLM
   topic: Detecting semantic underspecification
   summary: Proposes the DUST dataset of underspecified sentences; finds that newer models can identify underspecified sentences under explicit prompting but show almost no uncertainty when explaining, so understanding is much harder than identification.
-- id: 10.1126/science.adq1814
-  title: Durably reducing conspiracy beliefs through dialogues with AI
-  url: https://doi.org/10.1126/science.adq1814
-  year: 2024
-  venue: Science 2024
-  status: published
-  venue_source: DOI 10.1126/science.adq1814
-  venue_iia: Science 2024
-  section: Tracking
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Evidence-based AI persuasion
-  summary: Evidence-based dialogues with GPT-4 durably reduce conspiracy beliefs, serving as an example of legitimate persuasion.
-- id: '2409.08937'
-  title: 'Emerging Reliance Behaviors in Human-AI Content Grounded Data Generation: The Role of Cognitive Forcing Functions and Hallucinations'
-  url: https://arxiv.org/abs/2409.08937
-  year: 2024
-  venue: CHIWORK 2025
-  status: published
-  venue_source: DBLP conf/chiwork/AshktorabDPJBDD25
-  venue_iia: arXiv
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Cognitive forcing in generative tasks
-  summary: Studies cognitive forcing functions (CFF) and reliance behaviors in a content-grounded data generation task, finding that CFF is not reliably effective.
 - id: '2402.03719'
   title: Empowering Language Models with Active Inquiry for Deeper Understanding
   url: https://arxiv.org/abs/2402.03719
@@ -12151,44 +11382,6 @@
   model: LLM
   topic: Multi-turn clarification generation and selection for web search
   summary: Extends multi-turn clarification to web search, with rule-based methods and LLM prompting to generate and select clarification candidates, evaluated by retrieval performance and facet quality (abstract only).
-- id: '2402.05880'
-  title: Generative Echo Chamber? Effects of LLM-Powered Search Systems on Diverse Information Seeking
-  url: https://arxiv.org/abs/2402.05880
-  year: 2024
-  venue: CHI 2024
-  status: accepted
-  venue_source: 'arXiv comment: Accepted in CHI''24. Supplementary material will be available online with the official submission in CHI 2024'
-  venue_iia: CHI 2024
-  section: Tracking
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: LLM search aggravating selective exposure
-  summary: Two experiments find that LLM conversational search makes users' queries more biased, and opinionated LLMs that cater to user views aggravate this bias.
-- id: '2402.01536'
-  title: Homogenization Effects of Large Language Models on Human Creative Ideation
-  url: https://arxiv.org/abs/2402.01536
-  year: 2024
-  venue: C&C 2024
-  status: published
-  venue_source: DOI 10.1145/3635636.3656204
-  venue_iia: C&C 2024
-  section: Tracking
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: LLM homogenization of creative ideation
-  summary: 'A 36-participant study: different users of ChatGPT produce semantically more similar ideas and feel less responsible for them.'
 - id: '2403.16416'
   title: How Reliable is Your Simulator? Analysis on the Limitations of Current LLM-based User Simulators for Conversational Recommendation
   url: https://arxiv.org/abs/2403.16416
@@ -12331,25 +11524,6 @@
   model: Embodied / VLA
   topic: Calibrating whether to ask to task ambiguity
   summary: Introspective planning retrieves reasoning examples to align LLM uncertainty with the inherent ambiguity of instructions, and combines conformal prediction to reduce unnecessary clarification requests while guaranteeing success rate.
-- id: '2308.02312'
-  title: Is Stack Overflow Obsolete? An Empirical Study of the Characteristics of ChatGPT Answers to Stack Overflow Questions
-  url: https://arxiv.org/abs/2308.02312
-  year: 2024
-  venue: CHI 2024
-  status: published
-  venue_source: DBLP conf/chi/KabirUK024
-  venue_iia: CHI 2024
-  section: Reporting
-  also: []
-  type: Analysis
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Verbose wrong answers and user verification
-  summary: 52% of ChatGPT's answers to Stack Overflow questions contain errors and 77% are verbose, yet users overlook the incorrect information 39% of the time.
 - id: '2405.08760'
   title: Is the Pope Catholic? Yes, the Pope is Catholic. Generative Evaluation of Intent Resolution in LLMs
   url: https://arxiv.org/abs/2405.08760
@@ -12431,26 +11605,6 @@
   model: LLM
   topic: Learning clarification dialogue policies
   summary: ACT uses action-based contrastive self-training (a DPO variant) to learn when to clarify in multi-turn conversations, improving disambiguation.
-- id: '2407.00215'
-  title: LLM Critics Help Catch LLM Bugs
-  url: https://arxiv.org/abs/2407.00215
-  year: 2024
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Reporting
-  also:
-  - Training
-  type: Method
-  dims: []
-  user: Human
-  training: RL
-  modality:
-  - Text
-  model: LLM
-  topic: AI critics assisting code review
-  summary: Trains CriticGPT with RLHF to write code critiques, finding more bugs than human contractors; human plus critic teams find a comparable number with fewer hallucinations.
 - id: '2404.10100'
   title: 'LLM-Based Test-Driven Interactive Code Generation: User Study and Empirical Evaluation'
   url: https://arxiv.org/abs/2404.10100
@@ -12613,25 +11767,6 @@
   model: LLM
   topic: When to clarify (future-turn preference labeling)
   summary: Points out that preference labeling based only on prior context makes models presuppose a single interpretation; instead assigns preference labels by simulating outcomes of future turns, teaching models to ask clarifying questions at the right time.
-- id: '2407.12804'
-  title: Modulating Language Model Experiences through Frictions
-  url: https://arxiv.org/abs/2407.12804
-  year: 2024
-  venue: NeurIPS 2024 Workshop
-  status: workshop
-  venue_source: 'arXiv comment: NeurIPS Workshop on Behavioral ML; non-archival'
-  venue_iia: NeurIPS 2024 Workshop
-  section: Reporting
-  also: []
-  type: Method
-  dims: []
-  user: Human
-  training: Training-free
-  modality:
-  - Text
-  model: LLM
-  topic: Frictions and overreliance
-  summary: Proposes adding selective friction to LLM use (e.g., a button reminding users of their own expertise); user studies show it reduces click-through reliance with almost no loss in accuracy, but with spillover effects.
 - id: '2401.16745'
   title: 'MT-Eval: A Multi-Turn Capabilities Evaluation Benchmark for Large Language Models'
   url: https://arxiv.org/abs/2401.16745
@@ -12889,26 +12024,6 @@
   model: LLM
   topic: Following users' refuting feedback
   summary: RefuteBench tests whether models accept and consistently act on a user's refuting feedback, finding that models are stubborn and gradually forget the feedback as the conversation grows longer.
-- id: '2401.06730'
-  title: 'Relying on the Unreliable: The Impact of Language Models'' Reluctance to Express Uncertainty'
-  url: https://arxiv.org/abs/2401.06730
-  year: 2024
-  venue: ACL 2024
-  status: accepted
-  venue_source: 'Semantic Scholar venue: Annual Meeting of the Association for Computational Linguistics'
-  venue_iia: ACL 2024
-  section: Reporting
-  also:
-  - Understanding
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Uncertainty expression and reliance
-  summary: Finds that LMs are reluctant to express uncertainty, with confidently wrong answers as high as 47%. Human experiments show users rely heavily on LM outputs whether or not uncertainty markers are present, and preference data are biased against uncertain text.
 - id: '2409.14247'
   title: 'Repairs in a Block World: A New Benchmark for Handling User Corrections with Multi-Modal Language Models'
   url: https://arxiv.org/abs/2409.14247
@@ -13053,45 +12168,6 @@
   model: LLM
   topic: Recognizing incomplete and unsatisfiable requests
   summary: Proposes a taxonomy of contextual noncompliance (including incomplete, unsupported, and indeterminate requests); a 1000-prompt evaluation shows GPT-4 and others wrongly comply with up to 30% of such requests, and explores training-based improvements.
-- id: '2410.04699'
-  title: 'The LLM Effect: Are Humans Truly Using LLMs, or Are They Being Influenced By Them Instead?'
-  url: https://arxiv.org/abs/2410.04699
-  year: 2024
-  venue: EMNLP 2024
-  status: published
-  venue_source: ACL Anthology
-  venue_iia: EMNLP 2024
-  section: Tracking
-  also:
-  - Reporting
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Anchoring of expert judgment by LLM suggestions
-  summary: An expert annotation study finds that LLM topic suggestions speed up work but introduce anchoring bias, which may affect the depth of analysis.
-- id: '2409.14377'
-  title: To Err Is AI! Debugging as an Intervention to Facilitate Appropriate Reliance on AI Systems
-  url: https://arxiv.org/abs/2409.14377
-  year: 2024
-  venue: HT 2024
-  status: published
-  venue_source: DBLP conf/ht/HeBG24
-  venue_iia: HT 2024
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Debugging as an intervention for appropriate reliance
-  summary: 'Proposes having users "debug" the AI as an intervention to promote appropriate reliance (N=234). Results fell short of expectations: exposing weaknesses early instead reduced overall reliance.'
 - id: '2408.04682'
   title: 'ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities'
   url: https://arxiv.org/abs/2408.04682
@@ -13286,25 +12362,6 @@
   model: LLM
   topic: Survey of clarifying-question research
   summary: 'Systematically reviews datasets, evaluation metrics, and benchmarks for asking clarification questions (ACQ) in conversational search and QA, covering three task types: whether to clarify, question generation/selection, and user satisfaction.'
-- id: '2306.07458'
-  title: Accuracy-Time Tradeoffs in AI-Assisted Decision Making under Time Pressure
-  url: https://arxiv.org/abs/2306.07458
-  year: 2023
-  venue: IUI 2024
-  status: published
-  venue_source: DBLP conf/iui/SwaroopBGD24
-  venue_iia: arXiv
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Time pressure and overreliance
-  summary: A logic-puzzle experiment studies how different forms of AI assistance perform under time pressure; time pressure changes the benefit of assistance, and users' overreliance rate is a key predictor of their behavior.
 - id: '2312.12009'
   title: Active Preference Inference using Language Models and Probabilistic Reasoning
   url: https://arxiv.org/abs/2312.12009
@@ -13345,25 +12402,6 @@
   model: LLM
   topic: Evaluating questions by answer utility
   summary: Masks one fact in a multi-hop QA instance and evaluates clarification questions by the F1 recovery that the answer provides; humans score 84.4% and GPT-4 45.0%.
-- id: '2302.02187'
-  title: 'Appropriate Reliance on AI Advice: Conceptualization and the Effect of Explanations'
-  url: https://arxiv.org/abs/2302.02187
-  year: 2023
-  venue: IUI 2023
-  status: published
-  venue_source: DBLP conf/iui/SchemmerKBBS23
-  venue_iia: IUI 2023
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Conceptualizing and measuring appropriate reliance
-  summary: Proposes the RAIR/RSR measures of appropriate reliance and a two-step decision paradigm, and tests the effect of explanations on appropriate reliance.
 - id: '2305.15695'
   title: 'Asking Before Acting: Gather Information in Embodied Decision Making with Language Models'
   url: https://arxiv.org/abs/2305.15695
@@ -13567,63 +12605,6 @@
   model: LLM
   topic: Clarification in code generation
   summary: ClarifyGPT checks consistency among multiple candidate programs to judge whether a requirement is ambiguous, and asks only when it is; in a 10-person evaluation, GPT-4's Pass@1 on MBPP rises from 71% to 81%, and simulated evaluation shows similar gains.
-- id: '2302.00560'
-  title: Co-Writing with Opinionated Language Models Affects Users' Views
-  url: https://arxiv.org/abs/2302.00560
-  year: 2023
-  venue: CHI 2023
-  status: published
-  venue_source: DBLP conf/chi/JakeschBBZN23
-  venue_iia: CHI 2023
-  section: Tracking
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: AI changing users' views
-  summary: In a study of 1,506 people co-writing with a writing assistant that has a preset stance, both the opinions expressed in the writing and the attitudes held afterward shift toward the model's stance.
-- id: '2307.03744'
-  title: 'Comparing Traditional and LLM-based Search for Consumer Choice: A Randomized Experiment'
-  url: https://arxiv.org/abs/2307.03744
-  year: 2023
-  venue: CHI 2025
-  status: published
-  venue_source: 'checked by hand: CHI 2025 (retitled: Effects of LLM-based Search on Decision Making)'
-  venue_iia: CHI 2025
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Training-free
-  modality:
-  - Text
-  model: LLM
-  topic: Highlighting cues and overreliance
-  summary: 'A randomized experiment compares LLM search with traditional search: the LLM is faster but users overrely on it when it errs; confidence-based color highlighting significantly increases the share of users who find incorrect information.'
-- id: '2311.08702'
-  title: Debate Helps Supervise Unreliable Experts
-  url: https://arxiv.org/abs/2311.08702
-  year: 2023
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Debate to help human judges
-  summary: 'Human experts debate reading-comprehension questions while non-expert judges do not see the source text: debate accuracy of 84% beats single-party consultancy at 74% and is shorter.'
 - id: '2305.20076'
   title: Decision-Oriented Dialogue for Human-AI Collaboration
   url: https://arxiv.org/abs/2305.20076
@@ -13664,44 +12645,6 @@
   model: LLM
   topic: Decomposing intent uncertainty
   summary: 'Proposes input clarification ensembling: generates multiple clarifications of the input and ensembles the predictions, decomposing total uncertainty into aleatoric uncertainty from ambiguity and epistemic uncertainty, which can be used to trigger clarification.'
-- id: '2309.05196'
-  title: Does Writing with Language Models Reduce Content Diversity?
-  url: https://arxiv.org/abs/2309.05196
-  year: 2023
-  venue: ICLR 2024
-  status: published
-  venue_source: DBLP conf/iclr/Padmakumar024
-  venue_iia: ICLR 2024
-  section: Tracking
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Content homogenization in co-writing
-  summary: When users co-write argumentative essays with InstructGPT, texts across authors become more similar and less diverse, mainly due to text contributed by the model.
-- id: 10.1145/3544548.3580672
-  title: 'Don''t Just Tell Me, Ask Me: AI Systems that Intelligently Frame Explanations as Questions Improve Human Logical Discernment Accuracy over Causal AI explanations'
-  url: https://doi.org/10.1145/3544548.3580672
-  year: 2023
-  venue: CHI 2023
-  status: published
-  venue_source: DBLP conf/chi/DanryPMM23
-  venue_iia: CHI 2023
-  section: Reporting
-  also: []
-  type: Method
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Presenting explanations as questions
-  summary: Reframing AI explanations as questions posed to the user improves human logical discernment accuracy more than directly giving causal explanations.
 - id: '2310.11589'
   title: Eliciting Human Preferences with Language Models
   url: https://arxiv.org/abs/2310.11589
@@ -13721,45 +12664,6 @@
   model: LLM
   topic: Active preference elicitation (GATE)
   summary: GATE has an LM actively elicit user preferences through open-ended questions and synthesized edge-case examples; in preregistered experiments it is more informative than user-written prompts or labels, feels less effortful, and surfaces new considerations.
-- id: '2304.09848'
-  title: Evaluating Verifiability in Generative Search Engines
-  url: https://arxiv.org/abs/2304.09848
-  year: 2023
-  venue: Findings of EMNLP 2023
-  status: accepted
-  venue_source: 'Semantic Scholar venue: Conference on Empirical Methods in Natural Language Processing'
-  venue_iia: Findings of EMNLP 2023
-  section: Reporting
-  also:
-  - Evaluation
-  type: Analysis
-  dims: []
-  user: Static dataset
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Verifiability of generative search
-  summary: A human audit of four generative search engines finds that only 51.5% of sentences are fully supported by their citations and 74.5% of citations support their sentences, so responses appear trustworthy but are hard to verify.
-- id: '2212.06823'
-  title: Explanations Can Reduce Overreliance on AI Systems During Decision-Making
-  url: https://arxiv.org/abs/2212.06823
-  year: 2023
-  venue: CSCW 2023
-  status: published
-  venue_source: DBLP journals/pacmhci/VasconcelosJGGBK23
-  venue_iia: CSCW 2023
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Verification cost and overreliance
-  summary: 'A cost-benefit framework: explanations reduce overreliance only when they lower the cost of verification, and monetary incentives also change how much effort users invest in verifying.'
 - id: '2304.13874'
   title: 'Exploiting Simulated User Feedback for Conversational Search: Ranking, Rewriting, and Beyond'
   url: https://arxiv.org/abs/2304.13874
@@ -13858,25 +12762,6 @@
   model: LLM
   topic: Assertiveness effects on human evaluation
   summary: 'Analyzes human preference scores: they under-represent factuality errors, and the more assertive an output, the more annotators underestimate its error rate; RLHF may disproportionately increase assertiveness.'
-- id: '2305.07722'
-  title: 'In Search of Verifiability: Explanations Rarely Enable Complementary Performance in AI-Advised Decision Making'
-  url: https://arxiv.org/abs/2305.07722
-  year: 2023
-  venue: AIM 2024
-  status: published
-  venue_source: DBLP journals/aim/FokW24
-  venue_iia: arXiv
-  section: Reporting
-  also: []
-  type: Survey / position
-  dims: []
-  user: None
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Theory of verifiability
-  summary: Proposes that explanations are useful only if they help people verify the correctness of AI predictions; most tasks are themselves hard to verify, so explanations rarely yield complementary performance, and the paper distinguishes outcome-level from strategy-level appropriate reliance.
 - id: '2301.10309'
   title: 'Interactive-Chain-Prompting: Ambiguity Resolution for Crosslingual Conditional Generation with Interaction'
   url: https://arxiv.org/abs/2301.10309
@@ -13915,25 +12800,6 @@
   model: LLM
   topic: Building trust in code-generation tools
   summary: Interviews 17 developers to identify trust challenges (expectations, configuration, verification suggestions), and uses design probes to explore designs for communicating performance, configurability, and mechanism indicators.
-- id: '2301.11333'
-  title: 'Knowing About Knowing: An Illusion of Human Competence Can Hinder Appropriate Reliance on AI Systems'
-  url: https://arxiv.org/abs/2301.11333
-  year: 2023
-  venue: CHI 2023
-  status: published
-  venue_source: DOI 10.1145/3544548.3581025
-  venue_iia: CHI 2023
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Self-assessment bias and appropriate reliance
-  summary: 'Studies the Dunning-Kruger effect (N=249): people who overestimate themselves tend to underrely on AI; logic-unit explanations are ineffective, while a tutorial revealing that the AI is error-prone improves appropriate reliance among overestimators.'
 - id: '2304.11406'
   title: 'LaMP: When Large Language Models Meet Personalization'
   url: https://arxiv.org/abs/2304.11406
@@ -13954,25 +12820,6 @@
   model: LLM
   topic: Personalization benchmark
   summary: LaMP proposes a benchmark of 7 personalization tasks and augments LLM outputs with retrieved user-history profiles, showing that retrieval-based personalization significantly improves results.
-- id: '2310.12558'
-  title: Large Language Models Help Humans Verify Truthfulness -- Except When They Are Convincingly Wrong
-  url: https://arxiv.org/abs/2310.12558
-  year: 2023
-  venue: NAACL 2024
-  status: published
-  venue_source: ACL Anthology
-  venue_iia: NAACL 2024
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Training-free
-  modality:
-  - Text
-  model: LLM
-  topic: LLM-assisted verification and overreliance
-  summary: '80 crowdworkers compare LLM explanations with search-engine assistance for fact-checking: the LLM is more efficient but users overrely on it when its explanations are wrong; contrastive pro/con explanations reduce overreliance but do not beat search.'
 - id: learning-from-free-text-human-feedback-collect-new-datasets-or-extend-existing-ones
   title: Learning From Free-Text Human Feedback – Collect New Datasets Or Extend Existing Ones?
   url: https://aclanthology.org/2023.emnlp-main.1011/
@@ -14270,25 +13117,6 @@
   model: LLM
   topic: Ambiguity recognition
   summary: Builds AmbiEnt, a linguist-annotated ambiguity benchmark, testing whether LMs can recognize ambiguity and distinguish multiple meanings; only 32% of GPT-4-generated disambiguations are judged correct, so ambiguity handling is far from solved.
-- id: '2301.05809'
-  title: 'Who Should I Trust: AI or Myself? Leveraging Human and AI Correctness Likelihood to Promote Appropriate Trust in AI-Assisted Decision-Making'
-  url: https://arxiv.org/abs/2301.05809
-  year: 2023
-  venue: CHI 2023
-  status: published
-  venue_source: DBLP conf/chi/MaLWZSYM23
-  venue_iia: CHI 2023
-  section: Reporting
-  also: []
-  type: Method
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Correctness likelihood and trust calibration
-  summary: Models instance-level correctness likelihood of both the human and the AI and prompts users accordingly; an experiment (N=293) shows this promotes appropriate trust better than showing only AI confidence.
 - id: '2307.02394'
   title: 'Won''t Get Fooled Again: Answering Questions with False Premises'
   url: https://arxiv.org/abs/2307.02394
@@ -14447,44 +13275,6 @@
   model: LLM
   topic: Identifying false presuppositions
   summary: CREPE collects real questions with false presuppositions from Reddit (about 25% contain one); the task is to detect and correct the presupposition, and existing models lag far behind.
-- id: '2202.05402'
-  title: Do People Engage Cognitively with AI? Impact of AI Assistance on Incidental Learning
-  url: https://arxiv.org/abs/2202.05402
-  year: 2022
-  venue: IUI 2022
-  status: published
-  venue_source: DBLP conf/iui/GajosM22
-  venue_iia: IUI 2022
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Cognitive engagement and AI explanations
-  summary: 'Three experiments: giving both a recommendation and an explanation improves decisions but not learning, whereas giving only the explanation without the recommendation leads users to process deeply and improves decisions and learning.'
-- id: '2211.03622'
-  title: Do Users Write More Insecure Code with AI Assistants?
-  url: https://arxiv.org/abs/2211.03622
-  year: 2022
-  venue: CCS 2023
-  status: published
-  venue_source: DBLP conf/ccs/PerryS0B23
-  venue_iia: CCS 2023
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Human review of AI code security
-  summary: 'A large-scale user study: people using an AI assistant write less secure code yet are more confident; those who trust the AI less and actively adjust their prompts produce fewer vulnerabilities.'
 - id: '2204.11966'
   title: Estimating and Penalizing Induced Preference Shifts in Recommender Systems
   url: https://arxiv.org/abs/2204.11966
@@ -14583,64 +13373,6 @@
   model: VLM
   topic: 'Text-to-image ambiguity: asking or offering visual setups'
   summary: Builds a text-to-image ambiguity benchmark and proposes frameworks where an LM asks clarifying questions or offers multiple possible visual setups for the user to choose from, making generated images more faithful to intent (an average improvement of over 11%).
-- id: '2211.03540'
-  title: Measuring Progress on Scalable Oversight for Large Language Models
-  url: https://arxiv.org/abs/2211.03540
-  year: 2022
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Experimental paradigm for scalable oversight
-  summary: Proposes a scalable oversight experimental design; on MMLU and time-limited QuALITY, humans assisted by an unreliable LLM chat assistant outperform both the model and humans alone.
-- id: '2206.05802'
-  title: Self-critiquing models for assisting human evaluators
-  url: https://arxiv.org/abs/2206.05802
-  year: 2022
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Reporting
-  also:
-  - Training
-  type: Method
-  dims: []
-  user: Human
-  training: SFT
-  modality:
-  - Text
-  model: LLM
-  topic: AI critiques to assist human evaluators
-  summary: Fine-tuned models write critiques that help humans find flaws in summaries that they would otherwise miss (including intentionally misleading flaws); larger models give more helpful critiques.
-- id: '2204.05212'
-  title: Single-Turn Debate Does Not Help Humans Answer Hard Reading-Comprehension Questions
-  url: https://arxiv.org/abs/2204.05212
-  year: 2022
-  venue: ACL 2022 Workshop (LNLS)
-  status: published
-  venue_source: 'ACL Anthology; arXiv comment mentions workshop: Accepted to the 2022 ACL Workshop on Learning with Natural Language Supervision.'
-  venue_iia: ACL 2022 Workshop (LNLS)
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Single-turn debate to help humans
-  summary: Single-turn pro and con arguments do not improve the accuracy of humans answering long reading-comprehension questions without reading the full text, whereas human-selected text snippets help.
 - id: '2212.10711'
   title: Task Ambiguity in Humans and Language Models
   url: https://arxiv.org/abs/2212.10711
@@ -14718,25 +13450,6 @@
   model: LLM
   topic: Clarification timing (risk-aware ask vs. act)
   summary: Points out that clarifying questions are themselves risky (off-topic ones cause users to leave), and proposes a risk-aware decision maker trained with RL to trade off answering versus asking, improving answer quality under simulations of various user tolerance levels.
-- id: '2006.14779'
-  title: Does the Whole Exceed its Parts? The Effect of AI Explanations on Complementary Team Performance
-  url: https://arxiv.org/abs/2006.14779
-  year: 2021
-  venue: CHI 2021
-  status: published
-  venue_source: DOI 10.1145/3411764.3445717
-  venue_iia: CHI 2021
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: AI explanations and human-AI complementarity
-  summary: AI explanations increase people's acceptance of AI recommendations (whether right or wrong) and fail to improve the complementary performance of human-AI teams.
 - id: '2108.12637'
   title: 'Oh My Mistake!: Toward Realistic Dialogue State Tracking including Turnback Utterances'
   url: https://arxiv.org/abs/2108.12637
@@ -14757,25 +13470,6 @@
   model: LLM
   topic: State tracking with users changing their minds (turnback)
   summary: Injects turnback utterances, where the user changes their mind, into MultiWOZ; DST model performance drops significantly, and adding such scenarios to the training set restores it.
-- id: '2102.09692'
-  title: 'To Trust or to Think: Cognitive Forcing Functions Can Reduce Overreliance on AI in AI-assisted Decision-making'
-  url: https://arxiv.org/abs/2102.09692
-  year: 2021
-  venue: CSCW 2021
-  status: published
-  venue_source: DOI 10.1145/3449287
-  venue_iia: CSCW 2021
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Cognitive forcing to reduce overreliance
-  summary: 'N=199: cognitive forcing significantly reduces overreliance on AI, but the most effective design is rated worst subjectively and benefits people with high need for cognition more.'
 - id: '2004.10645'
   title: 'AmbigQA: Answering Ambiguous Open-domain Questions'
   url: https://arxiv.org/abs/2004.10645
@@ -14875,25 +13569,6 @@
   model: None
   topic: Selecting clarifying questions from a question bank
   summary: 'The ClariQ challenge: 237 topics with 3,304 crowdsourced clarifying questions; the task is to select the best question from the bank, evaluated by retrieval improvement after adding the question and answer, with human scoring in the second stage.'
-- id: '2010.07938'
-  title: 'Deciding Fast and Slow: The Role of Cognitive Biases in AI-assisted Decision-making'
-  url: https://arxiv.org/abs/2010.07938
-  year: 2020
-  venue: CSCW 2022
-  status: published
-  venue_source: DOI 10.1145/3512930
-  venue_iia: CSCW 2022
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Slow-thinking / debiasing interventions
-  summary: Models human-AI decision-making with cognitive biases, focusing on anchoring bias; experiments validate a time-based debiasing strategy, and the paper gives a time-allocation strategy under limited resources.
 - id: 10.1145/3366423.3380126
   title: Generating Clarifying Questions for Information Retrieval
   url: https://www.microsoft.com/en-us/research/publication/generating-clarifying-questions-for-information-retrieval/
