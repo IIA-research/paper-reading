@@ -102,10 +102,15 @@ const venueBadge = d => d.st === "preprint" ? `<span class="vb pp">${esc(d.ax)}<
   : `<span class="vb${d.st === "workshop" ? " ws" : ""}">${esc(d.v)}</span>` + (d.ws || []).map(w => `<span class="vb ws">${esc(w)}</span>`).join("");
 
 // ---- sorting ----
+// An arXiv id (YYMM.NNNNN) gives submission order within a year; papers without one get -1
+// and go to the end of their year in both Newest and Oldest.
+const axKey = d => { const m = /^(\d{4})\.(\d{4,5})$/.exec(d.slug); return m ? +m[1] * 1e5 + +m[2] : -1; };
+const byAx = (a, b, dir) => { const ka = axKey(a), kb = axKey(b);
+  return ka < 0 || kb < 0 ? (ka < 0) - (kb < 0) : dir * (kb - ka); };
 const SORTS = {
   featured: (a, b) => b.f - a.f || a.fr - b.fr || (b.y || 0) - (a.y || 0),
-  new: (a, b) => (b.y || 0) - (a.y || 0) || a.t.localeCompare(b.t),
-  old: (a, b) => (a.y || 0) - (b.y || 0) || a.t.localeCompare(b.t),
+  new: (a, b) => (b.y || 0) - (a.y || 0) || byAx(a, b, 1) || a.t.localeCompare(b.t),
+  old: (a, b) => (a.y || 0) - (b.y || 0) || byAx(a, b, -1) || a.t.localeCompare(b.t),
   title: (a, b) => a.t.localeCompare(b.t),
   noted: (a, b) => (b.last || "").localeCompare(a.last || "") || (b.y || 0) - (a.y || 0),
   notes: (a, b) => b.a.length - a.a.length || (b.last || "").localeCompare(a.last || ""),
