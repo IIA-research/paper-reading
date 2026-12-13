@@ -3522,7 +3522,7 @@
   also:
   - Elicitation
   type: Method
-  dims: [When]
+  dims: [What]
   user: User simulator
   training: RL
   modality:
@@ -3881,7 +3881,7 @@
   also:
   - Elicitation
   type: User study
-  dims: [When]
+  dims: [How]
   user: Human
   training: Not applicable
   modality:
@@ -7634,7 +7634,7 @@
   section: Understanding
   also: []
   type: Survey
-  dims: []
+  dims: [What]
   user: None
   training: Not applicable
   modality:
@@ -7874,7 +7874,7 @@
   also:
   - Elicitation
   type: Analysis
-  dims: [What]
+  dims: [When]
   user: User simulator
   training: Training-free
   modality:
@@ -9699,7 +9699,7 @@
   also:
   - Understanding
   type: Analysis
-  dims: [What]
+  dims: [When]
   user: Static dataset
   training: Training-free
   modality:
@@ -11118,7 +11118,7 @@
   also:
   - Evaluation
   type: Benchmark
-  dims: [What]
+  dims: [When]
   user: User simulator
   training: Training-free
   modality:
@@ -11138,7 +11138,7 @@
   also:
   - Training
   type: Method
-  dims: []
+  dims: [When]
   user: User simulator
   training: Preference optimization
   modality:
