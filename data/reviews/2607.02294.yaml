@@ -1,0 +1,2 @@
+primary: "When"
+note: "UnderSpecBench 用实际操作结果判断编码助手在目标或范围不明时，会先求证还是直接猜测并执行。"
