@@ -1,0 +1,2 @@
+primary: "When"
+note: "MuddleBench 交叉控制措辞歧义和参数缺失，检查助手是否只在上下文仍不足以执行时追问。"
