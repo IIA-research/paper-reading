@@ -1,0 +1,3 @@
+primary: "When"
+note: "RegretBench 将每轮行动和参考策略比较，按决策损失评估何时应继续问、何时应停。"
+also: "What 还衡量选错下一道问题造成的额外损失。"
