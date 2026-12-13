@@ -3665,25 +3665,6 @@
   model: LLM
   topic: Turn-level credit assignment with implicit process rewards
   summary: 'ITPO: uses an implicit process reward model to derive turn-level rewards from sparse outcome signals, for RL in multi-turn human-AI collaboration (tutoring, recommendation, consulting).'
-- id: '2611.11838'
-  title: Improving Confidence Estimation in Language Models with Linear Representations of Ambiguity
-  url: https://arxiv.org/abs/2611.11838
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (arXiv comment, checked 2026-11-28)
-  venue_iia: arXiv
-  section: Understanding
-  also: []
-  type: Method
-  dims: [When]
-  user: Static dataset
-  training: SFT
-  modality:
-  - Text
-  model: LLM
-  topic: Ambiguity directions in activations for calibration
-  summary: Derives ambiguity directions from minimal pairs of ambiguous and unambiguous sentences; steering with them weakly shifts the model's ambiguity judgments. DART fine-tunes within the span of these directions and greatly improves calibration on multiple-choice and generative QA without losing accuracy.
 - id: '2603.00656'
   title: 'InfoPO: Information-Driven Policy Optimization for User-Centric Agents'
   url: https://arxiv.org/abs/2603.00656
@@ -4508,26 +4489,6 @@
   model: LLM
   topic: Ambiguity localization and interpretability
   summary: Proposes PRIG, which uses linear-probe logit gradient attribution to localize latent ambiguity in a prompt to specific tokens; outperforms baselines on synthetic code/math/writing data and a human-annotated benchmark.
-- id: '2608.02491'
-  title: 'Long-term Measurements: Towards a Longitudinal Understanding of Human-AI Interactions'
-  url: https://arxiv.org/abs/2608.02491
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Tracking
-  also:
-  - Evaluation
-  type: Theory / position
-  dims: []
-  user: None
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Measuring longitudinal effects of human-AI interaction
-  summary: 'A position paper: single-session evaluation misses long-term behavioral change; advocates borrowing longitudinal measurement from the social sciences to detect online the model''s behavioral influence on users.'
 - id: '2601.17087'
   title: 'Lost in Simulation: LLM-Simulated Users are Unreliable Proxies for Human Users in Agentic Evaluations'
   url: https://arxiv.org/abs/2601.17087
@@ -5265,25 +5226,6 @@
   model: LLM
   topic: Judgment anchoring and routinized follow-up in multi-turn triage
   summary: In 10-turn mental-health triage between 13 chatbots and simulated users, emergencies are missed 20.3% of the time versus 5.6% in single-turn; compressing the same information into one message still gives 12.1%, with early judgments anchoring and follow-up questions becoming formulaic.
-- id: path-specific-counterfactual-preference-alignment
-  title: 'Path-Specific Counterfactual Preference Alignment: A Causal Framework for Dynamic Human–AI Systems'
-  url: https://neurips.cc/virtual/2026/173289
-  year: 2026
-  venue: NeurIPS 2026 Workshop
-  status: workshop
-  venue_source: official page (https://neurips.cc/virtual/2026/173289)
-  venue_iia: NeurIPS 2026 Workshop
-  section: Tracking
-  also: []
-  type: Theory / position
-  dims: []
-  user: None
-  training: Not applicable
-  modality:
-  - None
-  model: None
-  topic: Legitimate vs. unacceptable pathways of preference change
-  summary: PS-CPA uses path-specific counterfactuals to distinguish AI influence on preferences via information/reflection from influence via unacceptable pathways; theory only, no experiments.
 - id: '2603.23231'
   title: 'PERMA: Benchmarking Personalized Memory Agents via Event-Driven Preference and Realistic Task Environments'
   url: https://arxiv.org/abs/2603.23231
@@ -6149,26 +6091,6 @@
   model: LLM
   topic: Finishing a tool call safely before facts and intent are known
   summary: A partly written call is safe only if one ending is valid whatever the missing facts are; a decoder enforcing this never starts a call it cannot finish, and the assistant asks only when plausible readings need different next steps. With LLaDA-8B on 588 tasks, asking only on disagreement solves as many ambiguous requests as always asking, with 81 questions instead of 174.
-- id: '2610.20457'
-  title: 'Same Claim, Different Interpretations: How LLM Agents Resolve Ambiguity in Scientific Claims'
-  url: https://arxiv.org/abs/2610.20457
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Understanding
-  also:
-  - Reporting
-  type: Analysis
-  dims: [What]
-  user: Static dataset
-  training: Training-free
-  modality:
-  - Text
-  model: LLM
-  topic: Making interpretations of ambiguous scientific claims explicit
-  summary: Has agents write their interpretation of a scientific claim into 9 fields, labeled explicit/inferred/default, before gathering evidence; intervention experiments show interpretation changes conclusions, so claim verdicts should be reported together with the interpretation.
 - id: '2610.23060'
   title: 'Same Person, Different Advice: Auditing LLM Financial Advice with Repeated Risk-Tolerance Responses'
   url: https://arxiv.org/abs/2610.23060
@@ -7374,25 +7296,6 @@
   model: LLM
   topic: User feedback as a learning signal
   summary: Argues that user feedback is treated as noise due to an evaluation-paradigm bias; builds data with ground truth showing feedback can substantially improve models and that LLMs cannot detect this signal.
-- id: '2609.31603'
-  title: User Model Extraction via Belief Self-Distillation
-  url: https://arxiv.org/abs/2609.31603
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Understanding
-  also: []
-  type: Method
-  dims: []
-  user: Static dataset
-  training: SFT
-  modality:
-  - Text
-  model: LLM
-  topic: User model extraction
-  summary: Learns readable and writable low-rank user vectors by self-distilling a frozen LLM's own multiple-choice belief distribution; finds that inferred user intent causally modulates refusals and that user representation geometry is highly consistent across models.
 - id: '2603.20939'
   title: 'User Preference Modeling for Conversational LLM Agents: Weak Rewards from Retrieval-Augmented Interaction'
   url: https://arxiv.org/abs/2603.20939
@@ -7688,25 +7591,6 @@
   model: LLM
   topic: Predicting the user's current focus in multi-turn dialogue
   summary: A 40,375-turn real-world benchmark for predicting what the user will focus on next; the focus falls before the end of the reply in nearly half of turns. All evaluated LLMs score below 46% top-1 on such turns, while front-loading accurately predicted focus cuts turns and restores task completion.
-- id: '2606.02668'
-  title: 'What You Approve Is What Executes: Consent Integrity for Black-Box LLM Agents'
-  url: https://arxiv.org/abs/2606.02668
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Reporting
-  also: []
-  type: Method
-  dims: []
-  user: None
-  training: Training-free
-  modality:
-  - Text
-  model: LLM
-  topic: Integrity of agent approval text
-  summary: Argues that approval text written by the agent itself can be forged (Lies-in-the-Loop) and proposes a consent-integrity mechanism guaranteeing that what is approved is what executes.
 - id: '2609.17301'
   title: 'When AI Becomes Hard to Understand: Cognitive Demands in Real-World Human-AI Conversations'
   url: https://arxiv.org/abs/2609.17301
@@ -7989,25 +7873,6 @@
   model: LLM
   topic: Error localization and repair in multi-turn dialogue
   summary: After the user rejects a proposal, performs Bayesian inference over candidate intents to estimate the probability that each constraint interpretation excluded the true intent, localizing the error, then selectively retains, verifies or masks constraints, reducing recovery turns.
-- id: '2602.14279'
-  title: 'Whom to Query for What: Adaptive Group Elicitation via Multi-Turn LLM Interactions'
-  url: https://arxiv.org/abs/2602.14279
-  year: 2026
-  venue: ICML 2026
-  status: accepted
-  venue_source: 'arXiv comment: Published as a conference paper at ICML 2026'
-  venue_iia: ICML 2026
-  section: Elicitation
-  also: []
-  type: Method
-  dims: [What]
-  user: Static dataset
-  training: SFT
-  modality:
-  - Text
-  model: LLM
-  topic: Choosing questions and respondents in group surveys
-  summary: LLM-EIG selects questions and GNN-based respondent selection plus completion fills in the rest, giving a 12.6-17.1% relative improvement in CES at 10% budget; EIG beats random selection and multi-step planning brings no gain.
 - id: '2610.30485'
   title: Why Bother Me Again? Benchmarking Personal Agent Memory for Interaction Preferences
   url: https://arxiv.org/abs/2610.30485
@@ -11828,25 +11693,6 @@
   model: LLM
   topic: Multi-turn instruction following for conversational web agents
   summary: Proposes the conversational web navigation task, the MT-Mind2Web dataset, and Self-MAP, a memory-augmented self-reflective planning method that handles cross-turn context dependencies.
-- id: '2404.04059'
-  title: 'On the Quest for Effectiveness in Human Oversight: Interdisciplinary Perspectives'
-  url: https://arxiv.org/abs/2404.04059
-  year: 2024
-  venue: FAccT 2024
-  status: published
-  venue_source: DOI 10.1145/3630106.3659051
-  venue_iia: FAccT 2024
-  section: Reporting
-  also: []
-  type: Theory / position
-  dims: []
-  user: None
-  training: Not applicable
-  modality:
-  - None
-  model: None
-  topic: Conditions for effective human oversight
-  summary: Argues from an interdisciplinary view that effective human oversight requires causal power, epistemic access, self-control, and appropriate intentions, and discusses technical, individual, and environmental factors that facilitate or hinder it.
 - id: '2410.11076'
   title: 'PRACTIQ: A Practical Conversational Text-to-SQL dataset with Ambiguous and Unanswerable Queries'
   url: https://arxiv.org/abs/2410.11076
