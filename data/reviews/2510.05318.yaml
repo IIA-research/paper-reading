@@ -1,0 +1,2 @@
+primary: "When"
+note: "BIRD-INTERACT 让数据库助手与可回应问题的模拟用户交互，检查查询意图不清时是否在执行 SQL 前求证。"
