@@ -1,0 +1,3 @@
+primary: "When"
+section: "4.1"
+note: "ClarifyGPT 为同一需求生成多份程序并比较测试结果，执行行为出现分歧时才向用户澄清需求。"
