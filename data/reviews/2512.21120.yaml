@@ -1,0 +1,3 @@
+primary: "When"
+note: "ClarifyMT-Bench 让不同风格的模拟用户逐轮回复，检查模型识别歧义、开始追问和停止提问的时机。"
+also: "What 另根据预先标注的歧义维度评估提问是否切题。"
