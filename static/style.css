@@ -354,3 +354,7 @@ select{cursor:pointer}
 
 .pnav{flex-wrap:wrap;row-gap:0}   /* a third tab (topic pages) must wrap on phones, not scroll the page */
 .tsec:lang(zh-Hans) .tfind p,.tsec:lang(zh-Hans) .trefs,.tgroup:lang(zh-Hans) .s{line-height:1.75}
+
+/* Keep the chapter names legible on narrow screens. */
+.fg[data-k="wn"] .ol{white-space:normal;line-height:1.35}
+.vb.when-section{white-space:normal}

@@ -13,14 +13,16 @@ const EARLY = "2021 and earlier";
 const yearBin = d => d.y >= 2022 ? String(d.y) : EARLY;
 // Papers are told apart by venue, year and kind. The old sections stay in the data but are not shown.
 const STATUS = {published: "Accepted", accepted: "Accepted", workshop: "Workshop", preprint: "arXiv only"};
+const noteCount = d => d.a.length + (d.rn ? 1 : 0);
 const FACETS = [
   {k: "ac", name: "Accepted?", get: d => [STATUS[d.st] || "arXiv only"], order: ["Accepted", "Workshop", "arXiv only"]},
   {k: "va", name: "Venue",     get: d => STATUS[d.st] === "Accepted" ? [d.va] : []},
   {k: "y",  name: "Year",      get: d => [yearBin(d)], sortBy: "value"},
   {k: "dm", name: "When / What / How", get: d => d.dm.length ? d.dm : ["Untagged"], order: ["When", "What", "How", "Untagged"]},
+  {k: "wn", name: "When · Timing the Intervention", get: d => d.wn ? [d.wn] : [], order: [...new Set(DATA.map(d => d.wn).filter(Boolean))].sort()},
   {k: "kd", name: "Type",      get: d => [d.k], order: ["Paper", "Benchmark", "Survey"]},
   {k: "ft", name: "Recommended", get: d => [d.f ? "Recommended" : "Not recommended"], order: ["Recommended", "Not recommended"]},
-  {k: "nt", name: "Notes",     get: d => [d.a.length ? "Has notes" : "No notes yet"]},
+  {k: "nt", name: "Notes",     get: d => [noteCount(d) ? "Has notes" : "No notes yet"]},
 ];
 const FK = Object.fromEntries(FACETS.map(f => [f.k, f]));
 
@@ -49,7 +51,7 @@ function writeHash(){
   history.replaceState(null, "", s ? "#" + s : location.pathname + location.search);
 }
 
-const matchesQ = d => !state.q || [d.t, d.m, d.tp, d.v, d.a.join(" "), (d.an || []).join(" ")].join(" ").toLowerCase().includes(state.q.toLowerCase());
+const matchesQ = d => !state.q || [d.t, d.m, d.tp, d.v, d.wn, d.rn, d.a.join(" "), (d.an || []).join(" ")].join(" ").toLowerCase().includes(state.q.toLowerCase());
 const passes = (d, skip) => { const sk = [].concat(skip ?? []); return matchesQ(d) && FACETS.every(f => sk.includes(f.k) || !state.sel[f.k].size || f.get(d).some(v => state.sel[f.k].has(v))); };
 
 // ---- build the facet panel once; later renders only update counts ----
@@ -113,7 +115,7 @@ const SORTS = {
   old: (a, b) => (a.y || 0) - (b.y || 0) || byAx(a, b, -1) || a.t.localeCompare(b.t),
   title: (a, b) => a.t.localeCompare(b.t),
   noted: (a, b) => (b.last || "").localeCompare(a.last || "") || (b.y || 0) - (a.y || 0),
-  notes: (a, b) => b.a.length - a.a.length || (b.last || "").localeCompare(a.last || ""),
+  notes: (a, b) => noteCount(b) - noteCount(a) || (b.last || "").localeCompare(a.last || ""),
   section: (a, b) => (SEC_I[a.s] ?? 99) - (SEC_I[b.s] ?? 99) || (b.y || 0) - (a.y || 0),
 };
 
@@ -143,7 +145,7 @@ function render(){
     if (byYear && d.y !== lastY) { lastY = d.y; head = `<div class="yh"><span>${esc(d.y)}</span><span class="mono">${ycount[d.y]} paper${ycount[d.y] === 1 ? "" : "s"}</span></div>`; }
     return head + `<a class="row" href="p/${encodeURIComponent(d.slug)}/index.html">
       <span class="mid"><span class="t">${esc(d.t)}</span>
-        <span class="meta">${venueBadge(d)}${d.k !== "Paper" ? `<span class="bm">${d.k}</span>` : ""}${dimTags(d)}${d.f ? `<span class="fe">★ Recommended</span>` : ""}${d.a.length ? `<span class="nn">${d.a.length} note${d.a.length === 1 ? "" : "s"}</span>` : ""}</span>
+        <span class="meta">${venueBadge(d)}${d.k !== "Paper" ? `<span class="bm">${d.k}</span>` : ""}${dimTags(d)}${d.wn ? `<span class="vb when-section">${esc(d.wn)}</span>` : ""}${d.f ? `<span class="fe">★ Recommended</span>` : ""}${noteCount(d) ? `<span class="nn">${noteCount(d)} note${noteCount(d) === 1 ? "" : "s"}</span>` : ""}</span>
         ${d.m ? `<span class="s">${esc(d.m)}</span>` : ""}</span>
       ${d.th ? `<img class="th" src="thumbs/${encodeURIComponent(d.slug)}.webp" alt="" loading="lazy" width="84" height="109">` : ""}
     </a>`;
