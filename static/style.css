@@ -302,6 +302,7 @@ select{cursor:pointer}
 .vb.pp{font-weight:500;color:var(--muted);background:transparent;border-color:transparent;padding:0}
 .bm{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:600;color:var(--fg-2);background:var(--hover);border-radius:4px;padding:0 6px;line-height:20px}
 .bm.topic-tag{background:transparent;box-shadow:inset 0 0 0 1px var(--rule-strong)}
+.bm.domain-tag{background:transparent;font-weight:500;color:var(--muted);padding:0 2px}
 .row .meta{gap:8px;align-items:center}
 .row .meta>span+span::before{content:none}
 .pmeta{gap:8px}

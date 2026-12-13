@@ -7,6 +7,9 @@ import collections
 DIMS = ("When", "What", "How")
 # topic tags shown next to the type badge, independent of When / What / How
 TAGS = ("User simulator",)
+# application domains (0-2 per paper), shown as quiet badges and a Domain filter
+DOMAINS = ("Medical", "Math", "Code", "Data & SQL", "Legal", "Finance", "Robotics", "GUI & Web", "Search",
+           "Shopping & Recommendation", "Education", "Games & Puzzles", "Writing")
 WHEN_SECTIONS = {
     "4.1": "Detecting Misalignment",
     "4.2": "Choosing an Intervention",
@@ -129,6 +132,10 @@ def main():
         if bad:
             errors.append(f"{p['id']}: unknown tags {bad}; use {list(TAGS)}")
         p["tags"] = [t for t in TAGS if t in (p.get("tags") or [])]
+        bad = [d for d in (p.get("domains") or []) if d not in DOMAINS]
+        if bad:
+            errors.append(f"{p['id']}: unknown domains {bad}; use {list(DOMAINS)}")
+        p["domains"] = [d for d in DOMAINS if d in (p.get("domains") or [])]
         # workshops the paper was also at, shown next to the conference badge (featured.yaml rule 3)
         ws = p.get("workshops") or []
         p["workshops"] = [str(w) for w in (ws if isinstance(ws, list) else [ws])]
@@ -322,7 +329,7 @@ def main():
         "mo": p.get("modality") or [], "ml": p.get("model") or "",
         "th": p["thumb"], "f": 1 if p["featured"] else 0, "fr": p["featured"]["rank"] if p["featured"] else 999,
         "st": p.get("status") or "preprint", "va": p["venue_group"], "k": p["kind"], "ax": p["arxiv_label"], "dm": p["dims"],
-        "ws": p["workshops"], "wn": p["when_label"], "tg": p["tags"],
+        "ws": p["workshops"], "wn": p["when_label"], "tg": p["tags"], "do": p["domains"],
         "rn": (p["review"] or {}).get("note", ""),
     } for p in plist]
     data_json = json.dumps(index_data, ensure_ascii=False).replace("</", "<\\/")

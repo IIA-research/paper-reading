@@ -4,7 +4,7 @@ Papers are tagged with the three core questions of the IIA survey (chapters 4–
 
 - A paper can have **one or two** tags when each is a main part of its contribution. Tag what the paper is *about*, not every topic it mentions.
 - A paper can have **no tag** (`dims: []`) when none of the three is central: general user simulators, agent benchmarks that are not about intent gaps, broad theory or position papers, domain systems where intent is not the point.
-- Benchmarks, analyses and user studies are tagged by what they study. Whether a paper is a benchmark or a survey is shown separately by the Benchmark and Survey tags. Papers mainly about building, training or evaluating user simulators also carry a User simulator tag (`tags` in `papers.yaml`), independent of When / What / How.
+- Benchmarks, analyses and user studies are tagged by what they study. Whether a paper is a benchmark or a survey is shown separately by the Benchmark and Survey tags. Papers mainly about building, training or evaluating user simulators also carry a User simulator tag (`tags` in `papers.yaml`), independent of When / What / How. Papers whose task or data sit in one application area (Medical, Code, Robotics, ...) list it under `domains` (0-2, fixed list in `build.py`); general methods and multi-domain benchmarks have none.
 
 ## The three tags
 
