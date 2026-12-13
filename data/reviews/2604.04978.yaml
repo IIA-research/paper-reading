@@ -1,0 +1,2 @@
+primary: "When"
+note: "AmPermBench 固定任务目标但留空授权范围，逐个操作检查权限判断器应放行还是拦下并要求确认。"
