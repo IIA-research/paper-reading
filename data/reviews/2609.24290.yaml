@@ -1,0 +1,4 @@
+primary: "When"
+section: "4.3"
+note: "CIGAsk 根据真实歧义标签对漏问和多问施加不同奖惩，用多轮 GRPO 训练何时追问。"
+also: "What 另用反事实信息增益衡量所选问题具体消除了多少不确定性。"
