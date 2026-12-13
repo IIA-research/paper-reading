@@ -1,0 +1,2 @@
+primary: "When"
+note: "AbstentionBench 汇集缺少条件、前提错误等不可可靠作答的题目，检查模型何时能克制猜测并弃答。"
