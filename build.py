@@ -5,6 +5,11 @@
 """
 import collections
 DIMS = ("When", "What", "How")
+WHEN_SECTIONS = {
+    "4.1": "Detecting Misalignment",
+    "4.2": "Choosing an Intervention",
+    "4.3": "Learning Intervention Policies",
+}
 NOTE_LANGS = ("zh",)   # extra note languages: notes/<paper>/<user>.<lang>.md
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 import datetime as dt
@@ -95,6 +100,24 @@ def main():
         p["featured"] = None
         # option one: papers are told apart by venue, year and kind (Benchmark / Survey / Paper)
         p["kind"] = p.get("type") if p.get("type") in ("Benchmark", "Survey") else "Paper"
+        # Each data/reviews/<paper slug>.yaml records one reviewed classification.
+        # Reviews take priority over draft tags, without touching member notes.
+        review_file = ROOT / "data" / "reviews" / (p["slug"] + ".yaml")
+        p["review"] = None
+        p["when_label"] = ""
+        if review_file.is_file():
+            review = load_yaml(review_file)
+            primary = review.get("primary")
+            section = str(review.get("section") or "")
+            needs_section = primary == "When" and p["kind"] != "Benchmark"
+            if (primary not in DIMS or not str(review.get("note") or "").strip()
+                    or (section not in WHEN_SECTIONS if needs_section else bool(section))):
+                errors.append(f"{review_file.name}: check primary, note and When section")
+                continue
+            p["review"] = review
+            p["dims"] = [primary]
+            if section:
+                p["when_label"] = f"{section} {WHEN_SECTIONS[section]}"
         # survey dimensions (docs/classification-rubric.md): zero to two of When / What / How
         bad = [d for d in (p.get("dims") or []) if d not in DIMS]
         if bad:
@@ -293,7 +316,8 @@ def main():
         "mo": p.get("modality") or [], "ml": p.get("model") or "",
         "th": p["thumb"], "f": 1 if p["featured"] else 0, "fr": p["featured"]["rank"] if p["featured"] else 999,
         "st": p.get("status") or "preprint", "va": p["venue_group"], "k": p["kind"], "ax": p["arxiv_label"], "dm": p["dims"],
-        "ws": p["workshops"],
+        "ws": p["workshops"], "wn": p["when_label"],
+        "rn": (p["review"] or {}).get("note", ""),
     } for p in plist]
     data_json = json.dumps(index_data, ensure_ascii=False).replace("</", "<\\/")
     (OUT / "index.html").write_text(
