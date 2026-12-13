@@ -1,0 +1,3 @@
+primary: "When"
+section: "4.2"
+note: "PaperFormalizer 遇到原文歧义，或修复证明会改变主要结论时，暂停形式化并把决定交还作者。"
