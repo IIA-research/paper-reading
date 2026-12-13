@@ -117,7 +117,7 @@ def main():
             p["review"] = review
             p["dims"] = [primary]
             if section:
-                p["when_label"] = f"{section} {WHEN_SECTIONS[section]}"
+                p["when_label"] = WHEN_SECTIONS[section]
         # survey dimensions (docs/classification-rubric.md): zero to two of When / What / How
         bad = [d for d in (p.get("dims") or []) if d not in DIMS]
         if bad:
