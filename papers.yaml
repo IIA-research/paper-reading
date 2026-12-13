@@ -562,7 +562,7 @@
   section: Reporting
   also: []
   type: User study
-  dims: [How]
+  dims: []
   user: Human
   training: Not applicable
   modality:
@@ -1925,7 +1925,7 @@
   section: Execution
   also: []
   type: Benchmark
-  dims: [What]
+  dims: []
   user: Static dataset
   training: Not applicable
   modality:
@@ -5085,7 +5085,7 @@
   - Understanding
   - Evaluation
   type: Benchmark
-  dims: [How]
+  dims: []
   user: Static dataset
   training: Not applicable
   modality:
@@ -5328,7 +5328,7 @@
   section: Execution
   also: []
   type: Method
-  dims: [When]
+  dims: []
   user: Static dataset
   training: Not applicable
   modality:
@@ -5429,7 +5429,7 @@
   also:
   - Evaluation
   type: Analysis
-  dims: [What]
+  dims: []
   user: Static dataset
   training: Not applicable
   modality:
@@ -5948,7 +5948,7 @@
   also:
   - Evaluation
   type: Benchmark
-  dims: [What]
+  dims: []
   user: User simulator
   training: Not applicable
   modality:
@@ -6187,7 +6187,7 @@
   - Evaluation
   - Reporting
   type: Benchmark
-  dims: [When, What]
+  dims: []
   user: User simulator
   training: Not applicable
   modality:
@@ -7271,7 +7271,7 @@
   section: Reporting
   also: []
   type: User study
-  dims: [What]
+  dims: []
   user: Static dataset
   training: Not applicable
   modality:
@@ -9679,7 +9679,7 @@
   section: Evaluation
   also: []
   type: Benchmark
-  dims: [How]
+  dims: []
   user: User simulator
   training: Not applicable
   modality:
@@ -10200,7 +10200,7 @@
   also:
   - Elicitation
   type: Benchmark
-  dims: [What]
+  dims: []
   user: User simulator
   training: Training-free
   modality:
@@ -10736,7 +10736,7 @@
   also:
   - Evaluation
   type: Benchmark
-  dims: [What]
+  dims: []
   user: Static dataset
   training: Not applicable
   modality:
@@ -12393,7 +12393,7 @@
   section: Evaluation
   also: []
   type: User study
-  dims: [What]
+  dims: []
   user: Static dataset
   training: Not applicable
   modality:
