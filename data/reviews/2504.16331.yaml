@@ -1,0 +1,3 @@
+primary: "When"
+section: "4.3"
+note: "ClarifyCoder 用合成的含糊需求与澄清对话做指令微调，训练模型遇到缺口先追问、需求充分时直接写代码。"
