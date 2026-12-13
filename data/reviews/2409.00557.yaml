@@ -1,0 +1,2 @@
+primary: "When"
+note: "NoisyToolBench 将真实请求中常见的缺失和含糊条件引入工具任务，检查助手在参数不全时会追问还是自行编造。"
