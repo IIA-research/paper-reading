@@ -4,6 +4,7 @@
 # Semantic Scholar and arXiv comments (scripts/venue_*.py); `venue_iia` is the original label from the IIA map.
 # `year`: year the paper first appeared (arXiv v1 or online publication), not a journal's later issue year.
 # `dims`: zero to two of When / What / How (IIA survey ch. 4-6), see docs/classification-rubric.md; LLM-drafted 2026-11-22.
+# `tags`: optional topic tags shown beside the type badge; currently only User simulator (the paper is mainly about building, training or evaluating user simulators).
 
 - id: 10.1016/j.ipm.2026.105227
   title: 'Bridging the Cognitive Gulf: User Dialogue Repair Strategies and Effectiveness in Human-AI Interaction'
@@ -36,6 +37,7 @@
   also: []
   type: Method
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Training-free
   modality:
@@ -138,6 +140,7 @@
   - Training
   type: Survey
   dims: []
+  tags: [User simulator]
   user: None
   training: Not applicable
   modality:
@@ -397,6 +400,7 @@
   also: []
   type: Benchmark
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Not applicable
   modality:
@@ -701,6 +705,7 @@
   also: []
   type: Method
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: RL
   modality:
@@ -800,6 +805,7 @@
   - Evaluation
   type: Benchmark
   dims: [When, What]
+  tags: [User simulator]
   user: User simulator
   training: Training-free
   modality:
@@ -1141,6 +1147,7 @@
   also: []
   type: Method
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Not applicable
   modality:
@@ -1203,6 +1210,7 @@
   - Training
   type: Method
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Not applicable
   modality:
@@ -1423,6 +1431,7 @@
   also: []
   type: Analysis
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Not applicable
   modality:
@@ -2005,6 +2014,7 @@
   - Training
   type: Method
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: SFT
   modality:
@@ -2024,6 +2034,7 @@
   also: []
   type: Benchmark
   dims: []
+  tags: [User simulator]
   user: Static dataset
   training: Not applicable
   modality:
@@ -2085,6 +2096,7 @@
   - Execution
   type: Benchmark
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Not applicable
   modality:
@@ -2123,6 +2135,7 @@
   also: []
   type: Method
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Training-free
   modality:
@@ -2242,6 +2255,7 @@
   also: []
   type: Method
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: SFT
   modality:
@@ -2543,6 +2557,7 @@
   - Tracking
   type: Benchmark
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Not applicable
   modality:
@@ -2625,6 +2640,7 @@
   - Elicitation
   type: Method
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Not applicable
   modality:
@@ -2749,6 +2765,7 @@
   - Training
   type: Method
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: SFT
   modality:
@@ -3582,6 +3599,7 @@
   - Evaluation
   type: Method
   dims: []
+  tags: [User simulator]
   user: Static dataset
   training: RL
   modality:
@@ -3621,6 +3639,7 @@
   also: []
   type: Method
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Not applicable
   modality:
@@ -3759,6 +3778,7 @@
   - Tracking
   type: Benchmark
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Not applicable
   modality:
@@ -3840,6 +3860,7 @@
   also: []
   type: Analysis
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Not applicable
   modality:
@@ -3983,6 +4004,7 @@
   - Understanding
   type: Benchmark
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Not applicable
   modality:
@@ -4105,6 +4127,7 @@
   also: []
   type: Method
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: SFT
   modality:
@@ -4125,6 +4148,7 @@
   - Evaluation
   type: Method
   dims: []
+  tags: [User simulator]
   user: Static dataset
   training: RL
   modality:
@@ -4346,6 +4370,7 @@
   also: []
   type: Analysis
   dims: []
+  tags: [User simulator]
   user: Human
   training: Not applicable
   modality:
@@ -4425,6 +4450,7 @@
   also: []
   type: Analysis
   dims: []
+  tags: [User simulator]
   user: Static dataset
   training: Not applicable
   modality:
@@ -4486,6 +4512,7 @@
   - Evaluation
   type: Method
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: RL
   modality:
@@ -4545,6 +4572,7 @@
   also: []
   type: Analysis
   dims: []
+  tags: [User simulator]
   user: Human
   training: Not applicable
   modality:
@@ -4564,6 +4592,7 @@
   also: []
   type: Benchmark
   dims: []
+  tags: [User simulator]
   user: Static dataset
   training: Not applicable
   modality:
@@ -4704,6 +4733,7 @@
   - Understanding
   type: Method
   dims: [What]
+  tags: [User simulator]
   user: User simulator
   training: RL
   modality:
@@ -4784,6 +4814,7 @@
   - Evaluation
   type: Method
   dims: []
+  tags: [User simulator]
   user: Static dataset
   training: RL
   modality:
@@ -4844,6 +4875,7 @@
   also: []
   type: Method
   dims: []
+  tags: [User simulator]
   user: Static dataset
   training: SFT
   modality:
@@ -4884,6 +4916,7 @@
   - Evaluation
   type: Method
   dims: []
+  tags: [User simulator]
   user: Human
   training: RL
   modality:
@@ -5410,6 +5443,7 @@
   also: []
   type: Method
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: RL
   modality:
@@ -5450,6 +5484,7 @@
   - Evaluation
   type: Analysis
   dims: []
+  tags: [User simulator]
   user: Human
   training: RL
   modality:
@@ -5527,6 +5562,7 @@
   also: []
   type: Method
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Not applicable
   modality:
@@ -6067,6 +6103,7 @@
   - Understanding
   type: Benchmark
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Not applicable
   modality:
@@ -6086,6 +6123,7 @@
   also: []
   type: Method
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Training-free
   modality:
@@ -6125,6 +6163,7 @@
   also: []
   type: Analysis
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Not applicable
   modality:
@@ -6390,6 +6429,7 @@
   - Elicitation
   type: Benchmark
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Not applicable
   modality:
@@ -6696,6 +6736,7 @@
   - Training
   type: Method
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: RL
   modality:
@@ -6716,6 +6757,7 @@
   - Training
   type: Method
   dims: []
+  tags: [User simulator]
   user: Static dataset
   training: RL
   modality:
@@ -6758,6 +6800,7 @@
   - Evaluation
   type: Method
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: SFT
   modality:
@@ -6801,6 +6844,7 @@
   - Execution
   type: Benchmark
   dims: [What]
+  tags: [User simulator]
   user: User simulator
   training: Not applicable
   modality:
@@ -6920,6 +6964,7 @@
   also: []
   type: Method
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Not applicable
   modality:
@@ -7016,6 +7061,7 @@
   also: []
   type: Benchmark
   dims: []
+  tags: [User simulator]
   user: Static dataset
   training: SFT
   modality:
@@ -7035,6 +7081,7 @@
   also: []
   type: Benchmark
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Not applicable
   modality:
@@ -8813,6 +8860,7 @@
   - Training
   type: Method
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: SFT
   modality:
@@ -8894,6 +8942,7 @@
   also: []
   type: Method
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Not applicable
   modality:
@@ -9096,6 +9145,7 @@
   - Evaluation
   type: Method
   dims: []
+  tags: [User simulator]
   user: Static dataset
   training: RL
   modality:
@@ -9400,6 +9450,7 @@
   also: []
   type: Method
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Not applicable
   modality:
@@ -9759,6 +9810,7 @@
   also: []
   type: Benchmark
   dims: []
+  tags: [User simulator]
   user: Human
   training: Not applicable
   modality:
@@ -10100,6 +10152,7 @@
   - Training
   type: Survey
   dims: []
+  tags: [User simulator]
   user: None
   training: Not applicable
   modality:
@@ -10794,6 +10847,7 @@
   also: []
   type: Analysis
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Not applicable
   modality:
@@ -11959,6 +12013,7 @@
   - Elicitation
   type: Benchmark
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Not applicable
   modality:
@@ -12175,6 +12230,7 @@
   also: []
   type: Method
   dims: []
+  tags: [User simulator]
   user: Static dataset
   training: SFT
   modality:
@@ -12394,6 +12450,7 @@
   also: []
   type: User study
   dims: []
+  tags: [User simulator]
   user: Static dataset
   training: Not applicable
   modality:
@@ -12494,6 +12551,7 @@
   - Elicitation
   type: Method
   dims: []
+  tags: [User simulator]
   user: User simulator
   training: Not applicable
   modality:

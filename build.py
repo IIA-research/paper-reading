@@ -5,6 +5,8 @@
 """
 import collections
 DIMS = ("When", "What", "How")
+# topic tags shown next to the type badge, independent of When / What / How
+TAGS = ("User simulator",)
 WHEN_SECTIONS = {
     "4.1": "Detecting Misalignment",
     "4.2": "Choosing an Intervention",
@@ -123,6 +125,10 @@ def main():
         if bad:
             errors.append(f"{p['id']}: unknown dims {bad}; use {list(DIMS)}")
         p["dims"] = [d for d in DIMS if d in (p.get("dims") or [])]
+        bad = [t for t in (p.get("tags") or []) if t not in TAGS]
+        if bad:
+            errors.append(f"{p['id']}: unknown tags {bad}; use {list(TAGS)}")
+        p["tags"] = [t for t in TAGS if t in (p.get("tags") or [])]
         # workshops the paper was also at, shown next to the conference badge (featured.yaml rule 3)
         ws = p.get("workshops") or []
         p["workshops"] = [str(w) for w in (ws if isinstance(ws, list) else [ws])]
@@ -316,7 +322,7 @@ def main():
         "mo": p.get("modality") or [], "ml": p.get("model") or "",
         "th": p["thumb"], "f": 1 if p["featured"] else 0, "fr": p["featured"]["rank"] if p["featured"] else 999,
         "st": p.get("status") or "preprint", "va": p["venue_group"], "k": p["kind"], "ax": p["arxiv_label"], "dm": p["dims"],
-        "ws": p["workshops"], "wn": p["when_label"],
+        "ws": p["workshops"], "wn": p["when_label"], "tg": p["tags"],
         "rn": (p["review"] or {}).get("note", ""),
     } for p in plist]
     data_json = json.dumps(index_data, ensure_ascii=False).replace("</", "<\\/")
