@@ -19,7 +19,7 @@ const FACETS = [
   {k: "va", name: "Venue",     get: d => STATUS[d.st] === "Accepted" ? [d.va] : []},
   {k: "y",  name: "Year",      get: d => [yearBin(d)], sortBy: "value"},
   {k: "dm", name: "When / What / How", get: d => d.dm.length ? d.dm : ["Untagged"], order: ["When", "What", "How", "Untagged"]},
-  {k: "wn", name: "When · Timing the Intervention", get: d => d.wn ? [d.wn] : [], order: [...new Set(DATA.map(d => d.wn).filter(Boolean))].sort()},
+  {k: "wn", name: "When · Timing the Intervention", get: d => d.wn ? [d.wn] : [], order: ["Detecting Misalignment", "Choosing an Intervention", "Learning Intervention Policies"]},
   {k: "kd", name: "Type",      get: d => [d.k], order: ["Paper", "Benchmark", "Survey"]},
   {k: "ft", name: "Recommended", get: d => [d.f ? "Recommended" : "Not recommended"], order: ["Recommended", "Not recommended"]},
   {k: "nt", name: "Notes",     get: d => [noteCount(d) ? "Has notes" : "No notes yet"]},
