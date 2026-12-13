@@ -20,6 +20,7 @@ const FACETS = [
   {k: "y",  name: "Year",      get: d => [yearBin(d)], sortBy: "value"},
   {k: "dm", name: "When / What / How", get: d => d.dm.length ? d.dm : ["Untagged"], order: ["When", "What", "How", "Untagged"]},
   {k: "wn", name: "When · Timing the Intervention", get: d => d.wn ? [d.wn] : [], order: ["Detecting Misalignment", "Choosing an Intervention", "Learning Intervention Policies"]},
+  {k: "wt", name: "What · Locating the Gap", get: d => d.wt ? [d.wt] : [], order: ["Clarifying Expressed Intent", "Uncovering Implicit Intent", "Tracking Evolving Intent", "Building Mutual Understanding"]},
   {k: "kd", name: "Type",      get: d => [d.k], order: ["Paper", "Benchmark", "Survey"]},
   {k: "tg", name: "Topic",     get: d => d.tg || [], order: ["User simulator"]},
   {k: "do", name: "Domain",    get: d => d.do || []},
@@ -147,7 +148,7 @@ function render(){
     if (byYear && d.y !== lastY) { lastY = d.y; head = `<div class="yh"><span>${esc(d.y)}</span><span class="mono">${ycount[d.y]} paper${ycount[d.y] === 1 ? "" : "s"}</span></div>`; }
     return head + `<a class="row" href="p/${encodeURIComponent(d.slug)}/index.html">
       <span class="mid"><span class="t">${esc(d.t)}</span>
-        <span class="meta">${venueBadge(d)}${d.k !== "Paper" ? `<span class="bm">${d.k}</span>` : ""}${(d.tg || []).map(t => `<span class="bm topic-tag">${esc(t)}</span>`).join("")}${(d.do || []).map(t => `<span class="bm domain-tag">${esc(t)}</span>`).join("")}${dimTags(d)}${d.wn ? `<span class="vb when-section">${esc(d.wn)}</span>` : ""}${d.f ? `<span class="fe">★ Recommended</span>` : ""}${noteCount(d) ? `<span class="nn">${noteCount(d)} note${noteCount(d) === 1 ? "" : "s"}</span>` : ""}</span>
+        <span class="meta">${venueBadge(d)}${d.k !== "Paper" ? `<span class="bm">${d.k}</span>` : ""}${(d.tg || []).map(t => `<span class="bm topic-tag">${esc(t)}</span>`).join("")}${(d.do || []).map(t => `<span class="bm domain-tag">${esc(t)}</span>`).join("")}${dimTags(d)}${d.wn ? `<span class="vb when-section">${esc(d.wn)}</span>` : ""}${d.wt ? `<span class="vb when-section">${esc(d.wt)}</span>` : ""}${d.f ? `<span class="fe">★ Recommended</span>` : ""}${noteCount(d) ? `<span class="nn">${noteCount(d)} note${noteCount(d) === 1 ? "" : "s"}</span>` : ""}</span>
         ${d.m ? `<span class="s">${esc(d.m)}</span>` : ""}</span>
       ${d.th ? `<img class="th" src="thumbs/${encodeURIComponent(d.slug)}.webp" alt="" loading="lazy" width="84" height="109">` : ""}
     </a>`;

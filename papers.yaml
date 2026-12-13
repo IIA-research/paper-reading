@@ -4,6 +4,7 @@
 # Semantic Scholar and arXiv comments (scripts/venue_*.py); `venue_iia` is the original label from the IIA map.
 # `year`: year the paper first appeared (arXiv v1 or online publication), not a journal's later issue year.
 # `dims`: zero to two of When / What / How (IIA survey ch. 4-6), see docs/classification-rubric.md; LLM-drafted 2026-11-22.
+# `what_section`: 5.1-5.4 sub-section of What (IIA survey ch. 5), kept where two independent LLM drafts agreed (2026-12-13); not shown for benchmarks.
 # `domains`: optional application domains (0-2), from the fixed list in build.py; LLM-drafted 2026-12-13.
 # `tags`: optional topic tags shown beside the type badge; currently only User simulator (the paper is mainly about building, training or evaluating user simulators).
 
@@ -19,6 +20,7 @@
   also: []
   type: User study
   dims: [What]
+  what_section: '5.4'
   user: Static dataset
   training: Not applicable
   modality:
@@ -59,6 +61,7 @@
   - Evaluation
   type: Benchmark
   dims: [When, What]
+  what_section: '5.2'
   user: User simulator
   training: Not applicable
   modality:
@@ -99,6 +102,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.4'
   domains: ['Games & Puzzles']
   user: Human
   training: Not applicable
@@ -164,6 +168,7 @@
   - Elicitation
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   user: User simulator
   training: Not applicable
   modality:
@@ -223,6 +228,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.3'
   user: User simulator
   training: Training-free
   modality:
@@ -283,6 +289,7 @@
   - Evaluation
   type: Benchmark
   dims: [What, How]
+  what_section: '5.2'
   domains: ['GUI & Web']
   user: Static dataset
   training: Training-free
@@ -304,6 +311,7 @@
   also: []
   type: Method
   dims: [What]
+  what_section: '5.1'
   domains: [Robotics]
   user: Human
   training: Training-free
@@ -428,6 +436,7 @@
   also: []
   type: Method
   dims: [What, How]
+  what_section: '5.2'
   domains: ['GUI & Web']
   user: Static dataset
   training: SFT
@@ -473,6 +482,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   domains: [Code]
   user: Static dataset
   training: Not applicable
@@ -620,6 +630,7 @@
   also: []
   type: Method
   dims: [What, How]
+  what_section: '5.1'
   domains: [Code]
   user: Static dataset
   training: Training-free
@@ -641,6 +652,7 @@
   - Evaluation
   type: Benchmark
   dims: [What, How]
+  what_section: '5.2'
   domains: ['Shopping & Recommendation']
   user: Static dataset
   training: Not applicable
@@ -703,6 +715,7 @@
   - Evaluation
   type: Benchmark
   dims: [What, How]
+  what_section: '5.1'
   domains: [Code]
   user: User simulator
   training: Training-free
@@ -845,6 +858,7 @@
   - Training
   type: Method
   dims: [What]
+  what_section: '5.2'
   domains: ['Shopping & Recommendation']
   user: User simulator
   training: Preference optimization
@@ -886,6 +900,7 @@
   also: []
   type: Method
   dims: [What]
+  what_section: '5.1'
   user: Static dataset
   training: SFT
   modality:
@@ -907,6 +922,7 @@
   - Elicitation
   type: Analysis
   dims: [When, What]
+  what_section: '5.1'
   domains: ['Data & SQL']
   user: Static dataset
   training: Not applicable
@@ -928,6 +944,7 @@
   - Training
   type: Method
   dims: [What]
+  what_section: '5.1'
   domains: [Code]
   user: User simulator
   training: RL
@@ -989,6 +1006,7 @@
   also: []
   type: Method
   dims: [What, How]
+  what_section: '5.3'
   domains: [Robotics]
   user: Human
   training: Training-free
@@ -1013,6 +1031,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.3'
   domains: [Code]
   user: User simulator
   training: Not applicable
@@ -1137,6 +1156,7 @@
   - Evaluation
   type: Benchmark
   dims: [When, What]
+  what_section: '5.2'
   user: Static dataset
   training: Not applicable
   modality:
@@ -1156,6 +1176,7 @@
   also: []
   type: Method
   dims: [What, How]
+  what_section: '5.2'
   user: Static dataset
   training: RL
   modality:
@@ -1218,6 +1239,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.3'
   user: Static dataset
   training: Not applicable
   modality:
@@ -1259,6 +1281,7 @@
   - Understanding
   type: Method
   dims: [When, What]
+  what_section: '5.1'
   domains: ['Data & SQL']
   user: User simulator
   training: Training-free
@@ -1281,6 +1304,7 @@
   - Evaluation
   type: Theory / position
   dims: [What]
+  what_section: '5.3'
   domains: ['Shopping & Recommendation']
   user: User simulator
   training: Not applicable
@@ -1323,6 +1347,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.2'
   domains: [Writing]
   user: Static dataset
   training: Not applicable
@@ -1529,6 +1554,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   domains: ['Shopping & Recommendation']
   user: Static dataset
   training: Not applicable
@@ -1652,6 +1678,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   domains: [Code]
   user: User simulator
   training: Not applicable
@@ -1735,6 +1762,7 @@
   - Understanding
   type: Method
   dims: [What]
+  what_section: '5.2'
   user: User simulator
   training: Training-free
   modality:
@@ -1755,6 +1783,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   domains: [Search]
   user: User simulator
   training: Not applicable
@@ -1818,6 +1847,7 @@
   - Understanding
   type: Method
   dims: [What]
+  what_section: '5.1'
   user: Human
   training: SFT
   modality:
@@ -1922,6 +1952,7 @@
   - Understanding
   type: Method
   dims: [What]
+  what_section: '5.2'
   user: User simulator
   training: Training-free
   modality:
@@ -1942,6 +1973,7 @@
   - Execution
   type: Method
   dims: [What]
+  what_section: '5.3'
   user: Static dataset
   training: Training-free
   modality:
@@ -2022,6 +2054,7 @@
   also: []
   type: Method
   dims: [What]
+  what_section: '5.1'
   domains: [Code]
   user: User simulator
   training: Training-free
@@ -2106,6 +2139,7 @@
   - Training
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   domains: ['Data & SQL']
   user: User simulator
   training: RL
@@ -2168,6 +2202,7 @@
   also: []
   type: Survey
   dims: [What]
+  what_section: '5.4'
   user: None
   training: Not applicable
   modality:
@@ -2208,6 +2243,7 @@
   - Reporting
   type: Method
   dims: [What, How]
+  what_section: '5.4'
   domains: [Code]
   user: Human
   training: Training-free
@@ -2229,6 +2265,7 @@
   - Tracking
   type: Method
   dims: [What]
+  what_section: '5.2'
   user: User simulator
   training: Training-free
   modality:
@@ -2332,6 +2369,7 @@
   - Training
   type: Method
   dims: [What]
+  what_section: '5.3'
   user: User simulator
   training: SFT
   modality:
@@ -2373,6 +2411,7 @@
   - Elicitation
   type: Benchmark
   dims: [When, What]
+  what_section: '5.1'
   user: User simulator
   training: Not applicable
   modality:
@@ -2432,6 +2471,7 @@
   also: []
   type: Method
   dims: [When, What]
+  what_section: '5.1'
   user: Unspecified
   training: Training-free
   modality:
@@ -2451,6 +2491,7 @@
   also: []
   type: Analysis
   dims: [What, How]
+  what_section: '5.2'
   user: Static dataset
   training: Not applicable
   modality:
@@ -2492,6 +2533,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   domains: [Code]
   user: User simulator
   training: Not applicable
@@ -2555,6 +2597,7 @@
   - Evaluation
   type: Benchmark
   dims: [What, How]
+  what_section: '5.3'
   user: Static dataset
   training: Not applicable
   modality:
@@ -2638,6 +2681,7 @@
   - Reporting
   type: Method
   dims: [What]
+  what_section: '5.2'
   domains: ['Shopping & Recommendation']
   user: User simulator
   training: Training-free
@@ -2660,6 +2704,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.4'
   user: Static dataset
   training: Not applicable
   modality:
@@ -2681,6 +2726,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.3'
   domains: ['Data & SQL']
   user: Static dataset
   training: Not applicable
@@ -2744,6 +2790,7 @@
   - Execution
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   user: User simulator
   training: Not applicable
   modality:
@@ -2786,6 +2833,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.3'
   domains: [Code]
   user: User simulator
   training: Not applicable
@@ -2808,6 +2856,7 @@
   - Evaluation
   type: Benchmark
   dims: [What, How]
+  what_section: '5.2'
   domains: [Code]
   user: User simulator
   training: Not applicable
@@ -2930,6 +2979,7 @@
   - Execution
   type: Method
   dims: [What]
+  what_section: '5.4'
   domains: [Code]
   user: Static dataset
   training: Training-free
@@ -2950,6 +3000,7 @@
   also: []
   type: Method
   dims: [What]
+  what_section: '5.1'
   domains: [Search]
   user: Unspecified
   training: Training-free
@@ -2971,6 +3022,7 @@
   also: []
   type: Method
   dims: [What, How]
+  what_section: '5.3'
   domains: [Writing]
   user: Human
   training: Training-free
@@ -2993,6 +3045,7 @@
   - Evaluation
   type: Benchmark
   dims: [What, How]
+  what_section: '5.2'
   user: Static dataset
   training: Training-free
   modality:
@@ -3013,6 +3066,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   user: User simulator
   training: Not applicable
   modality:
@@ -3071,6 +3125,7 @@
   also: []
   type: Method
   dims: [What, How]
+  what_section: '5.2'
   user: Static dataset
   training: Training-free
   modality:
@@ -3111,6 +3166,7 @@
   - Tracking
   type: Method
   dims: [What, How]
+  what_section: '5.2'
   domains: [Finance]
   user: User simulator
   training: Training-free
@@ -3131,6 +3187,7 @@
   also: []
   type: Method
   dims: [What]
+  what_section: '5.3'
   domains: [Robotics]
   user: Human
   training: SFT
@@ -3152,6 +3209,7 @@
   - Understanding
   type: Method
   dims: [What, How]
+  what_section: '5.3'
   user: Static dataset
   training: SFT
   modality:
@@ -3213,6 +3271,7 @@
   - Elicitation
   type: Method
   dims: [What]
+  what_section: '5.1'
   domains: [Code]
   user: Static dataset
   training: SFT
@@ -3278,6 +3337,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.3'
   user: Static dataset
   training: Not applicable
   modality:
@@ -3299,6 +3359,7 @@
   - Reporting
   type: User study
   dims: [What]
+  what_section: '5.4'
   domains: [Code]
   user: Human
   training: Not applicable
@@ -3340,6 +3401,7 @@
   - Evaluation
   type: Analysis
   dims: [What]
+  what_section: '5.1'
   domains: [Search]
   user: Static dataset
   training: Not applicable
@@ -3360,6 +3422,7 @@
   also: []
   type: User study
   dims: [What]
+  what_section: '5.1'
   domains: [Code]
   user: Human
   training: Not applicable
@@ -3401,6 +3464,7 @@
   - Elicitation
   type: User study
   dims: [What]
+  what_section: '5.1'
   user: Static dataset
   training: Not applicable
   modality:
@@ -3461,6 +3525,7 @@
   - Evaluation
   type: Analysis
   dims: [What]
+  what_section: '5.4'
   user: Static dataset
   training: Not applicable
   modality:
@@ -3504,6 +3569,7 @@
   - Execution
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   domains: [Code]
   user: User simulator
   training: Not applicable
@@ -3585,6 +3651,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.2'
   user: Static dataset
   training: Not applicable
   modality:
@@ -3624,6 +3691,7 @@
   - Elicitation
   type: Method
   dims: [What]
+  what_section: '5.1'
   user: User simulator
   training: RL
   modality:
@@ -3705,6 +3773,7 @@
   - Understanding
   type: Method
   dims: [What, How]
+  what_section: '5.3'
   user: User simulator
   training: Training-free
   modality:
@@ -3745,6 +3814,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.3'
   user: Static dataset
   training: Not applicable
   modality:
@@ -3786,6 +3856,7 @@
   - Training
   type: Method
   dims: [When, What]
+  what_section: '5.1'
   domains: [Search]
   user: User simulator
   training: RL
@@ -3807,6 +3878,7 @@
   - Evaluation
   type: Method
   dims: [What]
+  what_section: '5.1'
   domains: [Code]
   user: User simulator
   training: Training-free
@@ -3827,6 +3899,7 @@
   also: []
   type: Method
   dims: [What, How]
+  what_section: '5.1'
   domains: [Code]
   user: Static dataset
   training: Training-free
@@ -3974,6 +4047,7 @@
   - Evaluation
   type: Benchmark
   dims: [What, How]
+  what_section: '5.2'
   domains: ['GUI & Web']
   user: User simulator
   training: Not applicable
@@ -4016,6 +4090,7 @@
   - Tracking
   type: Benchmark
   dims: [What]
+  what_section: '5.2'
   user: Static dataset
   training: Not applicable
   modality:
@@ -4037,6 +4112,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.3'
   user: User simulator
   training: Not applicable
   modality:
@@ -4142,6 +4218,7 @@
   - Evaluation
   type: Analysis
   dims: [What]
+  what_section: '5.2'
   domains: [Search]
   user: Human
   training: Training-free
@@ -4163,6 +4240,7 @@
   - Evaluation
   type: Benchmark
   dims: [What, How]
+  what_section: '5.2'
   user: Static dataset
   training: Training-free
   modality:
@@ -4288,6 +4366,7 @@
   - Understanding
   type: Method
   dims: [When, What]
+  what_section: '5.2'
   domains: ['GUI & Web']
   user: User simulator
   training: Training-free
@@ -4372,6 +4451,7 @@
   - Tracking
   type: Method
   dims: [What, How]
+  what_section: '5.2'
   user: User simulator
   training: Training-free
   modality:
@@ -4412,6 +4492,7 @@
   - Evaluation
   type: Analysis
   dims: [What]
+  what_section: '5.3'
   user: User simulator
   training: Not applicable
   modality:
@@ -4451,6 +4532,7 @@
   also: []
   type: Method
   dims: [What]
+  what_section: '5.1'
   user: Static dataset
   training: Training-free
   modality:
@@ -4800,6 +4882,7 @@
   - Evaluation
   type: Benchmark
   dims: [What, How]
+  what_section: '5.2'
   user: User simulator
   training: RL
   modality:
@@ -4840,6 +4923,7 @@
   - Understanding
   type: Method
   dims: [What]
+  what_section: '5.1'
   tags: [User simulator]
   user: User simulator
   training: RL
@@ -5088,6 +5172,7 @@
   - Execution
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   domains: [Code]
   user: User simulator
   training: Not applicable
@@ -5108,6 +5193,7 @@
   also: []
   type: Analysis
   dims: [What]
+  what_section: '5.2'
   user: Static dataset
   training: Training-free
   modality:
@@ -5212,6 +5298,7 @@
   - Evaluation
   type: Benchmark
   dims: [What, How]
+  what_section: '5.3'
   user: Static dataset
   training: Not applicable
   modality:
@@ -5253,6 +5340,7 @@
   - Evaluation
   type: Benchmark
   dims: [What, How]
+  what_section: '5.2'
   domains: ['GUI & Web']
   user: Static dataset
   training: Not applicable
@@ -5277,6 +5365,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.2'
   domains: [Code]
   user: User simulator
   training: Not applicable
@@ -5298,6 +5387,7 @@
   - Evaluation
   type: Benchmark
   dims: [What, How]
+  what_section: '5.2'
   domains: ['GUI & Web']
   user: Static dataset
   training: Training-free
@@ -5321,6 +5411,7 @@
   - Tracking
   type: Method
   dims: [What, How]
+  what_section: '5.2'
   domains: [Search]
   user: User simulator
   training: RL
@@ -5341,6 +5432,7 @@
   also: []
   type: Benchmark
   dims: [What, How]
+  what_section: '5.2'
   domains: [Robotics]
   user: Static dataset
   training: Not applicable
@@ -5443,6 +5535,7 @@
   - Training
   type: Method
   dims: [What, How]
+  what_section: '5.1'
   user: Human
   training: Preference optimization
   modality:
@@ -5463,6 +5556,7 @@
   - Training
   type: Method
   dims: [What]
+  what_section: '5.1'
   user: User simulator
   training: RL
   modality:
@@ -5525,6 +5619,7 @@
   - Understanding
   type: Method
   dims: [What, How]
+  what_section: '5.1'
   domains: [Robotics]
   user: User simulator
   training: Training-free
@@ -5650,6 +5745,7 @@
   - Training
   type: Method
   dims: [What]
+  what_section: '5.1'
   domains: [Search]
   user: Static dataset
   training: Preference optimization
@@ -5749,6 +5845,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   user: Static dataset
   training: Not applicable
   modality:
@@ -5770,6 +5867,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   domains: ['Shopping & Recommendation']
   user: Static dataset
   training: Not applicable
@@ -5812,6 +5910,7 @@
   - Elicitation
   type: User study
   dims: [What]
+  what_section: '5.4'
   domains: ['Games & Puzzles']
   user: Human
   training: Not applicable
@@ -5938,6 +6037,7 @@
   - Reporting
   type: Analysis
   dims: [What]
+  what_section: '5.1'
   domains: [Finance]
   user: Static dataset
   training: Not applicable
@@ -6041,6 +6141,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   user: User simulator
   training: Not applicable
   modality:
@@ -6080,6 +6181,7 @@
   also: []
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   domains: [Robotics]
   user: Static dataset
   training: Not applicable
@@ -6101,6 +6203,7 @@
   also: []
   type: Method
   dims: [What]
+  what_section: '5.1'
   domains: ['Data & SQL']
   user: Static dataset
   training: Training-free
@@ -6141,6 +6244,7 @@
   also: []
   type: Method
   dims: [What, How]
+  what_section: '5.2'
   user: Static dataset
   training: Training-free
   modality:
@@ -6349,6 +6453,7 @@
   - Evaluation
   type: Benchmark
   dims: [When, What]
+  what_section: '5.2'
   domains: [Robotics]
   user: Static dataset
   training: Not applicable
@@ -6412,6 +6517,7 @@
   also: []
   type: Method
   dims: [What, How]
+  what_section: '5.3'
   domains: [Writing]
   user: Static dataset
   training: SFT
@@ -6433,6 +6539,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.3'
   user: Static dataset
   training: Not applicable
   modality:
@@ -6474,6 +6581,7 @@
   - Training
   type: Method
   dims: [What]
+  what_section: '5.3'
   user: Static dataset
   training: Preference optimization
   modality:
@@ -6493,6 +6601,7 @@
   also: []
   type: Method
   dims: [What]
+  what_section: '5.1'
   domains: [Finance]
   user: User simulator
   training: SFT
@@ -6515,6 +6624,7 @@
   - Training
   type: Method
   dims: [What]
+  what_section: '5.3'
   user: Static dataset
   training: RL
   modality:
@@ -6536,6 +6646,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   domains: [Code]
   user: User simulator
   training: Not applicable
@@ -6557,6 +6668,7 @@
   - Evaluation
   type: Benchmark
   dims: [What, How]
+  what_section: '5.1'
   domains: [Code]
   user: User simulator
   training: Not applicable
@@ -6665,6 +6777,7 @@
   - Understanding
   type: Analysis
   dims: [What]
+  what_section: '5.4'
   domains: [Math]
   user: User simulator
   training: Not applicable
@@ -6708,6 +6821,7 @@
   - Elicitation
   type: Benchmark
   dims: [When, How]
+  what_section: '5.1'
   domains: ['Data & SQL']
   user: Static dataset
   training: Training-free
@@ -6751,6 +6865,7 @@
   - Elicitation
   type: Method
   dims: [What, How]
+  what_section: '5.2'
   user: Static dataset
   training: SFT
   modality:
@@ -6771,6 +6886,7 @@
   also: []
   type: User study
   dims: [What]
+  what_section: '5.2'
   user: Human
   training: Not applicable
   modality:
@@ -6811,6 +6927,7 @@
   - Elicitation
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   user: User simulator
   training: Not applicable
   modality:
@@ -6851,6 +6968,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.2'
   user: Static dataset
   training: Not applicable
   modality:
@@ -6980,6 +7098,7 @@
   - Evaluation
   type: Method
   dims: [What]
+  what_section: '5.1'
   user: User simulator
   training: SFT
   modality:
@@ -7001,6 +7120,7 @@
   - Execution
   type: Benchmark
   dims: [What]
+  what_section: '5.3'
   tags: [User simulator]
   user: User simulator
   training: Not applicable
@@ -7064,6 +7184,7 @@
   - Execution
   type: Method
   dims: [What, How]
+  what_section: '5.3'
   user: User simulator
   training: Training-free
   modality:
@@ -7104,6 +7225,7 @@
   - Training
   type: Method
   dims: [When, What]
+  what_section: '5.1'
   user: User simulator
   training: RL
   modality:
@@ -7163,6 +7285,7 @@
   also: []
   type: Method
   dims: [What, How]
+  what_section: '5.2'
   user: User simulator
   training: Training-free
   modality:
@@ -7202,6 +7325,7 @@
   also: []
   type: Method
   dims: [What, How]
+  what_section: '5.2'
   user: User simulator
   training: Training-free
   modality:
@@ -7282,6 +7406,7 @@
   also: []
   type: Benchmark
   dims: [What, How]
+  what_section: '5.2'
   user: Static dataset
   training: Not applicable
   modality:
@@ -7343,6 +7468,7 @@
   also: []
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   domains: [Code]
   user: Static dataset
   training: Not applicable
@@ -7365,6 +7491,7 @@
   - Evaluation
   type: Benchmark
   dims: [When, What]
+  what_section: '5.2'
   domains: ['Shopping & Recommendation']
   user: User simulator
   training: Not applicable
@@ -7407,6 +7534,7 @@
   - Evaluation
   type: Benchmark
   dims: [What, How]
+  what_section: '5.2'
   user: User simulator
   training: Not applicable
   modality:
@@ -7465,6 +7593,7 @@
   also: []
   type: Benchmark
   dims: [What]
+  what_section: '5.2'
   user: Static dataset
   training: SFT
   modality:
@@ -7586,6 +7715,7 @@
   - Execution
   type: Method
   dims: [What]
+  what_section: '5.3'
   user: Static dataset
   training: RL
   modality:
@@ -7709,6 +7839,7 @@
   - Execution
   type: Benchmark
   dims: [What]
+  what_section: '5.3'
   domains: ['GUI & Web']
   user: User simulator
   training: Not applicable
@@ -7731,6 +7862,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.3'
   user: Static dataset
   training: Training-free
   modality:
@@ -7751,6 +7883,7 @@
   - Elicitation
   type: Method
   dims: [What]
+  what_section: '5.4'
   user: User simulator
   training: Training-free
   modality:
@@ -7772,6 +7905,7 @@
   - Evaluation
   type: Benchmark
   dims: [What, How]
+  what_section: '5.2'
   user: User simulator
   training: Not applicable
   modality:
@@ -7792,6 +7926,7 @@
   - Evaluation
   type: Analysis
   dims: [What]
+  what_section: '5.3'
   user: Static dataset
   training: Not applicable
   modality:
@@ -7832,6 +7967,7 @@
   also: []
   type: Method
   dims: [What]
+  what_section: '5.4'
   user: Static dataset
   training: SFT
   modality:
@@ -7852,6 +7988,7 @@
   also: []
   type: Survey
   dims: [What]
+  what_section: '5.1'
   user: None
   training: Not applicable
   modality:
@@ -7910,6 +8047,7 @@
   also: []
   type: Method
   dims: [What]
+  what_section: '5.2'
   user: User simulator
   training: Not applicable
   modality:
@@ -7929,6 +8067,7 @@
   also: []
   type: Method
   dims: [What]
+  what_section: '5.1'
   user: User simulator
   training: Training-free
   modality:
@@ -7951,6 +8090,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.2'
   domains: [Robotics]
   user: User simulator
   training: Preference optimization
@@ -7993,6 +8133,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.3'
   user: User simulator
   training: Not applicable
   modality:
@@ -8056,6 +8197,7 @@
   also: []
   type: Method
   dims: [What, How]
+  what_section: '5.1'
   domains: [Code]
   user: Human
   training: Training-free
@@ -8076,6 +8218,7 @@
   also: []
   type: Method
   dims: [What, How]
+  what_section: '5.1'
   domains: ['Data & SQL']
   user: Human
   training: Training-free
@@ -8136,6 +8279,7 @@
   - Execution
   type: Analysis
   dims: [What]
+  what_section: '5.3'
   user: Static dataset
   training: Not applicable
   modality:
@@ -8156,6 +8300,7 @@
   - Evaluation
   type: Analysis
   dims: [What]
+  what_section: '5.1'
   domains: ['Data & SQL']
   user: Static dataset
   training: Not applicable
@@ -8238,6 +8383,7 @@
   - Training
   type: Method
   dims: [What]
+  what_section: '5.1'
   domains: [Robotics]
   user: Human
   training: SFT
@@ -8261,6 +8407,7 @@
   - Training
   type: Method
   dims: [What]
+  what_section: '5.2'
   user: User simulator
   training: SFT
   modality:
@@ -8281,6 +8428,7 @@
   - Training
   type: Method
   dims: [What]
+  what_section: '5.1'
   user: User simulator
   training: SFT
   modality:
@@ -8322,6 +8470,7 @@
   also: []
   type: Method
   dims: [What]
+  what_section: '5.2'
   user: User simulator
   training: Training-free
   modality:
@@ -8491,6 +8640,7 @@
   also: []
   type: Method
   dims: [What]
+  what_section: '5.1'
   domains: [Search]
   user: User simulator
   training: Training-free
@@ -8532,6 +8682,7 @@
   - Training
   type: Method
   dims: [When, What]
+  what_section: '5.1'
   user: Static dataset
   training: Preference optimization
   modality:
@@ -8572,6 +8723,7 @@
   - Training
   type: Method
   dims: [What]
+  what_section: '5.1'
   user: User simulator
   training: RL
   modality:
@@ -8713,6 +8865,7 @@
   - Evaluation
   type: Benchmark
   dims: [What, How]
+  what_section: '5.2'
   user: Static dataset
   training: Not applicable
   modality:
@@ -8797,6 +8950,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.2'
   user: User simulator
   training: Not applicable
   modality:
@@ -8818,6 +8972,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.2'
   user: Static dataset
   training: Not applicable
   modality:
@@ -8897,6 +9052,7 @@
   - Elicitation
   type: Method
   dims: [What]
+  what_section: '5.2'
   user: User simulator
   training: RL
   modality:
@@ -8974,6 +9130,7 @@
   - Tracking
   type: Method
   dims: [What, How]
+  what_section: '5.3'
   user: User simulator
   training: Training-free
   modality:
@@ -9034,6 +9191,7 @@
   also: []
   type: Method
   dims: [What]
+  what_section: '5.1'
   domains: [Legal, Search]
   user: Static dataset
   training: RL
@@ -9179,6 +9337,7 @@
   - Elicitation
   type: Benchmark
   dims: [When, What]
+  what_section: '5.1'
   user: User simulator
   training: Not applicable
   modality:
@@ -9218,6 +9377,7 @@
   also: []
   type: Method
   dims: [What, How]
+  what_section: '5.1'
   domains: [Legal]
   user: Human
   training: RL
@@ -9239,6 +9399,7 @@
   - Reporting
   type: Method
   dims: [What, How]
+  what_section: '5.3'
   user: Human
   training: Training-free
   modality:
@@ -9326,6 +9487,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.3'
   user: Static dataset
   training: Not applicable
   modality:
@@ -9406,6 +9568,7 @@
   - Execution
   type: Method
   dims: [What, How]
+  what_section: '5.1'
   domains: [Code]
   user: None
   training: Training-free
@@ -9427,6 +9590,7 @@
   - Evaluation
   type: User study
   dims: [What]
+  what_section: '5.2'
   domains: [Code]
   user: Human
   training: Not applicable
@@ -9698,6 +9862,7 @@
   - Tracking
   type: Method
   dims: [What, How]
+  what_section: '5.4'
   domains: [Writing]
   user: Human
   training: Training-free
@@ -9720,6 +9885,7 @@
   - Evaluation
   type: Benchmark
   dims: [What, How]
+  what_section: '5.2'
   user: Static dataset
   training: RL
   modality:
@@ -9780,6 +9946,7 @@
   - Evaluation
   type: Benchmark
   dims: [When, What]
+  what_section: '5.2'
   user: User simulator
   training: Not applicable
   modality:
@@ -9799,6 +9966,7 @@
   also: []
   type: Method
   dims: [What, How]
+  what_section: '5.3'
   user: Static dataset
   training: Training-free
   modality:
@@ -9841,6 +10009,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   user: Static dataset
   training: Not applicable
   modality:
@@ -9860,6 +10029,7 @@
   also: []
   type: Method
   dims: [What, How]
+  what_section: '5.2'
   domains: ['GUI & Web']
   user: Static dataset
   training: Training-free
@@ -9903,6 +10073,7 @@
   - Training
   type: Method
   dims: [What, How]
+  what_section: '5.1'
   user: Static dataset
   training: RL
   modality:
@@ -9924,6 +10095,7 @@
   - Evaluation
   type: Benchmark
   dims: [What, How]
+  what_section: '5.1'
   user: Static dataset
   training: Preference optimization
   modality:
@@ -9984,6 +10156,7 @@
   - Elicitation
   type: User study
   dims: [What]
+  what_section: '5.2'
   domains: [Code]
   user: Human
   training: Not applicable
@@ -10127,6 +10300,7 @@
   - Training
   type: Method
   dims: [What]
+  what_section: '5.1'
   user: User simulator
   training: RL
   modality:
@@ -10169,6 +10343,7 @@
   - Training
   type: Method
   dims: [What]
+  what_section: '5.2'
   domains: ['Shopping & Recommendation']
   user: Human
   training: Training-free
@@ -10190,6 +10365,7 @@
   - Training
   type: Method
   dims: [What]
+  what_section: '5.1'
   user: User simulator
   training: RL
   modality:
@@ -10292,6 +10468,7 @@
   - Training
   type: Method
   dims: [What]
+  what_section: '5.2'
   user: User simulator
   training: Preference optimization
   modality:
@@ -10311,6 +10488,7 @@
   also: []
   type: Method
   dims: [What]
+  what_section: '5.2'
   domains: [Robotics]
   user: Static dataset
   training: Training-free
@@ -10332,6 +10510,7 @@
   also: []
   type: Analysis
   dims: [What]
+  what_section: '5.4'
   user: Static dataset
   training: Not applicable
   modality:
@@ -10394,6 +10573,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.2'
   domains: ['Shopping & Recommendation']
   user: User simulator
   training: Not applicable
@@ -10455,6 +10635,7 @@
   also: []
   type: Analysis
   dims: [What]
+  what_section: '5.1'
   user: Static dataset
   training: Training-free
   modality:
@@ -10556,6 +10737,7 @@
   - Elicitation
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   domains: ['Shopping & Recommendation']
   user: User simulator
   training: Not applicable
@@ -10596,6 +10778,7 @@
   - Evaluation
   type: Method
   dims: [What]
+  what_section: '5.1'
   domains: [Search]
   user: Static dataset
   training: Training-free
@@ -10699,6 +10882,7 @@
   - Understanding
   type: Method
   dims: [What, How]
+  what_section: '5.2'
   domains: [Writing]
   user: User simulator
   training: Training-free
@@ -10782,6 +10966,7 @@
   also: []
   type: Method
   dims: [What]
+  what_section: '5.2'
   domains: ['Shopping & Recommendation']
   user: User simulator
   training: Training-free
@@ -10802,6 +10987,7 @@
   also: []
   type: Method
   dims: [What]
+  what_section: '5.2'
   user: Human
   training: Training-free
   modality:
@@ -10863,6 +11049,7 @@
   - Training
   type: Method
   dims: [What]
+  what_section: '5.1'
   domains: [Search]
   user: User simulator
   training: SFT
@@ -10884,6 +11071,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   user: User simulator
   training: Not applicable
   modality:
@@ -10943,6 +11131,7 @@
   - Understanding
   type: Method
   dims: [What]
+  what_section: '5.2'
   user: Static dataset
   training: Not applicable
   modality:
@@ -10963,6 +11152,7 @@
   - Evaluation
   type: Method
   dims: [What]
+  what_section: '5.1'
   domains: [Search]
   user: Static dataset
   training: SFT
@@ -11003,6 +11193,7 @@
   also: []
   type: Method
   dims: [What]
+  what_section: '5.1'
   user: User simulator
   training: Training-free
   modality:
@@ -11042,6 +11233,7 @@
   also: []
   type: User study
   dims: [What]
+  what_section: '5.1'
   domains: [Writing]
   user: Human
   training: Training-free
@@ -11062,6 +11254,7 @@
   also: []
   type: Method
   dims: [What]
+  what_section: '5.1'
   domains: [Search]
   user: Static dataset
   training: Training-free
@@ -11169,6 +11362,7 @@
   - Evaluation
   type: Method
   dims: [What]
+  what_section: '5.1'
   domains: [Search]
   user: User simulator
   training: Training-free
@@ -11598,6 +11792,7 @@
   also: []
   type: Method
   dims: [What, How]
+  what_section: '5.1'
   user: User simulator
   training: Training-free
   modality:
@@ -11619,6 +11814,7 @@
   - Evaluation
   type: Benchmark
   dims: [What, How]
+  what_section: '5.1'
   domains: ['Shopping & Recommendation']
   user: User simulator
   training: Training-free
@@ -11641,6 +11837,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.3'
   user: Static dataset
   training: Training-free
   modality:
@@ -11662,6 +11859,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.4'
   user: Static dataset
   training: Not applicable
   modality:
@@ -11703,6 +11901,7 @@
   also: []
   type: Method
   dims: [What, How]
+  what_section: '5.1'
   domains: ['Data & SQL']
   user: User simulator
   training: Training-free
@@ -11724,6 +11923,7 @@
   - Training
   type: Method
   dims: [What]
+  what_section: '5.2'
   user: User simulator
   training: SFT
   modality:
@@ -11746,6 +11946,7 @@
   - Evaluation
   type: Benchmark
   dims: [When, What]
+  what_section: '5.1'
   user: User simulator
   training: SFT
   modality:
@@ -11844,6 +12045,7 @@
   also: []
   type: User study
   dims: [What]
+  what_section: '5.1'
   user: Human
   training: Not applicable
   modality:
@@ -11883,6 +12085,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.4'
   user: Static dataset
   training: Training-free
   modality:
@@ -11941,6 +12144,7 @@
   - Elicitation
   type: Method
   dims: [What, How]
+  what_section: '5.3'
   user: Human
   training: Training-free
   modality:
@@ -11961,6 +12165,7 @@
   - Evaluation
   type: Survey
   dims: [When, What]
+  what_section: '5.1'
   domains: [Search]
   user: None
   training: Not applicable
@@ -11981,6 +12186,7 @@
   also: []
   type: Method
   dims: [What]
+  what_section: '5.2'
   domains: ['Shopping & Recommendation']
   user: User simulator
   training: Training-free
@@ -12046,6 +12252,7 @@
   - Evaluation
   type: Benchmark
   dims: [When, What]
+  what_section: '5.1'
   user: Static dataset
   training: Not applicable
   modality:
@@ -12066,6 +12273,7 @@
   - Understanding
   type: Theory / position
   dims: [What]
+  what_section: '5.1'
   user: None
   training: Not applicable
   modality:
@@ -12107,6 +12315,7 @@
   - Execution
   type: Method
   dims: [What]
+  what_section: '5.1'
   domains: [Search]
   user: User simulator
   training: SFT
@@ -12213,6 +12422,7 @@
   - Elicitation
   type: Benchmark
   dims: [What]
+  what_section: '5.2'
   user: Human
   training: Not applicable
   modality:
@@ -12252,6 +12462,7 @@
   also: []
   type: Method
   dims: [What, How]
+  what_section: '5.2'
   user: Human
   training: Training-free
   modality:
@@ -12294,6 +12505,7 @@
   - Understanding
   type: Analysis
   dims: [What]
+  what_section: '5.4'
   user: Static dataset
   training: Not applicable
   modality:
@@ -12313,6 +12525,7 @@
   also: []
   type: Method
   dims: [When, What]
+  what_section: '5.1'
   user: User simulator
   training: Training-free
   modality:
@@ -12333,6 +12546,7 @@
   - Evaluation
   type: Benchmark
   dims: [What, How]
+  what_section: '5.2'
   user: Static dataset
   training: SFT
   modality:
@@ -12352,6 +12566,7 @@
   also: []
   type: Analysis
   dims: [What]
+  what_section: '5.4'
   user: Static dataset
   training: Not applicable
   modality:
@@ -12371,6 +12586,7 @@
   also: []
   type: Method
   dims: [What]
+  what_section: '5.1'
   domains: [Legal, Search]
   user: Static dataset
   training: RL
@@ -12453,6 +12669,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.4'
   user: Static dataset
   training: Not applicable
   modality:
@@ -12617,6 +12834,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   user: Static dataset
   training: Not applicable
   modality:
@@ -12656,6 +12874,7 @@
   also: []
   type: Method
   dims: [What]
+  what_section: '5.1'
   domains: [Search]
   user: Static dataset
   training: Training-free
@@ -12677,6 +12896,7 @@
   - Elicitation
   type: Method
   dims: [What]
+  what_section: '5.2'
   domains: ['Shopping & Recommendation']
   user: Human
   training: RL
@@ -12860,6 +13080,7 @@
   also: []
   type: Method
   dims: [What, How]
+  what_section: '5.1'
   user: User simulator
   training: Training-free
   modality:
@@ -12880,6 +13101,7 @@
   also: []
   type: Analysis
   dims: [What]
+  what_section: '5.1'
   user: Static dataset
   training: SFT
   modality:
@@ -12960,6 +13182,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.3'
   user: Static dataset
   training: SFT
   modality:
@@ -12980,6 +13203,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   user: Static dataset
   training: Not applicable
   modality:
@@ -13020,6 +13244,7 @@
   also: []
   type: User study
   dims: [What, How]
+  what_section: '5.1'
   domains: [Search]
   user: Human
   training: SFT
@@ -13061,6 +13286,7 @@
   - Elicitation
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   domains: [Search]
   user: Static dataset
   training: Not applicable
@@ -13081,6 +13307,7 @@
   also: []
   type: Method
   dims: [What]
+  what_section: '5.1'
   domains: [Search]
   user: Human
   training: RL
@@ -13102,6 +13329,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   domains: [Search]
   user: Static dataset
   training: Not applicable
@@ -13123,6 +13351,7 @@
   - Evaluation
   type: Benchmark
   dims: [What]
+  what_section: '5.1'
   domains: [Search]
   user: Static dataset
   training: SFT
@@ -13144,6 +13373,7 @@
   - Training
   type: Method
   dims: [What]
+  what_section: '5.1'
   user: Static dataset
   training: SFT
   modality:
@@ -13221,6 +13451,7 @@
   also: []
   type: Theory / position
   dims: [What]
+  what_section: '5.3'
   user: None
   training: Not applicable
   modality:
@@ -13240,6 +13471,7 @@
   also: []
   type: Survey
   dims: [What]
+  what_section: '5.3'
   user: None
   training: Not applicable
   modality:
@@ -13259,6 +13491,7 @@
   also: []
   type: Theory / position
   dims: [What]
+  what_section: '5.4'
   user: None
   training: Not applicable
   modality:
@@ -13278,6 +13511,7 @@
   also: []
   type: Theory / position
   dims: [What]
+  what_section: '5.3'
   domains: [Search]
   user: None
   training: Not applicable
@@ -13299,6 +13533,7 @@
   - Elicitation
   type: Theory / position
   dims: [What]
+  what_section: '5.1'
   domains: [Search]
   user: Human
   training: Not applicable

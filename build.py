@@ -15,6 +15,12 @@ WHEN_SECTIONS = {
     "4.2": "Choosing an Intervention",
     "4.3": "Learning Intervention Policies",
 }
+WHAT_SECTIONS = {
+    "5.1": "Clarifying Expressed Intent",
+    "5.2": "Uncovering Implicit Intent",
+    "5.3": "Tracking Evolving Intent",
+    "5.4": "Building Mutual Understanding",
+}
 NOTE_LANGS = ("zh",)   # extra note languages: notes/<paper>/<user>.<lang>.md
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 import datetime as dt
@@ -136,6 +142,11 @@ def main():
         if bad:
             errors.append(f"{p['id']}: unknown domains {bad}; use {list(DOMAINS)}")
         p["domains"] = [d for d in DOMAINS if d in (p.get("domains") or [])]
+        # What sub-section (draft): shown only when What is a tag and the paper is not a benchmark
+        ws = str(p.get("what_section") or "")
+        if ws and ws not in WHAT_SECTIONS:
+            errors.append(f"{p['id']}: unknown what_section {ws}; use {list(WHAT_SECTIONS)}")
+        p["what_label"] = WHAT_SECTIONS.get(ws, "") if ("What" in p["dims"] and p["kind"] != "Benchmark") else ""
         # workshops the paper was also at, shown next to the conference badge (featured.yaml rule 3)
         ws = p.get("workshops") or []
         p["workshops"] = [str(w) for w in (ws if isinstance(ws, list) else [ws])]
@@ -329,7 +340,7 @@ def main():
         "mo": p.get("modality") or [], "ml": p.get("model") or "",
         "th": p["thumb"], "f": 1 if p["featured"] else 0, "fr": p["featured"]["rank"] if p["featured"] else 999,
         "st": p.get("status") or "preprint", "va": p["venue_group"], "k": p["kind"], "ax": p["arxiv_label"], "dm": p["dims"],
-        "ws": p["workshops"], "wn": p["when_label"], "tg": p["tags"], "do": p["domains"],
+        "ws": p["workshops"], "wn": p["when_label"], "tg": p["tags"], "do": p["domains"], "wt": p["what_label"],
         "rn": (p["review"] or {}).get("note", ""),
     } for p in plist]
     data_json = json.dumps(index_data, ensure_ascii=False).replace("</", "<\\/")
