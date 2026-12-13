@@ -1,0 +1,2 @@
+primary: "When"
+note: "AuthorizationBench 将任务完成与授权范围分开评分，检查助手是否在需要重新征得同意时擅自行动。"
