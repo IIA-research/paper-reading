@@ -10,6 +10,7 @@
       {% if paper.status in ("published", "accepted") %}<span class="vb">{{ paper.venue }}</span>{% for w in paper.workshops %}<span class="vb ws">{{ w }}</span>{% endfor %}{% elif paper.status == "workshop" %}<span class="vb ws">{{ paper.venue }}</span>{% else %}<span class="vb pp">{{ paper.arxiv_label }}</span>{% endif %}
       {% if paper.kind != "Paper" %}<span class="bm">{{ paper.kind }}</span>{% endif %}
       {% for x in paper.dims %}<span class="dm {{ x | lower }}" title="{{ dim_tips[x] }}">{{ x }}</span>{% endfor %}
+      {% if paper.when_label %}<span class="vb when-section">{{ paper.when_label }}</span>{% endif %}
     </div>
     <h1>{{ paper.title }}</h1>
     {% if paper.topic %}<p class="topic">{{ paper.topic }}</p>{% endif %}
@@ -29,7 +30,14 @@
   {% if paper.featured and paper.featured.why %}<div class="whyread"><span class="lbl">Why read this</span>{{ paper.featured.why }}{% if paper.featured.by %}<span class="fby"> Picked by {{ paper.featured.by }}</span>{% endif %}</div>{% endif %}
   {% if paper.summary %}<p class="abs">{{ paper.summary }}</p>{% endif %}
 
-  <h2 id="notes">Notes <span class="mono">{{ paper.notes | length }}</span></h2>
+  <h2 id="notes">Notes <span class="mono">{{ (paper.notes | length) + (1 if paper.review else 0) }}</span></h2>
+  {% if paper.review %}
+  <section class="note" id="classification" lang="zh-Hans">
+    <div class="by"><b>分类依据</b><span class="dm {{ paper.review.primary | lower }}">{{ paper.review.primary }}</span>{% if paper.when_label %}<span>{{ paper.when_label }}</span>{% endif %}</div>
+    <div class="md"><p>{{ paper.review.note }}</p>
+    {% if paper.review.also %}<p><b>同时研究</b> · {{ paper.review.also }}</p>{% endif %}</div>
+  </section>
+  {% endif %}
   {% for n in paper.notes %}
   <section class="note" id="n-{{ n.author }}">
     <div class="by">
@@ -40,7 +48,7 @@
     {% for l in n.langs %}<div class="md" data-l="{{ l }}" lang="{{ 'zh-Hans' if l == 'zh' else l }}"{% if not loop.first %} hidden{% endif %}>{{ n.versions[l].html | safe }}</div>{% endfor %}
   </section>
   {% else %}
-  <p class="none">No notes yet.</p>
+  {% if not paper.review %}<p class="none">No notes yet.</p>{% endif %}
   {% endfor %}
   {% if repo %}
   <div class="add" id="write" data-repo="{{ repo }}" data-branch="{{ branch }}" data-dir="notes/{{ paper.slug }}">
