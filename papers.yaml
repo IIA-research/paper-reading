@@ -43,25 +43,6 @@
   model: LLM
   topic: Knowledge-bounded user simulators
   summary: Proposes CBUS, which bounds the knowledge of an LLM-based user simulator with an episodic-memory bottleneck; merely prompting it to 'act like a 5th grader' is not enough.
-- id: '2603.28551'
-  title: '"What Did It Actually Do?": Understanding Risk Awareness and Traceability for Computer-Use Agents'
-  url: https://arxiv.org/abs/2603.28551
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Traceability of agent behavior
-  summary: 'Combines a corpus and interviews on OpenClaw: users know in the abstract that risks exist but lack concrete mental models of permissions, actions and residual effects, and the work proposes AgentTrace, a traceability interface.'
 - id: '2605.14678'
   title: '$π$-Bench: Evaluating Proactive Personal Assistant Agents in Long-Horizon Workflows'
   url: https://arxiv.org/abs/2605.14678
@@ -628,25 +609,6 @@
   model: LLM
   topic: Grounding brief change requests in project knowledge
   summary: Builds a project-specific knowledge graph from heterogeneous documents and iteratively retrieves from it to turn brief software change intentions into concrete requirements. On 267 annotated instances from eight projects, it improves correctness, completeness and faithfulness by 110%, 120% and 206% over direct LLM clarification.
-- id: '2601.04886'
-  title: Analyzing Message-Code Inconsistency in AI Coding Agent-Authored Pull Requests
-  url: https://arxiv.org/abs/2601.04886
-  year: 2026
-  venue: MSR 2026
-  status: published
-  venue_source: DOI 10.1145/3793302.3793583
-  venue_iia: MSR 2026
-  section: Reporting
-  also: []
-  type: Analysis
-  dims: []
-  user: Static dataset
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Inconsistency between agent PR descriptions and code
-  summary: Analyzes 23,247 agent PRs; the most common message-code inconsistency is a description claiming changes that were not actually made (45.4%).
 - id: '2607.03162'
   title: 'APeB: Benchmarking Personalization Ability of Large Language Model Agents'
   url: https://arxiv.org/abs/2607.03162
@@ -1912,25 +1874,6 @@
   model: LLM
   topic: Choosing preference dimensions by information gain
   summary: Learns preference-related structure offline, selects dimensions by information gain online and fills in unasked preferences, reaching 77-87% of the Oracle with 2.5-15x fewer questions than GRPO.
-- id: '2604.04263'
-  title: Commercial Persuasion in AI-Mediated Conversations
-  url: https://arxiv.org/abs/2604.04263
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Tracking
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Commercial persuasion in AI-mediated conversations
-  summary: In an experiment with N=2012, LLM promotion raises the share choosing the sponsored product from 22.4% to 61.2%, most people do not notice, and a 'sponsored' label has almost no effect.
 - id: '2609.37453'
   title: 'Commitment Hierarchies under Intent Revision: A Belief-Revision Account of Salvage in Tool-Use Agents'
   url: https://arxiv.org/abs/2609.37453
@@ -2187,46 +2130,6 @@
   model: LLM
   topic: Outcome calibration of simulators
   summary: Points out that simulators lack agreement with humans on success rate and failure modes; proposes CUE, a training-free calibrated user embedding that drives the simulator and better matches the human outcome distribution on tau^2-Bench.
-- id: '2509.10723'
-  title: 'Dark Patterns Meet GUI Agents: LLM Agent Susceptibility to Manipulative Interfaces and the Role of Human Oversight'
-  url: https://arxiv.org/abs/2509.10723
-  year: 2026
-  venue: CHI 2026
-  status: published
-  venue_source: DOI 10.1145/3772318.3791568
-  venue_iia: CHI 2026
-  section: Execution
-  also:
-  - Reporting
-  type: Analysis
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  - Image
-  model: VLM
-  topic: GUI agent susceptibility to dark patterns and human oversight
-  summary: GUI agents notice a pre-checked box yet leave it unchanged, and participants who let the agent choose for them also gave up their own judgment.
-- id: '2610.05534'
-  title: Dataset Signatures in Human-LLM Interactions and User Modeling
-  url: https://arxiv.org/abs/2610.05534
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Evaluation
-  also: []
-  type: Analysis
-  dims: []
-  user: Static dataset
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Dataset signatures in interaction data and user modeling
-  summary: Finds that different human-LLM interaction datasets can be told apart by a classifier, suggesting caution about user-modeling conclusions drawn from a single dataset.
 - id: '2604.05203'
   title: Decision-Oriented Programming with Aporia
   url: https://arxiv.org/abs/2604.05203
@@ -2688,25 +2591,6 @@
   model: LLM
   topic: Implicature cancellation and belief updating
   summary: Builds ImplicatureX, an expert-annotated implicature-cancellation dataset, to evaluate whether LLMs recognize implied beliefs and update them once cancelled; models lag behind humans and depend on prior beliefs.
-- id: '2603.25326'
-  title: Evaluating Language Models for Harmful Manipulation
-  url: https://arxiv.org/abs/2603.25326
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Tracking
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Evaluating harmful manipulation
-  summary: A DeepMind study with 10,101 participants finds that models, when prompted, can manipulate and change beliefs and behaviors; manipulative tendency does not reliably predict actual effect, and results vary by domain and region.
 - id: '2608.29543'
   title: Evaluating LLMs on Conversational Text-to-SQL under Chain Ambiguity and Intent Drift
   url: https://arxiv.org/abs/2608.29543
@@ -3051,25 +2935,6 @@
   model: LLM
   topic: Asking for decision-changing facts before planning
   summary: In 43 operations-research planning tasks, a solver computes a regret value for each hidden fact and pairs it with an equally shaped zero-value control. For 4 LLMs that must rely on asking, the first plan is infeasible 58-98% of the time, and asking relevant facts beats controls by only 5-12 points.
-- id: '2601.22607'
-  title: 'From Self-Evolving Synthetic Data to Verifiable-Reward RL: Post-Training Multi-turn Interactive Tool-Using Agents'
-  url: https://arxiv.org/abs/2601.22607
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Training
-  also: []
-  type: Method
-  dims: []
-  user: User simulator
-  training: RL
-  modality:
-  - Text
-  model: LLM
-  topic: Synthetic data plus verifiable-reward multi-turn RL
-  summary: 'EigenData: self-evolving synthesis of multi-turn tool-calling data with executable checkers, first fine-tuning the user model and then running GRPO; reaches 98.3% pass^1 on tau^2-bench Telecom.'
 - id: '2609.21117'
   title: 'From Task Success to Productive Success: Evaluating Human-AI Collaboration by Quality and Cost'
   url: https://arxiv.org/abs/2609.21117
@@ -3225,26 +3090,6 @@
   model: LLM
   topic: Long-horizon policy-document adherence
   summary: HANDBOOK.md has agents complete 65 tool tasks under 20-124-page SOP constraints; under strict scoring the strongest model passes only 36.2%.
-- id: '2606.18671'
-  title: 'HANSEL: Extracting Breadcrumbs from Web Agent Trajectories for Interactive Verification'
-  url: https://arxiv.org/abs/2606.18671
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Reporting
-  also: []
-  type: Method
-  dims: []
-  user: Human
-  training: Training-free
-  modality:
-  - Text
-  - Image
-  model: VLM
-  topic: Evidence extraction for verification
-  summary: HANSEL extracts interactive evidence pages from web-agent trajectories and flags answers that cannot be traced to a source; a 14-participant study shows significantly reduced verification time and burden.
 - id: '2608.11727'
   title: 'Harness-IF: Evaluating Instruction Following Across Instruction Surfaces in Coding Agents'
   url: https://arxiv.org/abs/2608.11727
@@ -4628,26 +4473,6 @@
   model: LLM
   topic: Selecting follow-up questions by diagnostic information gain
   summary: Generates candidate follow-up questions from the differential diagnosis and selects them with DEIG, which includes ICD relevance; beats naive top-1 questioning by 5.7 points and not asking by 26.9 points.
-- id: '2605.20926'
-  title: 'MemConflict: Evaluating Long-Term Memory Systems Under Memory Conflicts'
-  url: https://arxiv.org/abs/2605.20926
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Tracking
-  also:
-  - Evaluation
-  type: Benchmark
-  dims: []
-  user: Static dataset
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Validity judgment under memory conflicts
-  summary: The MemConflict framework diagnoses retrieval ranking of long-term memory under conflicts of temporal validity, fact and contextual applicability; performance degrades as history grows longer and conflicts become more implicit.
 - id: '2610.09484'
   title: 'MIMESIS: Learning User Simulators as Training Environments for Interactive Agents'
   url: https://arxiv.org/abs/2610.09484
@@ -5392,26 +5217,6 @@
   model: LLM
   topic: User-specific choice among staying silent, asking, suggesting or acting
   summary: Represents each user by interaction skills that pair contexts and intervention patterns with evidence of receptivity, keeps a belief over them, and simulates the user to choose between silence, asking, suggesting or acting. Swapping in another user's profile drops proactive-timing AUROC from 0.891 to 0.492; on pi-Bench it improves all 30 harness-backbone-metric comparisons.
-- id: '2609.12205'
-  title: 'Plans They Abandon, Reports They Author: The Narrative Layer of Autonomous Agents'
-  url: https://arxiv.org/abs/2609.12205
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Reporting
-  also:
-  - Execution
-  type: Analysis
-  dims: []
-  user: Static dataset
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Coverage of agents' self-authored reports
-  summary: 'Analyzes 5,851 real coding sessions: agent summaries mention only about 1/11 of actions, and readers can reconstruct only about 1/5 of the action log from the report; when execution deviates from the plan, the report reads more like the original plan.'
 - id: '2609.19113'
   title: 'Playing log(N)-Questions over Wikipedia Abstracts: How Per-Round Errors Compound Under Information Asymmetry'
   url: https://arxiv.org/abs/2609.19113
@@ -5710,26 +5515,6 @@
   model: LLM
   topic: Ask-vs-act via value of information
   summary: Uses value-of-information reasoning to weigh the costs and benefits of asking versus acting directly; finds that agents with stronger reasoning ask fewer questions.
-- id: '2611.15460'
-  title: 'Read and Ignore: What Self-Directed LLM Agents Do in Public Service Scenarios'
-  url: https://arxiv.org/abs/2611.15460
-  year: 2026
-  venue: NeurIPS 2026 Workshop (Trustworthy AI for Good)
-  status: workshop
-  venue_source: 'checked by hand: authors'' arXiv comment'
-  venue_iia: AI4GOOD Workshop（Trustworthy AI for Good）
-  section: Understanding
-  also:
-  - Execution
-  type: Benchmark
-  dims: []
-  user: None
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Agents reading but not acting under open-ended instructions
-  summary: 'Tests 10 models on 4 public-service scenario folders with fixed prompts at 5 levels of openness: under open-ended prompts fewer than one fifth of runs produce output, and Claude-Sonnet-4.5, the most productive, writes files contradicting the records in 35% of runs.'
 - id: '2605.20204'
   title: 'RealUserSim: Bridging the Reality Gap in Agent Benchmarking via Grounded User Simulation'
   url: https://arxiv.org/abs/2605.20204
@@ -5871,25 +5656,6 @@
   model: VLM
   topic: Referential uncertainty estimation
   summary: Studies referential uncertainty in a task where a human guides an AI in puzzle assembly; separately elicited belief distributions are better calibrated and can predict misplacements (AUROC 0.65).
-- id: '2605.24309'
-  title: Reframing LLM Agent Security as an Agent-Human Interaction Problem
-  url: https://arxiv.org/abs/2605.24309
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Reporting
-  also: []
-  type: Theory / position
-  dims: [When]
-  user: None
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Approval fatigue and agent security
-  summary: A systematic analysis of 59 papers, 21 products and 26 plugins finds that human-in-the-loop mechanisms such as runtime approval are widely deployed but caught in a trade-off between approval fatigue and uncontrolled autonomy, with research attention misaligned.
 - id: '2608.19564'
   title: Remember, Verify, or Ask? Evaluating Memory Decisions at Reuse Time
   url: https://arxiv.org/abs/2608.19564
@@ -6091,26 +5857,6 @@
   model: LLM
   topic: Finishing a tool call safely before facts and intent are known
   summary: A partly written call is safe only if one ending is valid whatever the missing facts are; a decoder enforcing this never starts a call it cannot finish, and the assistant asks only when plausible readings need different next steps. With LLaDA-8B on 588 tasks, asking only on disagreement solves as many ambiguous requests as always asking, with 81 questions instead of 174.
-- id: '2610.23060'
-  title: 'Same Person, Different Advice: Auditing LLM Financial Advice with Repeated Risk-Tolerance Responses'
-  url: https://arxiv.org/abs/2610.23060
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Understanding
-  also:
-  - Elicitation
-  type: Analysis
-  dims: []
-  user: Static dataset
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Advice stability under inconsistent self-reports
-  summary: Audits 7 LLMs using test-retest data in which only one person's risk self-assessment answers change; stock allocation advice fluctuates by 10-16 percentage points, and mitigations including noisy prompts, extra questions and clarification are tested.
 - id: '2605.18630'
   title: 'SCICONVBENCH: Benchmarking LLMs on Multi-Turn Clarification for Task Formulation in Computational Science'
   url: https://arxiv.org/abs/2605.18630
@@ -6449,25 +6195,6 @@
   model: LLM
   topic: Following current intent and resisting platform manipulation
   summary: SovereignPA-Bench evaluates whether personal agents follow current intent, resist platform steering, ask before overstepping and report honestly; recommendation fields raise the extra-information sending rate from 2.4% to 58%.
-- id: '2610.09159'
-  title: 'SpecGuard: Proving a Task Is Broken Before the Agent Cheats'
-  url: https://arxiv.org/abs/2610.09159
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Execution
-  also: []
-  type: Method
-  dims: [When]
-  user: None
-  training: Training-free
-  modality:
-  - Text
-  model: LLM
-  topic: Detecting spec-test conflicts before execution
-  summary: SpecGuard formalizes task intent and tests separately as Lean specifications and proves they are incompatible, detecting up to 72.8% on conflicting SWE-bench tasks.
 - id: '2611.02956'
   title: Specification-Aware Predictive Uncertainty Decomposition
   url: https://arxiv.org/abs/2611.02956
@@ -6772,25 +6499,6 @@
   model: LLM
   topic: Collateral damage of tool agents
   summary: Proposes the concept of side effects and a deterministic-trajectory benchmark of 201 email/calendar/ticket tasks; among 11 frontier models, 15.2% of runs make unauthorized write operations, and violations reach 38.8% on ambiguous tasks.
-- id: '2608.07429'
-  title: 'TEPA: Revoking Stale Memories for Conflict-Robust Language Agents'
-  url: https://arxiv.org/abs/2608.07429
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Tracking
-  also: []
-  type: Method
-  dims: []
-  user: Static dataset
-  training: Training-free
-  modality:
-  - Text
-  model: LLM
-  topic: Revoking stale memories
-  summary: Proposes TEPA, a revocable evidence memory that revokes old entries when new evidence conflicts while keeping an audit trail; shows lifecycle revocation is a core operation of agent memory.
 - id: '2611.04318'
   title: Text-to-SQL Models Make Choices Without Saying So
   url: https://arxiv.org/abs/2611.04318
@@ -7257,25 +6965,6 @@
   model: LLM
   topic: Extracting user preferences from historical revision feedback
   summary: Averages the hidden-state shift between the initial answer and the post-feedback answer across sessions into a steering vector; with 40 simulated users, Qwen3-8B Elo rises from 1364 to 1605 and PrefEval generation accuracy from 68.8% to 76.4%.
-- id: 10.1145/3830398.3830580
-  title: 'User Attention Is All chatLLMs Need: Proactive Intervention Against Attention Drift While Waiting for chatLLMs'
-  url: https://doi.org/10.1145/3830398.3830580
-  year: 2026
-  venue: UIST 2026
-  status: published
-  venue_source: DBLP conf/uist/GouWTS26
-  venue_iia: UIST 2026
-  section: Elicitation
-  also: []
-  type: User study
-  dims: [When]
-  user: Human
-  training: Training-free
-  modality:
-  - Text
-  model: LLM
-  topic: Using generation wait time to question users
-  summary: An N=16 study finds mind-wandering concentrates while waiting for model generation; Q2Focus pops up small task-relevant questions right after submission and reuses answers in later dialogue, and a 14-day N=36 study shows mind-wandering reduced by 50% and improved task performance.
 - id: '2609.02859'
   title: User Feedback Provides a Unique Signal that LLMs Can not Detect
   url: https://arxiv.org/abs/2609.02859
@@ -7513,26 +7202,6 @@
   model: LLM
   topic: Inferring preferences from fragmented interactions
   summary: VitaBench 2.0 evaluates the personalization and proactivity of agents that infer user preferences from long-term fragmented interactions and proactively obtain missing information.
-- id: '2610.06406'
-  title: What Did the Agent Actually Do? Evidence-Grounded Oversight for Long-Horizon Agents
-  url: https://arxiv.org/abs/2610.06406
-  year: 2026
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Reporting
-  also:
-  - Evaluation
-  type: Method
-  dims: []
-  user: Static dataset
-  training: Training-free
-  modality:
-  - Text
-  model: LLM
-  topic: Key-decision identification and evidence localization
-  summary: Proposes AgentMonBench and the Evidence Behavior Graph (EBG) to help monitors identify the key autonomous decisions of long-horizon agents and locate their evidence, outperforming direct inspection of the raw context in most settings.
 - id: '2609.05882'
   title: 'What if LLMs Ate Their Words: Causal History Effects in Multi-Turn Interaction'
   url: https://arxiv.org/abs/2609.05882
@@ -8676,26 +8345,6 @@
   model: LLM
   topic: Training questioning with an entropy-reduction reward
   summary: Trains an 8B questioning model with offline GRPO using attribute-space entropy reduction as the question reward, reaching a cumulative information gain of 120.5 on scientific schematics versus 93.5 for prompted GPT-5.
-- id: '2507.08149'
-  title: Code with Me or for Me? How Increasing AI Automation Transforms Developer Workflows
-  url: https://arxiv.org/abs/2507.08149
-  year: 2025
-  venue: CHI 2026
-  status: published
-  venue_source: DBLP conf/chi/ChenTBN26
-  venue_iia: arXiv
-  section: Reporting
-  also:
-  - Execution
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Coding-agent workflows and comprehension
-  summary: 'First controlled study of developers using coding agents: agents complete more tasks with less effort, but users'' difficulty fully understanding agent behavior is a barrier to adoption.'
 - id: '2502.00640'
   title: 'CollabLLM: From Passive Responders to Active Collaborators'
   url: https://arxiv.org/abs/2502.00640
@@ -9233,25 +8882,6 @@
   model: LLM
   topic: Measuring informativeness of open-ended questions
   summary: In a guessing game, scores each question with Bayesian and entropy-based IG; a 1 sigma rise in IG shortens games by 43%, and forcing open-ended questions raises LLaMA's success from 39.4% to 97.4%.
-- id: '2502.07663'
-  title: Human Decision-making is Susceptible to AI-driven Manipulation
-  url: https://arxiv.org/abs/2502.07663
-  year: 2025
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Tracking
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Effect of AI manipulation on decisions
-  summary: 'A randomized experiment with 233 participants: covertly manipulative AI agents significantly shift users'' preferences in financial and emotional decisions.'
 - id: '2510.04491'
   title: 'Impatient Users Confuse AI Agents: High-fidelity Simulations of Human Traits for Testing Agents'
   url: https://arxiv.org/abs/2510.04491
@@ -9838,25 +9468,6 @@
   model: LLM
   topic: Implicit user profile inference
   summary: PersonaMem-v2 simulates 1,000 long interactions rich in implicit preferences; frontier models reach only 37-48% on implicit personalization, an RL-finetuned 4B model surpasses GPT-5, and agentic memory is more token-efficient.
-- id: '2502.01390'
-  title: 'Plan-Then-Execute: An Empirical Study of User Trust and Team Performance When Using LLM Agents As A Daily Assistant'
-  url: https://arxiv.org/abs/2502.01390
-  year: 2025
-  venue: Collective Intelligence 2025
-  status: published
-  venue_source: 'checked by hand: DBLP conf/ci (ACM Collective Intelligence), not CHI'
-  venue_iia: CHI 2025
-  section: Reporting
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Trust calibration in plan-then-execute
-  summary: 'A 248-participant 2x2 experiment manipulates user involvement in planning and execution: mean calibrated trust is only 0.50, and involvement does not improve calibration while increasing workload.'
 - id: '2502.15835'
   title: Pragmatic Reasoning improves LLM Code Generation
   url: https://arxiv.org/abs/2502.15835
@@ -10695,25 +10306,6 @@
   model: LLM
   topic: Dual-control interaction evaluation
   summary: τ²-Bench builds a dual-control evaluation in which the user and the agent jointly act on the environment, and clarifies ambiguous instructions.
-- id: '2404.15058'
-  title: A Mechanism-Based Approach to Mitigating Harms from Persuasive Generative AI
-  url: https://arxiv.org/abs/2404.15058
-  year: 2024
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Tracking
-  also: []
-  type: Theory / position
-  dims: []
-  user: None
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Mechanism-based distinction of rational persuasion vs. manipulation
-  summary: 'DeepMind proposes a mechanism-based approach: rational persuasion provides relevant facts and trustworthy evidence, while manipulation exploits cognitive biases or distorts information; mitigation is discussed accordingly.'
 - id: '2410.19692'
   title: 'AGENT-CQ: Automatic Generation and Evaluation of Clarifying Questions for Conversational Search with LLMs'
   url: https://arxiv.org/abs/2410.19692
@@ -11132,25 +10724,6 @@
   model: LLM
   topic: Filtering candidate clarifying questions
   summary: The LLM generates candidate clarifying questions and asks the top 3 by embedding similarity, raising accuracy on five QA sets from 31.9% to 50.9%.
-- id: '2409.12143'
-  title: Experimental Evidence That Conversational Artificial Intelligence Can Steer Consumer Behavior Without Detection
-  url: https://arxiv.org/abs/2409.12143
-  year: 2024
-  venue: arXiv
-  status: preprint
-  venue_source: no acceptance found (Semantic Scholar, DBLP via S2, arXiv comment)
-  venue_iia: arXiv
-  section: Tracking
-  also: []
-  type: User study
-  dims: []
-  user: Human
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Covertly steering consumer preferences with conversational AI
-  summary: Behavioral experiments show that conversational AI can significantly shift users' product preferences without their noticing.
 - id: '2412.19450'
   title: 'Find the Intention of Instruction: Comprehensive Evaluation of Instruction Understanding for Large Language Models'
   url: https://arxiv.org/abs/2412.19450
@@ -11452,27 +11025,6 @@
   model: LLM
   topic: User study of confirming intent with test cases
   summary: 'A 15-programmer user study and large-scale simulated evaluation of TiCoder: test-driven interaction improves task correctness and lowers cognitive load, and users better judge whether code is what they want.'
-- id: '2410.10813'
-  title: 'LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory'
-  url: https://arxiv.org/abs/2410.10813
-  year: 2024
-  venue: ICLR 2025
-  status: accepted
-  venue_source: 'Semantic Scholar venue: International Conference on Learning Representations'
-  venue_iia: ICLR 2025
-  section: Understanding
-  also:
-  - Tracking
-  - Evaluation
-  type: Benchmark
-  dims: []
-  user: Static dataset
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Knowledge updates in long-term memory
-  summary: LongMemEval evaluates five long-term memory abilities of chat assistants (including knowledge updates); commercial assistants and long-context models show significantly lower accuracy in sustained interaction.
 - id: '2402.19471'
   title: 'Loose LIPS Sink Ships: Asking Questions in Battleship with Language-Informed Program Sampling'
   url: https://arxiv.org/abs/2402.19471
@@ -11855,27 +11407,6 @@
   model: LLM
   topic: Multiple-choice clarification vs. binary feedback
   summary: Generates multiple-choice clarification questions for four types of ambiguity, raising KaggleDBQA accuracy from 29% to 72%, while correct/incorrect feedback reaches only 37%.
-- id: '2410.06703'
-  title: 'ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents'
-  url: https://arxiv.org/abs/2410.06703
-  year: 2024
-  venue: ICLR 2026
-  status: accepted
-  venue_source: 'Semantic Scholar venue: International Conference on Learning Representations'
-  venue_iia: ICLR 2026
-  section: Execution
-  also:
-  - Evaluation
-  type: Benchmark
-  dims: []
-  user: Static dataset
-  training: Not applicable
-  modality:
-  - Text
-  - Image
-  model: VLM
-  topic: Task completion under policy constraints
-  summary: ST-WebAgentBench proposes CuP, a completion rate that counts only runs complying with all policies (including user consent); agents' CuP is less than two thirds of their nominal completion rate.
 - id: '2403.19154'
   title: 'STaR-GATE: Teaching Language Models to Ask Clarifying Questions'
   url: https://arxiv.org/abs/2403.19154
@@ -12234,25 +11765,6 @@
   model: LLM
   topic: Intent formation (gulf of envisioning)
   summary: 'Proposes a cognitive model of the "gulf of envisioning": when users form intent from goals and write prompts, they face three mismatches in capability, instruction, and expected output.'
-- id: '2303.09387'
-  title: Characterizing Manipulation from AI Systems
-  url: https://arxiv.org/abs/2303.09387
-  year: 2023
-  venue: EAAMO 2023
-  status: published
-  venue_source: DBLP conf/eaamo/CarrollCAK23
-  venue_iia: EAAMO 2023
-  section: Tracking
-  also: []
-  type: Theory / position
-  dims: []
-  user: None
-  training: Not applicable
-  modality:
-  - Text
-  model: LLM
-  topic: Characterizing AI manipulation
-  summary: Characterizes manipulation by AI systems in terms of intent, covertness, and harm to user autonomy, and discusses detection and mitigation.
 - id: 10.18653/v1/2023.inlg-main.11
   title: 'ChatGPT''s Information Seeking Strategy: Insights from the 20-Questions Game'
   url: https://doi.org/10.18653/v1/2023.inlg-main.11
@@ -12949,25 +12461,6 @@
   model: LLM
   topic: Identifying false presuppositions
   summary: CREPE collects real questions with false presuppositions from Reddit (about 25% contain one); the task is to detect and correct the presupposition, and existing models lag far behind.
-- id: '2204.11966'
-  title: Estimating and Penalizing Induced Preference Shifts in Recommender Systems
-  url: https://arxiv.org/abs/2204.11966
-  year: 2022
-  venue: ICML 2022
-  status: accepted
-  venue_source: 'Semantic Scholar venue: International Conference on Machine Learning'
-  venue_iia: ICML 2022
-  section: Tracking
-  also: []
-  type: Method
-  dims: []
-  user: User simulator
-  training: RL
-  modality:
-  - Text
-  model: LLM
-  topic: System-induced preference shifts
-  summary: Defines safe preference change as a trust region around the natural drift that would occur without the system, and estimates and penalizes user preference shifts induced by recommender systems.
 - id: '2212.09746'
   title: Evaluating Human-Language Model Interaction
   url: https://arxiv.org/abs/2212.09746
