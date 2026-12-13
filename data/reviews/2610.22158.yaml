@@ -1,0 +1,2 @@
+primary: "When"
+note: "PremiseSQL 将含错误前提的问题与原题配对，检查模型何时应质疑前提并暂缓生成 SQL。"
