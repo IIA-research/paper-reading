@@ -1,0 +1,3 @@
+primary: "When"
+section: "4.1"
+note: "CircleClar 从候选答案反推澄清条件，再看补上条件后能否还原该答案，据此判断模型能区分几种解读。"
