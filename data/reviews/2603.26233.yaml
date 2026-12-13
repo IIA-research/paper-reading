@@ -1,0 +1,3 @@
+primary: "When"
+section: "4.1"
+note: "编码前由独立的 Intent Agent 检查需求里是否缺少关键约束，据此决定要不要向用户求证。"
