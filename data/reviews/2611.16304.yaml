@@ -1,0 +1,3 @@
+primary: "When"
+section: "4.3"
+note: "StateAlign 把同一任务改写成需要不同动作的成对状态，通过对比训练让助手学会何时应追问、检索、执行或拒绝。"
