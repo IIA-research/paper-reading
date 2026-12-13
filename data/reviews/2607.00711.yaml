@@ -1,0 +1,2 @@
+primary: "When"
+note: "ClarifyCodeBench 在写代码前提供有歧义的需求，检查模型会不会先提问，再根据回复实现功能。"
