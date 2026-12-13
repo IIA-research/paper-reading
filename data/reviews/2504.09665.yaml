@@ -1,0 +1,3 @@
+primary: "When"
+section: "4.1"
+note: "CLEAR-KGQA 用贝叶斯方法估计实体和关系各自的歧义程度，超过阈值才触发追问。"
