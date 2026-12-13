@@ -1,0 +1,4 @@
+primary: "When"
+section: "4.3"
+note: "AskBench 的配套 RLVR 方法按轮检查缺失条件是否已澄清，惩罚过早作答，让模型学会何时继续问。"
+also: "What 另按每个问题命中了哪些缺失条件给分。"
