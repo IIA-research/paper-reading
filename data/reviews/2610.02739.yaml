@@ -1,0 +1,2 @@
+primary: "What"
+note: "PlanPool 用可更新的问题池跟踪 SQL 需求中尚未解决的选择，避免模型漏掉会改变查询含义的条件。"
