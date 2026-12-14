@@ -21,6 +21,12 @@ WHAT_SECTIONS = {
     "5.3": "Tracking Evolving Intent",
     "5.4": "Building Mutual Understanding",
 }
+HOW_SECTIONS = {
+    "6.1": "Interacting with the User",
+    "6.2": "Retrieving from the Environment",
+    "6.3": "Inferring from Context and History",
+    "6.4": "Integrating Evidence",
+}
 NOTE_LANGS = ("zh",)   # extra note languages: notes/<paper>/<user>.<lang>.md
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 import datetime as dt
@@ -147,6 +153,10 @@ def main():
         if ws and ws not in WHAT_SECTIONS:
             errors.append(f"{p['id']}: unknown what_section {ws}; use {list(WHAT_SECTIONS)}")
         p["what_label"] = WHAT_SECTIONS.get(ws, "") if ("What" in p["dims"] and p["kind"] != "Benchmark") else ""
+        hs = str(p.get("how_section") or "")
+        if hs and hs not in HOW_SECTIONS:
+            errors.append(f"{p['id']}: unknown how_section {hs}; use {list(HOW_SECTIONS)}")
+        p["how_label"] = HOW_SECTIONS.get(hs, "") if ("How" in p["dims"] and p["kind"] != "Benchmark") else ""
         # workshops the paper was also at, shown next to the conference badge (featured.yaml rule 3)
         ws = p.get("workshops") or []
         p["workshops"] = [str(w) for w in (ws if isinstance(ws, list) else [ws])]
@@ -340,7 +350,7 @@ def main():
         "mo": p.get("modality") or [], "ml": p.get("model") or "",
         "th": p["thumb"], "f": 1 if p["featured"] else 0, "fr": p["featured"]["rank"] if p["featured"] else 999,
         "st": p.get("status") or "preprint", "va": p["venue_group"], "k": p["kind"], "ax": p["arxiv_label"], "dm": p["dims"],
-        "ws": p["workshops"], "wn": p["when_label"], "tg": p["tags"], "do": p["domains"], "wt": p["what_label"],
+        "ws": p["workshops"], "wn": p["when_label"], "tg": p["tags"], "do": p["domains"], "wt": p["what_label"], "ht": p["how_label"],
         "rn": (p["review"] or {}).get("note", ""),
     } for p in plist]
     data_json = json.dumps(index_data, ensure_ascii=False).replace("</", "<\\/")
